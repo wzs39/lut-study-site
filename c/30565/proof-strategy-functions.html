@@ -552,6 +552,8 @@ sup,sub{line-height:0;font-size:.78em}
 .formula-box{margin:1.15em 0;padding:14px 18px;background:var(--detail-bg);border:1px solid var(--callout-line);border-left:4px solid var(--purple);border-radius:9px;box-shadow:0 1px 3px rgba(0,0,0,0.03);overflow-x:auto}
 .formula-box .katex-display{margin:0.25em 0;text-align:center}
 .formula-box .katex{font-size:1.08em}
+.lecture-page .katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden}
+.lecture-page .katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
 .formula-box.highlight{background:var(--purple-soft);border-color:var(--purple)}
 .formula-line{font-family:"Cascadia Code",Consolas,"SFMono-Regular",Menlo,Monaco,monospace;font-size:1.02em;color:var(--fg);line-height:1.65;text-align:center}
 .formula-box.left .formula-line{text-align:left}
@@ -561,6 +563,33 @@ sup,sub{line-height:0;font-size:.78em}
 .step-badge.step3{background:var(--warn-soft);color:var(--warn)}
 .step-badge.ok{background:var(--ok-soft);color:var(--ok)}
 .step-badge.mute{background:var(--detail-bg);border:1px solid var(--line);color:var(--muted)}
+
+/* Academic diagrams remain readable on narrow screens and in print. */
+.lecture-page .card[data-type="detail"]{line-height:1.85}
+.math-demo,.proof-panel{margin:1.5rem 0;padding:1.2rem;border:1px solid var(--line);border-radius:12px;background:var(--detail-bg);color:var(--fg)}
+.math-demo svg,.lecture-page figure svg{display:block;width:100%;height:auto;max-height:420px;color:var(--fg)}
+.math-demo label{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;margin:.8rem 0}
+.math-demo input[type="range"]{flex:1;min-width:140px;accent-color:var(--accent)}
+.math-demo output{font-variant-numeric:tabular-nums}
+.math-demo figcaption,.lecture-page figcaption{color:var(--muted);font-size:.92em;margin-top:.75rem}
+.proof-panel summary{font-weight:650;cursor:pointer;padding:.5rem 0}
+.lecture-page pre{max-width:100%;overflow-x:auto;tab-size:4}
+.math-demo button{border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);padding:.55rem .9rem;cursor:pointer;font:inherit}
+.math-demo button:focus-visible,.math-demo input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.lecture-page .academic-figure{margin-inline:0;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+.academic-figure:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.lecture-page figure.raster-figure img{display:block;width:var(--diagram-width);max-width:none;height:auto}
+@media screen and (max-width:640px){
+ .lecture-page .academic-figure svg{min-width:var(--diagram-width,640px);max-height:none}
+ .academic-figure::before{content:'图示可横向滚动查看';display:block;color:var(--muted);font-size:.8rem;margin-bottom:.5rem}
+ .math-demo,.proof-panel{padding:.8rem}.math-demo svg text{font-size:14px}
+}
+@media print{
+ .lecture-page .academic-figure{overflow:visible}.lecture-page .academic-figure svg{min-width:0}
+ .lecture-page figure.raster-figure img{width:100%;max-width:100%}
+ .math-demo input,.math-demo button{display:none}
+ .math-demo,.proof-panel{break-inside:avoid;background:white;color:black}.math-demo svg{max-height:280px}
+}
 
 
 /* Learning controls share the site's semantic tokens and navigation language. */
@@ -880,7 +909,7 @@ a.cw-name{color:var(--accent-deep)}
 <section id="sec-checklist" class="card" data-type="checklist"><h2 id="s13">方法清单</h2><ul class="checklist"><li>写X、Y与对应规则，先确认每个输入恰有一个输出。</li><li>固定任意y∈Y，解f(x)=y并筛x∈X。</li><li>区分至多一、至少一、恰好一，寻找碰撞或遗漏值作反例。</li><li>复合检查内层输出、外层允许输入及执行顺序。</li><li>求逆同时标交换后的论域陪域，并代回两个复合。</li><li>变形前写对数/根式/分母条件，之后核验原式。</li><li>分段与Iverson列出全部断点和可能重叠区域。</li></ul></section>
 <section id="sec-mapping" class="card" data-type="mapping"><div class="table-scroll" role="region" tabindex="0" aria-label="讲义表格 3，可横向滚动"><table><tr><th>源文件</th><th>页码</th><th>覆盖的知识点</th></tr><tr><td>05-lesson.pdf</td><td>p2–p3</td><td>第 3 周关键词回顾、本章目录</td></tr><tr><td>05-lesson.pdf</td><td>p6–p9</td><td>解释的价值、假证明 2 = 1 的错因、A × B ⊆ C × D 的空集反例、反例与量词否定、Ex1</td></tr><tr><td>05-lesson.pdf</td><td>p11–p16</td><td>Gödel 事实、选证明类型的准则、Ex2–Ex5</td></tr><tr><td>05-lesson.pdf</td><td>p19–p22</td><td>运算顺序、多项式与 P(a) = P(b) 的单向性、绝对值定义与性质、Iverson 括号</td></tr><tr><td>05-lesson.pdf</td><td>p23–p27</td><td>幂与幂法则、根的定义与存在条件、分数指数与负底数反例、对数四条法则、求和记号</td></tr><tr><td>05-lesson.pdf</td><td>p29–p34</td><td>函数的关系定义（存在性与唯一性）、定义域与陪域、正例与非例、Ex6–Ex7</td></tr><tr><td>05-lesson.pdf</td><td>p36–p40</td><td>单射、满射、双射的定义与否定的量词形式、x³ 与 x² 的对照、解方程法、Ex8</td></tr><tr><td>05-lesson.pdf</td><td>p42–p45</td><td>复合函数的定义与顺序、与关系合成的对比、两个复合例子、逆函数定义与双射定理、Ex9–Ex10</td></tr><tr><td>06-exercise.pdf</td><td>Ex3、Ex4、Ex5、Ex6</td><td>定义域与解方程、函数与单满射判定、x/(2−x) 的性质、复合与逆</td></tr><tr><td>（跳过）</td><td>p30、p39–p40</td><td>课堂投票与图示页，结论已并入正文</td></tr><tr><td>（补充拓展）</td><td>—</td><td>本站展开：函数/单满射与逆的严格证明、原像判定、非双侧逆例、复合顺序纠错、Iverson重叠、SVG、原5题提示解析与新增第6题；归档Ex9/Ex10及06解答对照</td></tr></table></div></section><nav class="sequence-nav" aria-label="顺序导航"><a data-sequence="previous" href="formal-proofs-number-systems.html"><span>上一讲</span><strong>第 4 讲 · 一阶逻辑、三类证明与数系进制</strong></a><a data-sequence="parent" href="part-2.html"><span>返回目录</span><strong>第 2 章 证明、函数与基数</strong></a><a data-sequence="next" href="cardinality-countable-sets.html"><span>下一讲</span><strong>第 6 讲 · 基数、可数集与对角线法</strong></a></nav></article></div></div>
 </main>
-<footer class="foot">内容基于原始课程文件整理 · 生成于 2026-11-23 <a href="#top" class="totop">回到顶部 ↑</a></footer>
+<footer class="foot">内容基于原始课程文件整理 · 生成于 2026-11-29 <a href="#top" class="totop">回到顶部 ↑</a></footer>
 <script>/* One disclosure/navigation contract for every static page. Inlined by build.py. */
 (function () {
   'use strict';
