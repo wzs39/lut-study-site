@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var s=localStorage.getItem("lut-theme");document.querySelector("meta[name=color-scheme]").content=(s==="light"||s==="dark")?s:"light dark";}catch(e){}</script>
 <title>③ 注释、字符串与输出控制 · 30352</title>
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
 <style>:root{
   color-scheme:light dark;
   --bg:#f4f6fa; --fg:#18202c; --muted:#5a6575; --line:#e2e7ef; --line-soft:#edf1f7;
@@ -180,6 +181,7 @@ section[data-type="keywords"] table td:first-child{font-weight:600}
 .badge.bad{background:var(--bad-soft);color:var(--bad)}
 .badge.mute{background:var(--chip-bg);color:var(--muted)}
 .badge.purple{background:var(--purple-soft);color:var(--purple)}
+h3 .badge{vertical-align:1px;margin-right:8px;font-size:12px;font-weight:700}
 .chip{display:inline-block;font-size:13px;padding:2.5px 11px;border-radius:99px;background:var(--chip-bg);
   color:var(--chip-fg);margin:3px 6px 3px 0;font-family:Consolas,monospace}
 .chip:hover{color:var(--accent);text-decoration:none}
@@ -546,28 +548,20 @@ sup,sub{line-height:0;font-size:.78em}
   .breadcrumbs [aria-current="page"]{text-decoration:underline}
 }
 
-/* Academic diagrams: responsive, theme-aware, printable. */
-.lecture-page .card[data-type="detail"]{line-height:1.85}
-.math-demo,.proof-panel{margin:1.5rem 0;padding:1.2rem;border:1px solid var(--line);border-radius:12px;background:var(--detail-bg);color:var(--fg)}
-.math-demo svg,.lecture-page figure svg{display:block;width:100%;height:auto;max-height:420px;color:var(--fg)}
-.math-demo label{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;margin:.8rem 0}
-.math-demo input[type="range"]{flex:1;min-width:140px;accent-color:var(--accent)}
-.math-demo output{font-variant-numeric:tabular-nums}
-.math-demo figcaption,.lecture-page figcaption{color:var(--muted);font-size:.92em;margin-top:.75rem}
-.proof-panel summary{font-weight:650;cursor:pointer;padding:.5rem 0}
-.lecture-page pre{max-width:100%;overflow-x:auto;tab-size:4}
-@media(max-width:640px){.math-demo,.proof-panel{padding:.8rem}.math-demo svg text{font-size:14px}}
-@media print{.math-demo input,.math-demo button{display:none}.math-demo,.proof-panel{break-inside:avoid;background:white;color:black}.math-demo svg{max-height:280px}}
+/* ---------- 严谨数学公式与推导卡片视觉增强 ---------- */
+.formula-box{margin:1.15em 0;padding:14px 18px;background:var(--detail-bg);border:1px solid var(--callout-line);border-left:4px solid var(--purple);border-radius:9px;box-shadow:0 1px 3px rgba(0,0,0,0.03);overflow-x:auto}
+.formula-box .katex-display{margin:0.25em 0;text-align:center}
+.formula-box .katex{font-size:1.08em}
+.formula-box.highlight{background:var(--purple-soft);border-color:var(--purple)}
+.formula-line{font-family:"Cascadia Code",Consolas,"SFMono-Regular",Menlo,Monaco,monospace;font-size:1.02em;color:var(--fg);line-height:1.65;text-align:center}
+.formula-box.left .formula-line{text-align:left}
+.step-badge{display:inline-block;padding:2px 7px;font-size:.78em;font-weight:700;border-radius:5px;margin-right:6px;vertical-align:middle}
+.step-badge.step1{background:var(--accent-soft);color:var(--accent-deep)}
+.step-badge.step2{background:var(--purple-soft);color:var(--purple)}
+.step-badge.step3{background:var(--warn-soft);color:var(--warn)}
+.step-badge.ok{background:var(--ok-soft);color:var(--ok)}
+.step-badge.mute{background:var(--detail-bg);border:1px solid var(--line);color:var(--muted)}
 
-.math-demo button{border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);padding:.55rem .9rem;cursor:pointer;font:inherit}.math-demo button:focus-visible,.math-demo input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.lecture-page .academic-figure{margin-inline:0;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
-.academic-figure:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.lecture-page figure.raster-figure img{display:block;width:var(--diagram-width);max-width:none;height:auto}
-@media screen and (max-width:640px){
- .lecture-page .academic-figure svg{min-width:var(--diagram-width,640px);max-height:none}
- .academic-figure::before{content:'图示可横向滚动查看';display:block;color:var(--muted);font-size:.8rem;margin-bottom:.5rem}
-}
-@media print{.lecture-page .academic-figure{overflow:visible}.lecture-page .academic-figure svg{min-width:0}.lecture-page figure.raster-figure img{width:100%;max-width:100%}}
 
 /* Learning controls share the site's semantic tokens and navigation language. */
 .header-actions{display:flex;align-items:center;justify-content:flex-end;gap:.5rem}
@@ -920,7 +914,7 @@ print(t == t[::-1])</code></pre><p>严格比较为False；按“忽略普通空�
 <section id="sec-checklist" class="card" data-type="checklist"><h2 id="s16">方法清单</h2><ol><li>用repr与len先检查真实内容。</li><li>标正索引和负索引，明确是否允许空串。</li><li>把切片转换成按步长取位置的序列。</li><li>先定义归一化规则，再写回文或匹配逻辑。</li><li>以新串构造替代原地修改。</li><li>分清单个字符串内部内容与print参数边界。</li><li>至少测试空串、单字符、越界、大小写差异。</li></ol></section>
 <section id="sec-mapping" class="card" data-type="mapping"><h2 id="s17">原始资料对照</h2><p>已直接提取并核对本机学习资料/CT60A0250 编程基础下Ch 2 - Part 1 - Comments.pdf（3页）、Part 2 - Strings（6页）、Part 3 - More on strings（6页）、Part 4 - Modify Printing（6页）、Part 5 - Converting ints and floats（2页）。已逐份阅读08_Chapter 2/1_Chapter 2 Code Examples/example1.py至example7.py，分别对应转义、多行串、拼接、切片、重建与输出控制。</p><p>字符串索引SVG、分步推导、Unicode/round边界补充和全部重写解析为本站教学内容；图形不是原课件截图。原代码只在本机核对，不复制含用户数据的材料。尚未核验课程视频与图片内不可抽取文本；不声称覆盖全部官方示例。</p></section><nav class="sequence-nav" aria-label="顺序导航"><a data-sequence="previous" href="ch02-operators-io.html"><span>上一讲</span><strong>② 运算符、输入输出与 f-string</strong></a><a data-sequence="parent" href="part-2.html"><span>返回目录</span><strong>第 2 章 字符串与打印</strong></a><a data-sequence="next" href="ch04-conditionals.html"><span>下一讲</span><strong>④ 条件分支与 match-case</strong></a></nav></article></div></div>
 </main>
-<footer class="foot">内容基于原始课程文件整理 · 生成于 2026-11-29 <a href="#top" class="totop">回到顶部 ↑</a></footer>
+<footer class="foot">内容基于原始课程文件整理 · 生成于 2026-11-23 <a href="#top" class="totop">回到顶部 ↑</a></footer>
 <script>/* One disclosure/navigation contract for every static page. Inlined by build.py. */
 (function () {
   'use strict';
@@ -1162,6 +1156,26 @@ print(t == t[::-1])</code></pre><p>严格比较为False；按“忽略普通空�
 })();
 </script>
 <script src="../../assets/config.js"></script><script src="../../data/learning-catalog.js"></script><script src="../../assets/learning.bundle.js"></script>
+<script defer src="../../assets/katex/katex.min.js"></script>
+<script defer src="../../assets/katex/contrib/auto-render.min.js" onload="renderLUTMath()"></script>
+<script>
+function renderLUTMath() {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "$", right: "$", display: false },
+        { left: "\[", right: "\]", display: true },
+        { left: "\(", right: "\)", display: false }
+      ],
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option"],
+      throwOnError: false
+    });
+  }
+}
+document.addEventListener("DOMContentLoaded", renderLUTMath);
+window.addEventListener("load", renderLUTMath);
+</script>
 <script>
 (function(){
   var bar=document.createElement('div');bar.id='pbar';bar.setAttribute('aria-hidden','true');

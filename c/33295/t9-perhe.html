@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var s=localStorage.getItem("lut-theme");document.querySelector("meta[name=color-scheme]").content=(s==="light"||s==="dark")?s:"light dark";}catch(e){}</script>
 <title>Tunti 9 · 家庭、朋友与「有」结构 · 33295</title>
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
 <style>:root{
   color-scheme:light dark;
   --bg:#f4f6fa; --fg:#18202c; --muted:#5a6575; --line:#e2e7ef; --line-soft:#edf1f7;
@@ -180,6 +181,7 @@ section[data-type="keywords"] table td:first-child{font-weight:600}
 .badge.bad{background:var(--bad-soft);color:var(--bad)}
 .badge.mute{background:var(--chip-bg);color:var(--muted)}
 .badge.purple{background:var(--purple-soft);color:var(--purple)}
+h3 .badge{vertical-align:1px;margin-right:8px;font-size:12px;font-weight:700}
 .chip{display:inline-block;font-size:13px;padding:2.5px 11px;border-radius:99px;background:var(--chip-bg);
   color:var(--chip-fg);margin:3px 6px 3px 0;font-family:Consolas,monospace}
 .chip:hover{color:var(--accent);text-decoration:none}
@@ -546,28 +548,20 @@ sup,sub{line-height:0;font-size:.78em}
   .breadcrumbs [aria-current="page"]{text-decoration:underline}
 }
 
-/* Academic diagrams: responsive, theme-aware, printable. */
-.lecture-page .card[data-type="detail"]{line-height:1.85}
-.math-demo,.proof-panel{margin:1.5rem 0;padding:1.2rem;border:1px solid var(--line);border-radius:12px;background:var(--detail-bg);color:var(--fg)}
-.math-demo svg,.lecture-page figure svg{display:block;width:100%;height:auto;max-height:420px;color:var(--fg)}
-.math-demo label{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;margin:.8rem 0}
-.math-demo input[type="range"]{flex:1;min-width:140px;accent-color:var(--accent)}
-.math-demo output{font-variant-numeric:tabular-nums}
-.math-demo figcaption,.lecture-page figcaption{color:var(--muted);font-size:.92em;margin-top:.75rem}
-.proof-panel summary{font-weight:650;cursor:pointer;padding:.5rem 0}
-.lecture-page pre{max-width:100%;overflow-x:auto;tab-size:4}
-@media(max-width:640px){.math-demo,.proof-panel{padding:.8rem}.math-demo svg text{font-size:14px}}
-@media print{.math-demo input,.math-demo button{display:none}.math-demo,.proof-panel{break-inside:avoid;background:white;color:black}.math-demo svg{max-height:280px}}
+/* ---------- 严谨数学公式与推导卡片视觉增强 ---------- */
+.formula-box{margin:1.15em 0;padding:14px 18px;background:var(--detail-bg);border:1px solid var(--callout-line);border-left:4px solid var(--purple);border-radius:9px;box-shadow:0 1px 3px rgba(0,0,0,0.03);overflow-x:auto}
+.formula-box .katex-display{margin:0.25em 0;text-align:center}
+.formula-box .katex{font-size:1.08em}
+.formula-box.highlight{background:var(--purple-soft);border-color:var(--purple)}
+.formula-line{font-family:"Cascadia Code",Consolas,"SFMono-Regular",Menlo,Monaco,monospace;font-size:1.02em;color:var(--fg);line-height:1.65;text-align:center}
+.formula-box.left .formula-line{text-align:left}
+.step-badge{display:inline-block;padding:2px 7px;font-size:.78em;font-weight:700;border-radius:5px;margin-right:6px;vertical-align:middle}
+.step-badge.step1{background:var(--accent-soft);color:var(--accent-deep)}
+.step-badge.step2{background:var(--purple-soft);color:var(--purple)}
+.step-badge.step3{background:var(--warn-soft);color:var(--warn)}
+.step-badge.ok{background:var(--ok-soft);color:var(--ok)}
+.step-badge.mute{background:var(--detail-bg);border:1px solid var(--line);color:var(--muted)}
 
-.math-demo button{border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);padding:.55rem .9rem;cursor:pointer;font:inherit}.math-demo button:focus-visible,.math-demo input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.lecture-page .academic-figure{margin-inline:0;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
-.academic-figure:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.lecture-page figure.raster-figure img{display:block;width:var(--diagram-width);max-width:none;height:auto}
-@media screen and (max-width:640px){
- .lecture-page .academic-figure svg{min-width:var(--diagram-width,640px);max-height:none}
- .academic-figure::before{content:'图示可横向滚动查看';display:block;color:var(--muted);font-size:.8rem;margin-bottom:.5rem}
-}
-@media print{.lecture-page .academic-figure{overflow:visible}.lecture-page .academic-figure svg{min-width:0}.lecture-page figure.raster-figure img{width:100%;max-width:100%}}
 
 /* Learning controls share the site's semantic tokens and navigation language. */
 .header-actions{display:flex;align-items:center;justify-content:flex-end;gap:.5rem}
@@ -886,7 +880,7 @@ a.cw-name{color:var(--accent-deep)}
 <section id="sec-checklist" class="card" data-type="checklist"><h2 id="s13">说“我有”的三步</h2><ol class="steps"><li>选对拥有者的 adessiivi（minulla / sinulla / hänellä / meillä / teillä / heillä）</li><li>加 on（被拥有的是复数时用 ovat）</li><li>若是否定或疑问，检查宾语格：否定 → partitive；问不确定复数 → 复数 partitive</li></ol><h3 id="s14">家庭话题自查清单</h3><ul class="checklist"><li>人名加格后缀时是否双写（Elli → Ellillä、Anna → Annalla）</li><li><code>hänellä</code> / <code>heillä</code> 是否用 -llä</li><li>数字后的名词是否回到单数 partitive（kaksi lasta）</li><li><code>naimisissa</code> 是否写成复数形式</li><li>描述家庭时是否用 <code>Millainen … on?</code> 开头再答</li></ul></section>
 <section id="sec-mapping" class="card" data-type="mapping"><div class="table-scroll" role="region" tabindex="0" aria-label="讲义表格 11，可横向滚动"><table><tr><th>源文件</th><th>页码</th><th>覆盖知识点</th></tr><tr><td>09_Tunti 8/5_PerheJaYstävät.pptx</td><td>slide 1–3</td><td>核心家庭词、祖父母、孙辈、兄弟姐妹与双胞胎</td></tr><tr><td>09_Tunti 8/5_PerheJaYstävät.pptx</td><td>slide 4</td><td>siviilisääty 与伴侣词（naimisissa、eronnut、leski、sinkku、avomies、puoliso）</td></tr><tr><td>09_Tunti 8/5_PerheJaYstävät.pptx</td><td>slide 5</td><td>朋友层级词（tuttava、naapuri、kaveri、kämppis、bestis）</td></tr><tr><td>09_Tunti 8/4_Kenellä on perus.pptx</td><td>slide 1–4</td><td>Kenellä on / Kenellä ei ole / Onko sinulla 四句问答</td></tr><tr><td>09_Tunti 8/3_TEKSTI 3 KYSY PARILTA.html</td><td>全篇</td><td>Viljala 一家的九个问题</td></tr><tr><td>09_Tunti 8/1_KOTITEHTÄVÄ 7（Sanasto, Viljalan perhe.docx）</td><td>全篇</td><td>perhe、naimisissa、vaimo、aviomies、lapsi、lähellä、vanhemmat、äiti、isä、isoäiti、isoisä、kohta、lapsenlapsi、sisko 十四个词</td></tr><tr><td>（跳过）</td><td>—</td><td>TEKSTI 3 课文正文未随抽取保留，仅保留九问与词汇表；slide 1–6 的人物插图（Papunet）未抽取</td></tr><tr><td>（拓展）</td><td>—</td><td>9.4 的“问用复数 partitive、答用数字 + 单数 partitive”是课件例句（lapsia / kaksi lasta）背后的规则化表述；9.3 的 <code>Eikö sinulla ole…?</code> 为按 8.5 规则补全</td></tr></table></div></section><nav class="sequence-nav" aria-label="顺序导航"><a data-sequence="previous" href="t8-opiskelu.html"><span>上一讲</span><strong>Tunti 8 · 学习、工作与 -ko 问句</strong></a><a data-sequence="parent" href="part-3.html"><span>返回目录</span><strong>第 3 章 否定、学习与家庭</strong></a><a data-sequence="next" href="t10-genetiivi.html"><span>下一讲</span><strong>Tunti 9（上）· 属格与所有格</strong></a></nav></article></div></div>
 </main>
-<footer class="foot">内容基于原始课程文件整理 · 生成于 2026-11-29 <a href="#top" class="totop">回到顶部 ↑</a></footer>
+<footer class="foot">内容基于原始课程文件整理 · 生成于 2026-11-23 <a href="#top" class="totop">回到顶部 ↑</a></footer>
 <script>/* One disclosure/navigation contract for every static page. Inlined by build.py. */
 (function () {
   'use strict';
@@ -1128,6 +1122,26 @@ a.cw-name{color:var(--accent-deep)}
 })();
 </script>
 <script src="../../assets/config.js"></script><script src="../../data/learning-catalog.js"></script><script src="../../assets/learning.bundle.js"></script>
+<script defer src="../../assets/katex/katex.min.js"></script>
+<script defer src="../../assets/katex/contrib/auto-render.min.js" onload="renderLUTMath()"></script>
+<script>
+function renderLUTMath() {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "$", right: "$", display: false },
+        { left: "\[", right: "\]", display: true },
+        { left: "\(", right: "\)", display: false }
+      ],
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option"],
+      throwOnError: false
+    });
+  }
+}
+document.addEventListener("DOMContentLoaded", renderLUTMath);
+window.addEventListener("load", renderLUTMath);
+</script>
 <script>
 (function(){
   var bar=document.createElement('div');bar.id='pbar';bar.setAttribute('aria-hidden','true');

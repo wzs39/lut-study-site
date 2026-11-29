@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var s=localStorage.getItem("lut-theme");document.querySelector("meta[name=color-scheme]").content=(s==="light"||s==="dark")?s:"light dark";}catch(e){}</script>
 <title>① 环境、变量与数据类型 · 30352</title>
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
 <style>:root{
   color-scheme:light dark;
   --bg:#f4f6fa; --fg:#18202c; --muted:#5a6575; --line:#e2e7ef; --line-soft:#edf1f7;
@@ -180,6 +181,7 @@ section[data-type="keywords"] table td:first-child{font-weight:600}
 .badge.bad{background:var(--bad-soft);color:var(--bad)}
 .badge.mute{background:var(--chip-bg);color:var(--muted)}
 .badge.purple{background:var(--purple-soft);color:var(--purple)}
+h3 .badge{vertical-align:1px;margin-right:8px;font-size:12px;font-weight:700}
 .chip{display:inline-block;font-size:13px;padding:2.5px 11px;border-radius:99px;background:var(--chip-bg);
   color:var(--chip-fg);margin:3px 6px 3px 0;font-family:Consolas,monospace}
 .chip:hover{color:var(--accent);text-decoration:none}
@@ -546,28 +548,20 @@ sup,sub{line-height:0;font-size:.78em}
   .breadcrumbs [aria-current="page"]{text-decoration:underline}
 }
 
-/* Academic diagrams: responsive, theme-aware, printable. */
-.lecture-page .card[data-type="detail"]{line-height:1.85}
-.math-demo,.proof-panel{margin:1.5rem 0;padding:1.2rem;border:1px solid var(--line);border-radius:12px;background:var(--detail-bg);color:var(--fg)}
-.math-demo svg,.lecture-page figure svg{display:block;width:100%;height:auto;max-height:420px;color:var(--fg)}
-.math-demo label{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;margin:.8rem 0}
-.math-demo input[type="range"]{flex:1;min-width:140px;accent-color:var(--accent)}
-.math-demo output{font-variant-numeric:tabular-nums}
-.math-demo figcaption,.lecture-page figcaption{color:var(--muted);font-size:.92em;margin-top:.75rem}
-.proof-panel summary{font-weight:650;cursor:pointer;padding:.5rem 0}
-.lecture-page pre{max-width:100%;overflow-x:auto;tab-size:4}
-@media(max-width:640px){.math-demo,.proof-panel{padding:.8rem}.math-demo svg text{font-size:14px}}
-@media print{.math-demo input,.math-demo button{display:none}.math-demo,.proof-panel{break-inside:avoid;background:white;color:black}.math-demo svg{max-height:280px}}
+/* ---------- 严谨数学公式与推导卡片视觉增强 ---------- */
+.formula-box{margin:1.15em 0;padding:14px 18px;background:var(--detail-bg);border:1px solid var(--callout-line);border-left:4px solid var(--purple);border-radius:9px;box-shadow:0 1px 3px rgba(0,0,0,0.03);overflow-x:auto}
+.formula-box .katex-display{margin:0.25em 0;text-align:center}
+.formula-box .katex{font-size:1.08em}
+.formula-box.highlight{background:var(--purple-soft);border-color:var(--purple)}
+.formula-line{font-family:"Cascadia Code",Consolas,"SFMono-Regular",Menlo,Monaco,monospace;font-size:1.02em;color:var(--fg);line-height:1.65;text-align:center}
+.formula-box.left .formula-line{text-align:left}
+.step-badge{display:inline-block;padding:2px 7px;font-size:.78em;font-weight:700;border-radius:5px;margin-right:6px;vertical-align:middle}
+.step-badge.step1{background:var(--accent-soft);color:var(--accent-deep)}
+.step-badge.step2{background:var(--purple-soft);color:var(--purple)}
+.step-badge.step3{background:var(--warn-soft);color:var(--warn)}
+.step-badge.ok{background:var(--ok-soft);color:var(--ok)}
+.step-badge.mute{background:var(--detail-bg);border:1px solid var(--line);color:var(--muted)}
 
-.math-demo button{border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);padding:.55rem .9rem;cursor:pointer;font:inherit}.math-demo button:focus-visible,.math-demo input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.lecture-page .academic-figure{margin-inline:0;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
-.academic-figure:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.lecture-page figure.raster-figure img{display:block;width:var(--diagram-width);max-width:none;height:auto}
-@media screen and (max-width:640px){
- .lecture-page .academic-figure svg{min-width:var(--diagram-width,640px);max-height:none}
- .academic-figure::before{content:'图示可横向滚动查看';display:block;color:var(--muted);font-size:.8rem;margin-bottom:.5rem}
-}
-@media print{.lecture-page .academic-figure{overflow:visible}.lecture-page .academic-figure svg{min-width:0}.lecture-page figure.raster-figure img{width:100%;max-width:100%}}
 
 /* Learning controls share the site's semantic tokens and navigation language. */
 .header-actions{display:flex;align-items:center;justify-content:flex-end;gap:.5rem}
@@ -899,7 +893,7 @@ print(math.isclose(0.1 + 0.2, 0.3, rel_tol=1e-9, abs_tol=1e-12))</code></pre><p>
 <section id="sec-checklist" class="card" data-type="checklist"><h2 id="s14">方法清单</h2><ol><li>确认运行文件、解释器和报错行。</li><li>逐行记录每个名字的绑定值与类型。</li><li>先判断操作含义，再选择显式转换。</li><li>对正数、负数、零和非法文本各试一个例子。</li><li>最后检查输出格式，不用格式化掩盖计算错误。</li></ol></section>
 <section id="sec-mapping" class="card" data-type="mapping"><h2 id="s15">原始资料对应与补充标记</h2><p>原有来源索引保留在本讲source_files字段，课程第一章环境与类型材料作为范围依据。本讲文字、推导表与后三道迁移题为本站重写教学内容，不冒充官方逐字讲稿或考试题；已修正旧答案把3.7//1说成整数3的问题。</p><p>方法拓展：后续可衔接列表别名、函数参数传递与Decimal，但本讲只要求理解名字绑定、基本类型和转换边界；无需提前引入复杂对象模型。</p></section><nav class="sequence-nav" aria-label="顺序导航"><span class="sequence-disabled" data-sequence="previous" aria-disabled="true"><span>上一讲</span><strong>已到开头</strong></span><a data-sequence="parent" href="part-1.html"><span>返回目录</span><strong>第 1 章 入门：类型、运算与输入输出</strong></a><a data-sequence="next" href="ch02-operators-io.html"><span>下一讲</span><strong>② 运算符、输入输出与 f-string</strong></a></nav></article></div></div>
 </main>
-<footer class="foot">内容基于原始课程文件整理 · 生成于 2026-11-29 <a href="#top" class="totop">回到顶部 ↑</a></footer>
+<footer class="foot">内容基于原始课程文件整理 · 生成于 2026-11-23 <a href="#top" class="totop">回到顶部 ↑</a></footer>
 <script>/* One disclosure/navigation contract for every static page. Inlined by build.py. */
 (function () {
   'use strict';
@@ -1141,6 +1135,26 @@ print(math.isclose(0.1 + 0.2, 0.3, rel_tol=1e-9, abs_tol=1e-12))</code></pre><p>
 })();
 </script>
 <script src="../../assets/config.js"></script><script src="../../data/learning-catalog.js"></script><script src="../../assets/learning.bundle.js"></script>
+<script defer src="../../assets/katex/katex.min.js"></script>
+<script defer src="../../assets/katex/contrib/auto-render.min.js" onload="renderLUTMath()"></script>
+<script>
+function renderLUTMath() {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "$", right: "$", display: false },
+        { left: "\[", right: "\]", display: true },
+        { left: "\(", right: "\)", display: false }
+      ],
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option"],
+      throwOnError: false
+    });
+  }
+}
+document.addEventListener("DOMContentLoaded", renderLUTMath);
+window.addEventListener("load", renderLUTMath);
+</script>
 <script>
 (function(){
   var bar=document.createElement('div');bar.id='pbar';bar.setAttribute('aria-hidden','true');
