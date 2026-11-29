@@ -537,3 +537,26 @@ sup,sub{line-height:0;font-size:.78em}
   .navlink[aria-current],.directory-link[aria-current]{border-color:Highlight;color:LinkText}
   .breadcrumbs [aria-current="page"]{text-decoration:underline}
 }
+
+/* Academic diagrams: responsive, theme-aware, printable. */
+.lecture-page .card[data-type="detail"]{line-height:1.85}
+.math-demo,.proof-panel{margin:1.5rem 0;padding:1.2rem;border:1px solid var(--line);border-radius:12px;background:var(--detail-bg);color:var(--fg)}
+.math-demo svg,.lecture-page figure svg{display:block;width:100%;height:auto;max-height:420px;color:var(--fg)}
+.math-demo label{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;margin:.8rem 0}
+.math-demo input[type="range"]{flex:1;min-width:140px;accent-color:var(--accent)}
+.math-demo output{font-variant-numeric:tabular-nums}
+.math-demo figcaption,.lecture-page figcaption{color:var(--muted);font-size:.92em;margin-top:.75rem}
+.proof-panel summary{font-weight:650;cursor:pointer;padding:.5rem 0}
+.lecture-page pre{max-width:100%;overflow-x:auto;tab-size:4}
+@media(max-width:640px){.math-demo,.proof-panel{padding:.8rem}.math-demo svg text{font-size:14px}}
+@media print{.math-demo input,.math-demo button{display:none}.math-demo,.proof-panel{break-inside:avoid;background:white;color:black}.math-demo svg{max-height:280px}}
+
+.math-demo button{border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);padding:.55rem .9rem;cursor:pointer;font:inherit}.math-demo button:focus-visible,.math-demo input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.lecture-page .academic-figure{margin-inline:0;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+.academic-figure:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.lecture-page figure.raster-figure img{display:block;width:var(--diagram-width);max-width:none;height:auto}
+@media screen and (max-width:640px){
+ .lecture-page .academic-figure svg{min-width:var(--diagram-width,640px);max-height:none}
+ .academic-figure::before{content:'图示可横向滚动查看';display:block;color:var(--muted);font-size:.8rem;margin-bottom:.5rem}
+}
+@media print{.lecture-page .academic-figure{overflow:visible}.lecture-page .academic-figure svg{min-width:0}.lecture-page figure.raster-figure img{width:100%;max-width:100%}}

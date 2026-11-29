@@ -47,6 +47,27 @@
 });
 
 ;
+/* practice-identity.js */
+(function(root,factory){
+  var api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.LUTPracticeIdentity=api;
+})(typeof globalThis!=='undefined'?globalThis:this,function(){
+  'use strict';
+  function normalize(value){return String(value||'').replace(/\s+/g,' ').trim();}
+  function resolve(rows,prompt,explicit){
+    var normalized=normalize(prompt);
+    var matches=(rows||[]).filter(function(row){return row.prompt===normalized&&(!explicit||row.id===explicit);});
+    return matches.length===1?matches[0]:null;
+  }
+  function locate(registry,id){
+    var parts=id.split('/'),lecture=parts.slice(0,2).join('/');
+    var rows=registry&&registry.questions&&registry.questions[lecture]||[];
+    var index=rows.findIndex(function(row){return row.id===parts[2];});
+    return index<0?null:{row:rows[index],number:index+1};
+  }
+  return {normalize:normalize,resolve:resolve,locate:locate};
+});
+
+;
 /* study-store.js */
 (function (root, factory) {
   var api = factory();
@@ -54,11 +75,11 @@
   else root.LUTStudyStore = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
-  var KEY = 'lut-learning-v1', LEGACY = 'lut-review-v1';
+  var KEY = 'lut-learning-v1', LEGACY = 'lut-review-v1', BACKUP = 'lut-learning-before-practice-ids-v1', MAX_IMPORT_CHARS = 8000000;
   var STATUSES = ['new', 'learning', 'review', 'mastered'];
   var PRACTICE = ['todo', 'done', 'wrong', 'retry'];
   var ID = /^[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+$/;
-  var QUESTION = /^[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+\/practice-[1-9]\d*$/;
+  var QUESTION = /^[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+\/(?:practice|question)-[1-9]\d*$/;
   function object(value) { return value && typeof value === 'object' && !Array.isArray(value); }
   function text(value, max) { return typeof value === 'string' ? value.slice(0, max) : ''; }
   function time(value) { return Number.isFinite(value) ? Math.max(0, Math.min(4102444800000, value)) : 0; }
@@ -95,6 +116,16 @@
   function create(storage, options) {
     options = options || {};
     var clock = options.now || Date.now, memory = defaults(), dirty = false;
+    var aliases = options.practiceAliases || {}, proofs = options.practiceProofs || {};
+    function migratePractice(state) {
+      Object.entries(aliases).forEach(function(pair){
+        var oldId=pair[0],newId=pair[1];
+        if(!QUESTION.test(oldId)||!QUESTION.test(newId)||!oldId.includes('/practice-')||!newId.includes('/question-')||oldId.split('/').slice(0,2).join('/')!==newId.split('/').slice(0,2).join('/'))return;
+        var old=state.practice[oldId],current=state.practice[newId];
+        if(old&&typeof proofs[oldId]==='string'&&old.prompt.replace(/\s+/g,' ').trim()===proofs[oldId]&&(!current||old.updatedAt>current.updatedAt))state.practice[newId]=Object.assign({},old);
+      });
+      return state;
+    }
     function read() {
       var state = memory;
       if (!dirty) {
@@ -106,11 +137,13 @@
           });
         } catch (_) { /* Corrupt legacy data must not prevent reading current progress. */ }
       }
-      memory = clean(state); return clean(memory);
+      memory = clean(migratePractice(state)); return clean(memory);
     }
     function save(state, legacyId) {
-      memory = clean(state);
+      memory = clean(migratePractice(state));
       try {
+        var original=storage.getItem(KEY);
+        if(original!==null&&storage.getItem(BACKUP)===null)storage.setItem(BACKUP,original);
         storage.setItem(KEY, JSON.stringify(memory));
         if (legacyId) {
           var old;
@@ -140,7 +173,7 @@
       var state = read(); state.preferences = preferences(Object.assign({},state.preferences,patch)); return save(state);
     }
     function importData(serialized) {
-      if (typeof serialized !== 'string' || serialized.length > 2000000) throw new Error('备份文件过大或格式无效');
+      if (typeof serialized !== 'string' || serialized.length > MAX_IMPORT_CHARS) throw new Error('备份文件过大或格式无效');
       var incoming = JSON.parse(serialized);
       if (!object(incoming) || incoming.schema !== 'lut-learning' || incoming.version !== 1 || !object(incoming.lectures) || !object(incoming.practice)) throw new Error('请选择本站导出的学习记录备份');
       Object.entries(incoming.lectures).forEach(function (entry) {
@@ -163,7 +196,7 @@
       setLecture:setLecture,setPractice:setPractice,setPreferences:setPreferences,
       exportData:function(){return JSON.stringify(read(),null,2);},importData:importData};
   }
-  return {create:create,statuses:STATUSES,practiceStatuses:PRACTICE,key:KEY,legacyKey:LEGACY};
+  return {create:create,statuses:STATUSES,practiceStatuses:PRACTICE,key:KEY,legacyKey:LEGACY,migrationBackupKey:BACKUP,maxImportChars:MAX_IMPORT_CHARS};
 });
 
 ;
@@ -176,7 +209,7 @@
   var labels = {new:'未开始',learning:'学习中',review:'待复习',mastered:'已掌握'};
   var storage;
   try { storage = localStorage; } catch (_) { storage = {getItem:function(){return null;},setItem:function(){throw new Error('storage unavailable');}}; }
-  var store = LUTStudyStore.create(storage,{ids:catalogue.lectures.map(function(row){return row.id;})});
+  var store = LUTStudyStore.create(storage,{ids:catalogue.lectures.map(function(row){return row.id;}),practiceAliases:catalogue.practice&&catalogue.practice.aliases,practiceProofs:catalogue.practice&&catalogue.practice.legacyPrompts});
   var notice = document.createElement('p'); notice.id='study-notice';notice.className='study-notice';notice.hidden=true;
   notice.setAttribute('role','status');document.body.appendChild(notice);
   var noticeTimer, warned=false;
@@ -256,7 +289,7 @@
   var importInput=document.getElementById('import-study');
   if(importInput)importInput.addEventListener('change',function(){
     var file=importInput.files[0];if(!file)return;
-    if(file.size>2000000){notify('请选择小于 2 MB 的本站学习记录备份。');importInput.value='';return;}
+    if(file.size>store.maxImportChars*4){notify('备份文件过大，请选择较小的本站学习记录备份。');importInput.value='';return;}
     file.text().then(function(text){commit(store.importData(text),'学习记录已合并。');}).catch(function(error){notify('导入未完成：'+error.message);}).finally(function(){importInput.value='';});
   });
   window.LUTLearning={store:store,commit:commit,notify:notify,refresh:refresh,entries:entries,prefix:prefix,labels:labels};
@@ -394,11 +427,91 @@
   });
 })();
 
+/* Progressive enhancement; static derivation remains available offline. */
+(function(){
+'use strict';
+function init(){document.querySelectorAll('[data-unit-circle]').forEach(function(box){
+ if(box.dataset.ready)return;box.dataset.ready='1';
+ var label=document.createElement('label');label.textContent='调整辐角 θ（度） ';
+ var slider=document.createElement('input');slider.type='range';slider.min='-180';slider.max='180';slider.value='45';slider.setAttribute('aria-label','复数辐角，单位度');
+ var output=document.createElement('output');label.append(slider,output);box.append(label);
+ var ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 400 300');svg.setAttribute('role','img');svg.setAttribute('aria-label','单位圆上复数的实部与虚部投影');
+ function el(tag,attrs){var e=document.createElementNS(ns,tag);Object.keys(attrs).forEach(function(k){e.setAttribute(k,attrs[k]);});svg.append(e);return e;}
+ el('circle',{cx:200,cy:150,r:110,fill:'none',stroke:'currentColor'});
+ el('path',{d:'M65 150H335 M200 15V285',stroke:'currentColor',opacity:'.5'});
+ var ray=el('line',{x1:200,y1:150,stroke:'var(--accent)', 'stroke-width':3});
+ var projection=el('path',{fill:'none',stroke:'currentColor','stroke-dasharray':'5 4'});
+ var point=el('circle',{r:5,fill:'var(--accent)'});
+ var tx=el('text',{x:340,y:145,fill:'currentColor'});tx.textContent='Re';
+ var ty=el('text',{x:210,y:24,fill:'currentColor'});ty.textContent='Im';box.append(svg);
+ var reset=document.createElement('button');reset.type='button';reset.className='study-button';reset.textContent='重置为45°';box.append(reset);
+ function draw(){var a=Number(slider.value)*Math.PI/180,x=Math.cos(a),y=Math.sin(a),px=200+110*x,py=150-110*y;ray.setAttribute('x2',px);ray.setAttribute('y2',py);point.setAttribute('cx',px);point.setAttribute('cy',py);projection.setAttribute('d','M'+px+' 150V'+py+'H200');output.textContent=slider.value+'°；cos θ ≈ '+(Math.abs(x)<0.0005?0:x).toFixed(3)+'，sin θ ≈ '+(Math.abs(y)<0.0005?0:y).toFixed(3);}
+ slider.addEventListener('input',draw);reset.addEventListener('click',function(){slider.value='45';draw();});draw();
+});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+
+/* A chosen epsilon determines delta analytically; the picture illustrates that proof. */
+(function(){
+function init(){document.querySelectorAll('article figure:has(svg)').forEach(function(figure){
+ var svg=figure.querySelector('svg'),view=svg.viewBox.baseVal;
+ if(view.width)figure.style.setProperty('--diagram-width',view.width+'px');
+ figure.classList.add('academic-figure');figure.tabIndex=0;
+ figure.setAttribute('role','region');figure.setAttribute('aria-label',(svg.getAttribute('aria-label')||'课程图示')+'；小屏幕可横向滚动查看');
+});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+
+(function(){
+'use strict';
+function init(){document.querySelectorAll('article figure[data-diagram-width]').forEach(function(figure){
+ figure.style.setProperty('--diagram-width',figure.dataset.diagramWidth+'px');
+ figure.classList.add('academic-figure','raster-figure');figure.tabIndex=0;figure.setAttribute('role','region');
+ var img=figure.querySelector('img');figure.setAttribute('aria-label',(img&&img.alt||'课程图表')+'；小屏幕可横向滚动查看');
+});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+
+(function(){
+'use strict';
+function init(){document.querySelectorAll('[data-limit-proof]').forEach(function(box){
+ if(box.dataset.ready)return;box.dataset.ready='1';
+ var label=document.createElement('label');label.textContent='选择 ε ';
+ var slider=document.createElement('input');slider.type='range';slider.min='0.1';slider.max='1.5';slider.step='0.1';slider.value='1';slider.setAttribute('aria-label','极限证明中的正数 epsilon');
+ var output=document.createElement('output');label.append(slider,output);box.append(label);
+ var ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 480 340');svg.setAttribute('role','img');svg.setAttribute('aria-label','直线 y=2x+1 在点(1,3)附近的 epsilon 与 delta 开邻域');
+ function el(tag,attrs){var e=document.createElementNS(ns,tag);Object.keys(attrs).forEach(function(k){e.setAttribute(k,attrs[k]);});svg.append(e);return e;}
+ function x(v){return 65+v*140;}function y(v){return 310-v*55;}
+ var horizontal=el('rect',{x:45,width:410,fill:'var(--accent)',opacity:'.12'});
+ var vertical=el('rect',{y:20,height:290,fill:'var(--ok)',opacity:'.14'});
+ el('path',{d:'M45 310H455 M65 325V20',stroke:'currentColor',fill:'none'});
+ el('path',{d:'M'+x(0)+' '+y(1)+'L'+x(2.5)+' '+y(6),stroke:'var(--accent)','stroke-width':3,fill:'none'});
+ var boundaries=el('path',{stroke:'currentColor','stroke-dasharray':'5 5',opacity:'.65',fill:'none'});
+ el('circle',{cx:x(1),cy:y(3),r:5,fill:'var(--card)',stroke:'currentColor','stroke-width':2});
+ [['x',452,333],['y',48,20],['y = 2x + 1',310,44],['(1, 3)',x(1)+9,y(3)-10]].forEach(function(a){el('text',{x:a[1],y:a[2],fill:'currentColor'}).textContent=a[0];});
+ var lower=el('text',{x:70,fill:'currentColor'}),upper=el('text',{x:70,fill:'currentColor'});
+ box.append(svg);
+ var proof=document.createElement('p');proof.className='demo-proof';box.append(proof);
+ var reset=document.createElement('button');reset.type='button';reset.className='study-button';reset.textContent='重置 ε = 1';box.append(reset);
+ function draw(){var e=Number(slider.value),d=e/2;
+  horizontal.setAttribute('y',y(3+e));horizontal.setAttribute('height',110*e);
+  vertical.setAttribute('x',x(1-d));vertical.setAttribute('width',280*d);
+  boundaries.setAttribute('d','M45 '+y(3-e)+'H455 M45 '+y(3+e)+'H455 M'+x(1-d)+' 20V310 M'+x(1+d)+' 20V310');
+  lower.setAttribute('y',y(3-e)+18);lower.textContent='3 − ε';upper.setAttribute('y',y(3+e)-7);upper.textContent='3 + ε';
+  output.textContent=e.toFixed(1)+'；δ = ε/2 = '+d.toFixed(2);
+  proof.textContent='对任意 ε > 0，取 δ = ε/2 > 0。若 0 < |x − 1| < δ，则 |(2x + 1) − 3| = 2|x − 1| < 2δ = ε。虚线为开邻域边界；滑块只展示有限范围，以上代数推导适用于所有 ε > 0。';
+ }
+ slider.addEventListener('input',draw);reset.addEventListener('click',function(){slider.value='1';draw();});draw();
+});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+
 ;
 /* practice.js */
 (function () {
   'use strict';
   var app=window.LUTLearning;if(!app)return;
+  var identity=window.LUTPracticeIdentity, registry=(window.LUT_LEARNING_CATALOG||{}).practice||{questions:{},aliases:{}};
   var section=document.querySelector('article[data-lecture-id] #sec-practice');
   var statuses={todo:'未做',done:'已完成',wrong:'做错了',retry:'需要重做'};
   if(section){
@@ -414,15 +527,20 @@
       var prompt='';
       if(detailsFallback){
         var prev=question.previousElementSibling;
-        prompt=(prev&&prev.tagName==='P'?prev.textContent:question.querySelector('summary')?question.querySelector('summary').textContent:'').trim().slice(0,1200);
+        prompt=(prev&&prev.tagName==='P'?prev.textContent:question.querySelector('summary')?question.querySelector('summary').textContent:'').trim();
       }else{
         var copy=question.cloneNode(true);copy.querySelectorAll('details,.ans').forEach(function(answer){answer.remove();});
-        prompt=copy.textContent.trim().slice(0,1200);
+        prompt=copy.textContent.trim();
       }
-      var id=lecture+'/practice-'+(index+1);
+      var match=identity&&identity.resolve(registry.questions[lecture],prompt,question.dataset.practiceKey);
+      if(!match){
+        var warning=document.createElement('p');warning.className='sub';warning.textContent='此题的学习记录对应关系待确认，暂不能标记或收藏。';question.after(warning);return;
+      }
+      var id=lecture+'/'+match.id;
+      prompt=identity.normalize(prompt).slice(0,1200);
       var anchorTarget=detailsFallback&&question.previousElementSibling&&question.previousElementSibling.tagName==='P'?question.previousElementSibling:question;
-      if(!anchorTarget.id)anchorTarget.id='practice-'+(index+1);
-      else{var anchor=document.createElement('span');anchor.id='practice-'+(index+1);anchor.className='practice-anchor';anchor.tabIndex=-1;anchorTarget.prepend(anchor);}
+      if(!anchorTarget.id)anchorTarget.id=match.id;
+      else{var anchor=document.createElement('span');anchor.id=match.id;anchor.className='practice-anchor';anchor.tabIndex=-1;anchorTarget.prepend(anchor);}
       var controls=document.createElement('div');controls.className='practice-controls';
       var label=document.createElement('label');label.textContent=questions.length>1?'第 '+(index+1)+' 题自评':'本讲练习自评';
       var select=document.createElement('select');select.name='practice-status-'+(index+1);select.dataset.practiceId=id;
@@ -436,12 +554,13 @@
       else question.appendChild(controls);
       refresh();addEventListener('lut:learning-changed',refresh);
     });
-    if(/^#practice-\d+$/.test(location.hash)){var target=document.getElementById(location.hash.slice(1));if(target){target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'start',behavior:'instant'});}}
+    if(/^#(?:practice|question)-\d+$/.test(location.hash)){var fragment=location.hash.slice(1);var alias=registry.aliases[lecture+'/'+fragment];if(alias)fragment=alias.split('/')[2];var target=document.getElementById(fragment);if(target){target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'start',behavior:'instant'});}}
   }
   var list=document.getElementById('practice-book-list');if(!list)return;
   var course=document.getElementById('practice-course'),filter=document.getElementById('practice-filter');
   function render(){
-    var records=Object.entries(app.store.read().practice).filter(function(pair){return pair[1].bookmarked||['wrong','retry'].includes(pair[1].status);});
+    var state=app.store.read();
+    var records=Object.entries(state.practice).filter(function(pair){return !(registry.aliases[pair[0]]&&state.practice[registry.aliases[pair[0]]]&&identity.normalize(pair[1].prompt)===(registry.legacyPrompts||{})[pair[0]])&&(pair[1].bookmarked||['wrong','retry'].includes(pair[1].status));});
     document.getElementById('practice-book-count').textContent=String(records.length);
     records=records.filter(function(pair){
       return(!course.value||pair[0].split('/')[0]===course.value)&&(filter.value==='all'||(filter.value==='bookmarked'?pair[1].bookmarked:pair[1].status===filter.value));
@@ -449,9 +568,13 @@
     list.replaceChildren();
     if(!records.length){var empty=document.createElement('p');empty.className='sub';empty.textContent='当前筛选下没有错题或收藏。在讲义的练习板块标记后会显示在这里。';list.appendChild(empty);return;}
     records.forEach(function(pair){
-      var id=pair[0],row=pair[1],lectureId=id.split('/').slice(0,2).join('/'),entry=app.entries.get(lectureId);if(!entry)return;
+      var id=pair[0],row=pair[1],lectureId=id.split('/').slice(0,2).join('/'),entry=app.entries.get(lectureId);
       var item=document.createElement('div');item.className='practice-book-item';
-      var a=document.createElement('a');a.href=app.prefix+entry.url+'#'+id.split('/')[2];a.textContent=entry.title+' · 第 '+id.split('-').pop()+' 题';item.appendChild(a);
+      var current=identity&&identity.locate(registry,id);
+      var a=document.createElement(current&&entry?'a':'span');
+      if(current&&entry){a.href=app.prefix+entry.url+'#'+current.row.id;a.textContent=entry.title+' · 第 '+current.number+' 题';}
+      else a.textContent=(entry?entry.title:lectureId)+' · '+(id.includes('/practice-')?'旧记录对应关系待确认':'题目已退役或暂不可用');
+      item.appendChild(a);
       var state=document.createElement('span');state.className='study-state';state.textContent=statuses[row.status]+(row.bookmarked?' · 已收藏':'');item.appendChild(state);
       var prompt=document.createElement('p');prompt.textContent=row.prompt.slice(0,260);item.appendChild(prompt);
       var done=document.createElement('button');done.type='button';done.className='study-button';done.textContent='已完成重做';done.addEventListener('click',function(){app.commit(app.store.setPractice(id,{status:'done',bookmarked:row.bookmarked}));});item.appendChild(done);

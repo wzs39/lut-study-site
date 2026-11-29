@@ -6,7 +6,7 @@
   var labels = {new:'未开始',learning:'学习中',review:'待复习',mastered:'已掌握'};
   var storage;
   try { storage = localStorage; } catch (_) { storage = {getItem:function(){return null;},setItem:function(){throw new Error('storage unavailable');}}; }
-  var store = LUTStudyStore.create(storage,{ids:catalogue.lectures.map(function(row){return row.id;})});
+  var store = LUTStudyStore.create(storage,{ids:catalogue.lectures.map(function(row){return row.id;}),practiceAliases:catalogue.practice&&catalogue.practice.aliases,practiceProofs:catalogue.practice&&catalogue.practice.legacyPrompts});
   var notice = document.createElement('p'); notice.id='study-notice';notice.className='study-notice';notice.hidden=true;
   notice.setAttribute('role','status');document.body.appendChild(notice);
   var noticeTimer, warned=false;
@@ -86,7 +86,7 @@
   var importInput=document.getElementById('import-study');
   if(importInput)importInput.addEventListener('change',function(){
     var file=importInput.files[0];if(!file)return;
-    if(file.size>2000000){notify('请选择小于 2 MB 的本站学习记录备份。');importInput.value='';return;}
+    if(file.size>store.maxImportChars*4){notify('备份文件过大，请选择较小的本站学习记录备份。');importInput.value='';return;}
     file.text().then(function(text){commit(store.importData(text),'学习记录已合并。');}).catch(function(error){notify('导入未完成：'+error.message);}).finally(function(){importInput.value='';});
   });
   window.LUTLearning={store:store,commit:commit,notify:notify,refresh:refresh,entries:entries,prefix:prefix,labels:labels};

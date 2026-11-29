@@ -8,8 +8,9 @@ class SearchDataTests(unittest.TestCase):
     def test_all_lectures_and_body_sections_are_searchable(self):
         courses = builder.load_courses()
         data = build_search_data(courses, lambda body: builder.decorate(builder.add_section_ids(body))[0])
-        self.assertEqual(len(data["lectures"]), 133)
-        self.assertGreaterEqual(len(data["documents"]), 133 * 8)
+        expected = sum(len(course["lectures"]) for course in courses)
+        self.assertEqual(len(data["lectures"]), expected)
+        self.assertGreaterEqual(len(data["documents"]), expected * 8)
         ids = [doc["id"] for doc in data["documents"]]
         self.assertEqual(len(ids), len(set(ids)))
         for doc in data["documents"]:

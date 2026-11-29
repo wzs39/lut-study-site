@@ -4,11 +4,11 @@
   else root.LUTStudyStore = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
-  var KEY = 'lut-learning-v1', LEGACY = 'lut-review-v1';
+  var KEY = 'lut-learning-v1', LEGACY = 'lut-review-v1', BACKUP = 'lut-learning-before-practice-ids-v1', MAX_IMPORT_CHARS = 8000000;
   var STATUSES = ['new', 'learning', 'review', 'mastered'];
   var PRACTICE = ['todo', 'done', 'wrong', 'retry'];
   var ID = /^[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+$/;
-  var QUESTION = /^[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+\/practice-[1-9]\d*$/;
+  var QUESTION = /^[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+\/(?:practice|question)-[1-9]\d*$/;
   function object(value) { return value && typeof value === 'object' && !Array.isArray(value); }
   function text(value, max) { return typeof value === 'string' ? value.slice(0, max) : ''; }
   function time(value) { return Number.isFinite(value) ? Math.max(0, Math.min(4102444800000, value)) : 0; }
@@ -45,6 +45,16 @@
   function create(storage, options) {
     options = options || {};
     var clock = options.now || Date.now, memory = defaults(), dirty = false;
+    var aliases = options.practiceAliases || {}, proofs = options.practiceProofs || {};
+    function migratePractice(state) {
+      Object.entries(aliases).forEach(function(pair){
+        var oldId=pair[0],newId=pair[1];
+        if(!QUESTION.test(oldId)||!QUESTION.test(newId)||!oldId.includes('/practice-')||!newId.includes('/question-')||oldId.split('/').slice(0,2).join('/')!==newId.split('/').slice(0,2).join('/'))return;
+        var old=state.practice[oldId],current=state.practice[newId];
+        if(old&&typeof proofs[oldId]==='string'&&old.prompt.replace(/\s+/g,' ').trim()===proofs[oldId]&&(!current||old.updatedAt>current.updatedAt))state.practice[newId]=Object.assign({},old);
+      });
+      return state;
+    }
     function read() {
       var state = memory;
       if (!dirty) {
@@ -56,11 +66,13 @@
           });
         } catch (_) { /* Corrupt legacy data must not prevent reading current progress. */ }
       }
-      memory = clean(state); return clean(memory);
+      memory = clean(migratePractice(state)); return clean(memory);
     }
     function save(state, legacyId) {
-      memory = clean(state);
+      memory = clean(migratePractice(state));
       try {
+        var original=storage.getItem(KEY);
+        if(original!==null&&storage.getItem(BACKUP)===null)storage.setItem(BACKUP,original);
         storage.setItem(KEY, JSON.stringify(memory));
         if (legacyId) {
           var old;
@@ -90,7 +102,7 @@
       var state = read(); state.preferences = preferences(Object.assign({},state.preferences,patch)); return save(state);
     }
     function importData(serialized) {
-      if (typeof serialized !== 'string' || serialized.length > 2000000) throw new Error('备份文件过大或格式无效');
+      if (typeof serialized !== 'string' || serialized.length > MAX_IMPORT_CHARS) throw new Error('备份文件过大或格式无效');
       var incoming = JSON.parse(serialized);
       if (!object(incoming) || incoming.schema !== 'lut-learning' || incoming.version !== 1 || !object(incoming.lectures) || !object(incoming.practice)) throw new Error('请选择本站导出的学习记录备份');
       Object.entries(incoming.lectures).forEach(function (entry) {
@@ -113,5 +125,5 @@
       setLecture:setLecture,setPractice:setPractice,setPreferences:setPreferences,
       exportData:function(){return JSON.stringify(read(),null,2);},importData:importData};
   }
-  return {create:create,statuses:STATUSES,practiceStatuses:PRACTICE,key:KEY,legacyKey:LEGACY};
+  return {create:create,statuses:STATUSES,practiceStatuses:PRACTICE,key:KEY,legacyKey:LEGACY,migrationBackupKey:BACKUP,maxImportChars:MAX_IMPORT_CHARS};
 });

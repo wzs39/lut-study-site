@@ -125,3 +125,82 @@
     context.remove();try{var url=new URL(location.href);url.searchParams.delete('find');history.replaceState(null,'',url);}catch(_){}
   });
 })();
+
+/* Progressive enhancement; static derivation remains available offline. */
+(function(){
+'use strict';
+function init(){document.querySelectorAll('[data-unit-circle]').forEach(function(box){
+ if(box.dataset.ready)return;box.dataset.ready='1';
+ var label=document.createElement('label');label.textContent='调整辐角 θ（度） ';
+ var slider=document.createElement('input');slider.type='range';slider.min='-180';slider.max='180';slider.value='45';slider.setAttribute('aria-label','复数辐角，单位度');
+ var output=document.createElement('output');label.append(slider,output);box.append(label);
+ var ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 400 300');svg.setAttribute('role','img');svg.setAttribute('aria-label','单位圆上复数的实部与虚部投影');
+ function el(tag,attrs){var e=document.createElementNS(ns,tag);Object.keys(attrs).forEach(function(k){e.setAttribute(k,attrs[k]);});svg.append(e);return e;}
+ el('circle',{cx:200,cy:150,r:110,fill:'none',stroke:'currentColor'});
+ el('path',{d:'M65 150H335 M200 15V285',stroke:'currentColor',opacity:'.5'});
+ var ray=el('line',{x1:200,y1:150,stroke:'var(--accent)', 'stroke-width':3});
+ var projection=el('path',{fill:'none',stroke:'currentColor','stroke-dasharray':'5 4'});
+ var point=el('circle',{r:5,fill:'var(--accent)'});
+ var tx=el('text',{x:340,y:145,fill:'currentColor'});tx.textContent='Re';
+ var ty=el('text',{x:210,y:24,fill:'currentColor'});ty.textContent='Im';box.append(svg);
+ var reset=document.createElement('button');reset.type='button';reset.className='study-button';reset.textContent='重置为45°';box.append(reset);
+ function draw(){var a=Number(slider.value)*Math.PI/180,x=Math.cos(a),y=Math.sin(a),px=200+110*x,py=150-110*y;ray.setAttribute('x2',px);ray.setAttribute('y2',py);point.setAttribute('cx',px);point.setAttribute('cy',py);projection.setAttribute('d','M'+px+' 150V'+py+'H200');output.textContent=slider.value+'°；cos θ ≈ '+(Math.abs(x)<0.0005?0:x).toFixed(3)+'，sin θ ≈ '+(Math.abs(y)<0.0005?0:y).toFixed(3);}
+ slider.addEventListener('input',draw);reset.addEventListener('click',function(){slider.value='45';draw();});draw();
+});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+
+/* A chosen epsilon determines delta analytically; the picture illustrates that proof. */
+(function(){
+function init(){document.querySelectorAll('article figure:has(svg)').forEach(function(figure){
+ var svg=figure.querySelector('svg'),view=svg.viewBox.baseVal;
+ if(view.width)figure.style.setProperty('--diagram-width',view.width+'px');
+ figure.classList.add('academic-figure');figure.tabIndex=0;
+ figure.setAttribute('role','region');figure.setAttribute('aria-label',(svg.getAttribute('aria-label')||'课程图示')+'；小屏幕可横向滚动查看');
+});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+
+(function(){
+'use strict';
+function init(){document.querySelectorAll('article figure[data-diagram-width]').forEach(function(figure){
+ figure.style.setProperty('--diagram-width',figure.dataset.diagramWidth+'px');
+ figure.classList.add('academic-figure','raster-figure');figure.tabIndex=0;figure.setAttribute('role','region');
+ var img=figure.querySelector('img');figure.setAttribute('aria-label',(img&&img.alt||'课程图表')+'；小屏幕可横向滚动查看');
+});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+
+(function(){
+'use strict';
+function init(){document.querySelectorAll('[data-limit-proof]').forEach(function(box){
+ if(box.dataset.ready)return;box.dataset.ready='1';
+ var label=document.createElement('label');label.textContent='选择 ε ';
+ var slider=document.createElement('input');slider.type='range';slider.min='0.1';slider.max='1.5';slider.step='0.1';slider.value='1';slider.setAttribute('aria-label','极限证明中的正数 epsilon');
+ var output=document.createElement('output');label.append(slider,output);box.append(label);
+ var ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 480 340');svg.setAttribute('role','img');svg.setAttribute('aria-label','直线 y=2x+1 在点(1,3)附近的 epsilon 与 delta 开邻域');
+ function el(tag,attrs){var e=document.createElementNS(ns,tag);Object.keys(attrs).forEach(function(k){e.setAttribute(k,attrs[k]);});svg.append(e);return e;}
+ function x(v){return 65+v*140;}function y(v){return 310-v*55;}
+ var horizontal=el('rect',{x:45,width:410,fill:'var(--accent)',opacity:'.12'});
+ var vertical=el('rect',{y:20,height:290,fill:'var(--ok)',opacity:'.14'});
+ el('path',{d:'M45 310H455 M65 325V20',stroke:'currentColor',fill:'none'});
+ el('path',{d:'M'+x(0)+' '+y(1)+'L'+x(2.5)+' '+y(6),stroke:'var(--accent)','stroke-width':3,fill:'none'});
+ var boundaries=el('path',{stroke:'currentColor','stroke-dasharray':'5 5',opacity:'.65',fill:'none'});
+ el('circle',{cx:x(1),cy:y(3),r:5,fill:'var(--card)',stroke:'currentColor','stroke-width':2});
+ [['x',452,333],['y',48,20],['y = 2x + 1',310,44],['(1, 3)',x(1)+9,y(3)-10]].forEach(function(a){el('text',{x:a[1],y:a[2],fill:'currentColor'}).textContent=a[0];});
+ var lower=el('text',{x:70,fill:'currentColor'}),upper=el('text',{x:70,fill:'currentColor'});
+ box.append(svg);
+ var proof=document.createElement('p');proof.className='demo-proof';box.append(proof);
+ var reset=document.createElement('button');reset.type='button';reset.className='study-button';reset.textContent='重置 ε = 1';box.append(reset);
+ function draw(){var e=Number(slider.value),d=e/2;
+  horizontal.setAttribute('y',y(3+e));horizontal.setAttribute('height',110*e);
+  vertical.setAttribute('x',x(1-d));vertical.setAttribute('width',280*d);
+  boundaries.setAttribute('d','M45 '+y(3-e)+'H455 M45 '+y(3+e)+'H455 M'+x(1-d)+' 20V310 M'+x(1+d)+' 20V310');
+  lower.setAttribute('y',y(3-e)+18);lower.textContent='3 − ε';upper.setAttribute('y',y(3+e)-7);upper.textContent='3 + ε';
+  output.textContent=e.toFixed(1)+'；δ = ε/2 = '+d.toFixed(2);
+  proof.textContent='对任意 ε > 0，取 δ = ε/2 > 0。若 0 < |x − 1| < δ，则 |(2x + 1) − 3| = 2|x − 1| < 2δ = ε。虚线为开邻域边界；滑块只展示有限范围，以上代数推导适用于所有 ε > 0。';
+ }
+ slider.addEventListener('input',draw);reset.addEventListener('click',function(){slider.value='1';draw();});draw();
+});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();

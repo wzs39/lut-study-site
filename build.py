@@ -22,6 +22,7 @@ import json
 import os
 import re
 import sys
+from html.parser import HTMLParser
 from site_navigation import NavItem, breadcrumbs, course_tree, page_frame, site_navigation, sequence_navigation
 from learning_data import build_search_data, script_json
 from learning_views import home_widgets, search_box, course_progress, lecture_controls, reading_controls
@@ -176,7 +177,7 @@ def fix_assets(html_text, prefix=""):
     """内容里写 assets/img|media/... 相对路径；按页面深度补前缀，使讲义页与合订本都可用。"""
     if not html_text or not prefix:
         return html_text
-    return html_text.replace('src="assets/', 'src="' + prefix + 'assets/')
+    return html_text.replace('src="assets/', 'src="' + prefix + 'assets/').replace('href="examples/', 'href="' + prefix + 'examples/')
 
 
 def decorate(body):
@@ -1189,12 +1190,105 @@ def check(courses):
     return bad
 
 
+
+def practice_questions(body):
+    """Mirror practice.js selection and DOM textContent without third-party parsers."""
+    class Tree(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.root = {"tag":"root", "attrs":{}, "children":[]}
+            self.stack = [self.root]
+        def handle_starttag(self, tag, attrs):
+            node = {"tag":tag, "attrs":dict(attrs), "children":[]}
+            self.stack[-1]["children"].append(node)
+            if tag not in {"area","base","br","col","embed","hr","img","input","link","meta","param","source","track","wbr"}:
+                self.stack.append(node)
+        def handle_startendtag(self, tag, attrs):
+            self.handle_starttag(tag, attrs)
+            if self.stack[-1]["tag"] == tag: self.stack.pop()
+        def handle_endtag(self, tag):
+            for i in range(len(self.stack)-1, 0, -1):
+                if self.stack[i]["tag"] == tag:
+                    self.stack = self.stack[:i]
+                    break
+        def handle_data(self, value):
+            self.stack[-1]["children"].append(value)
+    def elements(node):
+        return [x for x in node["children"] if isinstance(x, dict)]
+    def walk(node):
+        yield node
+        for child in elements(node): yield from walk(child)
+    def text(node, exclude=False):
+        if exclude and (node["tag"] == "details" or "ans" in node["attrs"].get("class", "").split()): return ""
+        return "".join(x if isinstance(x, str) else text(x, exclude) for x in node["children"])
+    parser = Tree(); parser.feed(body)
+    sections = [x for x in walk(parser.root) if x["tag"] == "section" and x["attrs"].get("data-type") == "practice"]
+    if len(sections) != 1: raise ValueError("Expected exactly one practice section")
+    section = sections[0]; children = elements(section); questions = []
+    for child in children:
+        if "qa" in child["attrs"].get("class", "").split(): questions.append(child)
+        elif child["tag"] in {"ol", "ul"}: questions.extend(x for x in elements(child) if x["tag"] == "li")
+    fallback = False
+    if not questions:
+        questions = [x for x in children if x["tag"] == "details"]
+        fallback = bool(questions)
+        if not questions: questions = [section]
+    result = []
+    for question in questions:
+        if fallback:
+            i = children.index(question); previous = children[i-1] if i else None
+            target = previous if previous and previous["tag"] == "p" else next((x for x in walk(question) if x["tag"] == "summary"), question)
+            prompt = text(target)
+        else: prompt = text(question, True)
+        result.append({"prompt":re.sub(r"\s+", " ", prompt).strip(), "stored_prompt":re.sub(r"\s+", " ", prompt.strip()[:1200]).strip(), "explicit":question["attrs"].get("data-practice-key", "")})
+    return result
+
+
+def practice_catalogue(courses, manifest=None):
+    """Fail on unknown/ambiguous prompts; never infer persistent IDs from new order."""
+    if manifest is None:
+        with open(os.path.join(ROOT, "data", "practice-identities.json"), encoding="utf-8") as source:
+            manifest = json.load(source)
+    if manifest.get("version") != 1: raise ValueError("Unsupported practice identity manifest")
+    entries = manifest.get("lectures", {}); result = {}; aliases = {}; legacy_prompts = {}; seen_ids = set()
+    for lecture_id, records in entries.items():
+        for record in records:
+            token = record["id"]; full_id = lecture_id + "/" + token
+            if not re.fullmatch(r"question-[1-9][0-9]*", token) or full_id in seen_ids: raise ValueError("Duplicate/invalid question ID: " + full_id)
+            seen_ids.add(full_id)
+            for legacy in record.get("legacy_ids", []):
+                source = lecture_id + "/" + legacy
+                if not re.fullmatch(r"practice-[1-9][0-9]*", legacy) or source in aliases: raise ValueError("Ambiguous legacy alias: " + source)
+                aliases[source] = full_id
+                if legacy not in record.get("legacy_prompts", {}): raise ValueError("Legacy mapping lacks prompt evidence: " + source)
+                legacy_prompts[source] = record["legacy_prompts"][legacy]
+    for course in courses:
+        for lecture in course["lectures"]:
+            lecture_id = str(course["id"]) + "/" + lecture["slug"]
+            records = entries.get(lecture_id, []); used = set(); rows = []
+            for question in practice_questions(lecture["html"]):
+                matches = [row for row in records if row.get("active", True) and
+                           ((question["explicit"] and row["id"] == question["explicit"]) or
+                            (not question["explicit"] and question["prompt"] in [row["prompt"]] + row.get("prompt_aliases", [])))]
+                if len(matches) != 1 or matches[0]["id"] in used:
+                    raise ValueError("Unregistered/ambiguous practice in %s: %s" % (lecture_id, question["prompt"][:100]))
+                row = matches[0]
+                if question["explicit"] and question["prompt"] not in [row["prompt"]] + row.get("prompt_aliases", []):
+                    raise ValueError("Explicit practice key has an unreviewed prompt: " + lecture_id)
+                used.add(row["id"]); rows.append({"id":row["id"], "prompt":question["prompt"]})
+            missing = [row["id"] for row in records if row.get("active", True) and row["id"] not in used]
+            if missing: raise ValueError("Missing active practices in %s: %s; retire explicitly" % (lecture_id, missing))
+            result[lecture_id] = rows
+    return {"questions":result, "aliases":aliases, "legacyPrompts":legacy_prompts}
+
+
 def build_learning_assets(courses):
     data = build_search_data(courses, lambda body: decorate(add_section_ids(body))[0])
     catalogue = {key:data[key] for key in ("version", "courses", "lectures")}
+    catalogue["practice"] = practice_catalogue(courses)
     write(os.path.join(ROOT,"data","learning-catalog.js"), "window.LUT_LEARNING_CATALOG=" + script_json(catalogue) + ";\n")
     write(os.path.join(ROOT,"data","search-index.js"), "window.LUT_SEARCH_DATA=" + script_json({"version":1,"documents":data["documents"]}) + ";\n")
-    scripts = ["search-core.js","study-store.js","study.js","reader-tools.js","practice.js","courseware.js","quick-nav.js"]
+    scripts = ["search-core.js","practice-identity.js","study-store.js","study.js","reader-tools.js","practice.js","courseware.js","quick-nav.js"]
     bundle = []
     for name in scripts:
         with io.open(os.path.join(ROOT,"assets",name),encoding="utf-8") as source:
@@ -1208,6 +1302,7 @@ def main():
     if "--course" in args:
         only = args[args.index("--course") + 1]
     courses = load_courses()
+    practice_catalogue(courses)  # Validate identities before writing any generated files.
     if "--check" in args:
         sys.exit(1 if check(courses) else 0)
     targets = [c for c in courses if only is None or c.get("id") == only]

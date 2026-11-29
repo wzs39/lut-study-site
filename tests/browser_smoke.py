@@ -65,6 +65,11 @@ def check_learning(context, base):
     context.grant_permissions(["clipboard-read", "clipboard-write"], origin=base.rstrip("/"))
     page.locator(".copy-code").first.click()
     page.wait_for_function("document.querySelector('#study-notice').textContent.includes('代码已复制')")
+    # Search ranking changes as lectures expand; test media on a real image-bearing page.
+    image_file = next(path for path in sorted((ROOT / "c").glob("*/*.html"))
+                      if "<img " in path.read_text(encoding="utf-8"))
+    page.goto(base + image_file.relative_to(ROOT).as_posix())
+    page.locator(".page-content details").evaluate_all("nodes => nodes.forEach(n => n.open = true)")
     image = page.locator(".page-content img").first
     image.scroll_into_view_if_needed()
     image.click()
@@ -72,13 +77,14 @@ def check_learning(context, base):
     page.keyboard.press("Escape")
     assert not page.locator(".image-viewer").is_visible()
 
+    page.goto(lecture_url)
     question = page.locator("select[data-practice-id]").first
     question.select_option("wrong")
     page.goto(base + "index.html")
     page.locator("#practice-book summary").click()
     assert int(page.locator("#practice-book-count").text_content()) >= 1
     page.locator(".practice-book-item a").first.click()
-    assert page.url.endswith("#practice-1")
+    assert page.url.endswith("#question-1")
     assert page.locator("select[data-practice-id]").first.input_value() == "wrong"
     page.wait_for_function("Object.values(JSON.parse(localStorage.getItem('lut-learning-v1')).lectures).some(x=>x.anchor)")
     page.goto(base + "index.html")
