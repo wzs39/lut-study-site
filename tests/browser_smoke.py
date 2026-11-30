@@ -104,6 +104,44 @@ def check_learning(context, base):
     print("PASS: full-text deep links, progress/review, resume, preferences/focus, code copy, image dialog, practice and query text safety", flush=True)
 
 
+def check_math_rendering(context, base):
+    page = context.new_page()
+    page.add_init_script("""Object.defineProperty(window, 'renderMathInElement', {
+      configurable: true,
+      set(fn) {
+        Object.defineProperty(window, 'renderMathInElement', {
+          configurable: true,
+          writable: true,
+          value(root, options) {
+            window.__lutMathOptions = options;
+            return fn(root, options);
+          }
+        });
+      }
+    });""")
+    checks = {
+        "c/30565/matrices-gauss-jordan.html": True,
+        "c/80/ch2-matrices.html": True,
+        "c/33295/t11-henkilotiedot.html": False,
+        "c/32632/l2-reading-chunking.html": False,
+    }
+    for path, expects_math in checks.items():
+        page.goto(base + path)
+        page.wait_for_function("window.__lutMathOptions !== undefined")
+        delimiters = page.evaluate("window.__lutMathOptions.delimiters.map(d => [d.left, d.right])")
+        slash = chr(92)
+        assert delimiters == [["$$", "$$"], ["$", "$"], [slash + "[", slash + "]"], [slash + "(", slash + ")"]], delimiters
+        assert page.locator(".katex-error").count() == 0, path
+        if expects_math:
+            assert page.locator("article .katex").count() > 0, path
+        if path.endswith("t11-henkilotiedot.html"):
+            assert page.locator("article code .katex").count() == 0
+        if path.endswith("l2-reading-chunking.html"):
+            assert "$810m / $2bn" in page.locator("article code").all_text_contents()
+    page.close()
+    print("PASS: math delimiters remain literal, matrix formulas render, and punctuation/currency text stays intact", flush=True)
+
+
 def check_offline(browser):
     context = browser.new_context()
     page = context.new_page()
@@ -228,6 +266,7 @@ def main():
         context = browser.new_context(viewport={"width":1440,"height":1000}, reduced_motion="reduce")
         try:
             check_learning(context, base)
+            check_math_rendering(context, base)
             check_layout(context, base)
             check_sharing(browser, base)
             check_offline(browser)

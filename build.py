@@ -91,7 +91,7 @@ LAYOUT = """<!doctype html>
 <script>{{NAVSCRIPT}}</script>
 <script src="{{PREFIX}}assets/config.js"></script><script src="{{PREFIX}}data/learning-catalog.js"></script><script src="{{PREFIX}}assets/learning.bundle.js"></script>
 <script defer src="{{PREFIX}}assets/katex/katex.min.js"></script>
-<script defer src="{{PREFIX}}assets/katex/contrib/auto-render.min.js" onload="renderLUTMath()"></script>
+<script defer src="{{PREFIX}}assets/katex/contrib/auto-render.min.js"></script>
 <script>
 function renderLUTMath() {
   if (typeof renderMathInElement === "function") {
@@ -99,16 +99,19 @@ function renderLUTMath() {
       delimiters: [
         { left: "$$", right: "$$", display: true },
         { left: "$", right: "$", display: false },
-        { left: "\\[", right: "\\]", display: true },
-        { left: "\\(", right: "\\)", display: false }
+        { left: "\\\\[", right: "\\\\]", display: true },
+        { left: "\\\\(", right: "\\\\)", display: false }
       ],
       ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option"],
       throwOnError: false
     });
   }
 }
-document.addEventListener("DOMContentLoaded", renderLUTMath);
-window.addEventListener("load", renderLUTMath);
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", renderLUTMath, { once: true });
+} else {
+  renderLUTMath();
+}
 </script>
 {{SCRIPT}}{{THEME}}
 </body>
