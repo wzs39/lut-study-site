@@ -215,7 +215,9 @@
         staticUploadsCache = Array.isArray(arr) ? arr.map(function (it) {
           return Object.assign({}, it, {
             _source: "repo",
-            file_url: it.file_path ? (PREFIX + it.file_path) : ""
+            file_url: it.file_path
+              ? PREFIX + it.file_path.split("/").map(encodeURIComponent).join("/")
+              : ""
           });
         }) : [];
         return staticUploadsCache;
@@ -610,16 +612,30 @@
     if (revoke) setTimeout(function () { URL.revokeObjectURL(url); }, 3000);
   }
 
-  /* ---------------- GitHub Issue Fallback Link ---------------- */
-  function githubIssueUrl(courseId, partName) {
+  /* ---------------- GitHub Issue 投稿链接 ---------------- */
+  var ISSUE_TEMPLATE = "upload-material.yml";
+
+  function issueSafeValue(value) {
+    var text = String(value == null ? "" : value).trim();
+    if (!text || text.indexOf("__new_") === 0) return "";
+    return text;
+  }
+
+  function githubIssueUrl(courseId, partIndex, details) {
     if (!CFG.githubRepo) return "";
-    var title = encodeURIComponent("[Material] " + (courseId || "") + " - " + (partName || ""));
-    var body = encodeURIComponent(
-      "### 课程 ID / Course ID\n" + (courseId || "") +
-      "\n\n### 对应章节 / Chapter\n" + (partName || "") +
-      "\n\n### 资料说明 / Notes\n（请把 PDF/PPTX/DOCX/图片直接拖入下方编辑框，或粘贴笔记内容）\n"
-    );
-    return "https://github.com/" + CFG.githubRepo + "/issues/new?title=" + title + "&body=" + body + "&labels=material-upload";
+    details = details || {};
+    var params = [];
+    function push(key, value) {
+      if (!value) return;
+      params.push(encodeURIComponent(key) + "=" + encodeURIComponent(value));
+    }
+    push("template", ISSUE_TEMPLATE);
+    push("course_id", issueSafeValue(courseId));
+    push("part_index", issueSafeValue(partIndex));
+    var title = issueSafeValue(details.title);
+    push("material_title", title);
+    push("title", title);
+    return "https://github.com/" + CFG.githubRepo + "/issues/new?" + params.join("&");
   }
 
   /* ---------------- Render Material List ---------------- */
@@ -704,9 +720,8 @@
     var passField = CFG.requirePasscode
       ? '<label class="mat-field"><span>班级口令 / Passcode *</span><input type="password" name="passcode" required placeholder="输入上传口令"></label>'
       : "";
-    var ghUrl = githubIssueUrl(opts.courseId, opts.partName);
-    var ghBtn = ghUrl
-      ? '<a class="mat-btn ghost" href="' + esc(ghUrl) + '" target="_blank" rel="noopener">通过 GitHub Issue 提交 ↗</a>'
+    var ghBtn = CFG.githubRepo
+      ? '<a class="mat-btn ghost" data-github-issue href="#" target="_blank" rel="noopener" aria-label="在 GitHub 上提交资料，表单已预填课程与章节">在 GitHub 上投稿 ↗</a>'
       : "";
 
     return (
@@ -774,6 +789,33 @@
     var fileInput = root.querySelector(".mat-file-input");
     var dropText = root.querySelector(".mat-drop-text");
     var statusEl = root.querySelector(".mat-status");
+    var ghLink = root.querySelector("[data-github-issue]");
+
+    if (ghLink) {
+      var refreshGithubLink = function () {
+        var courseValue = courseSelect ? courseSelect.value : "";
+        var partValue = partSelect ? partSelect.value : "";
+        var titleField = form.querySelector('input[name="title"]');
+        var url = githubIssueUrl(courseValue, partValue, {
+          title: titleField ? titleField.value : ""
+        });
+        var usable = Boolean(url) && issueSafeValue(courseValue) && issueSafeValue(partValue);
+        ghLink.href = usable ? url : "#";
+        ghLink.setAttribute("aria-disabled", usable ? "false" : "true");
+        ghLink.classList.toggle("is-disabled", !usable);
+        ghLink.title = usable
+          ? "在新窗口打开已预填课程与本节的投稿表单"
+          : "先选好课程和章节";
+      };
+      refreshGithubLink();
+      if (courseSelect) courseSelect.addEventListener("change", refreshGithubLink);
+      if (partSelect) partSelect.addEventListener("change", refreshGithubLink);
+      var titleField = form.querySelector('input[name="title"]');
+      if (titleField) titleField.addEventListener("input", refreshGithubLink);
+      ghLink.addEventListener("click", function (event) {
+        if (ghLink.getAttribute("aria-disabled") === "true") event.preventDefault();
+      });
+    }
     var courseSelect = form.querySelector('select[name="course_id"]');
     var partSelect = form.querySelector('select[name="part_index"]');
     var courseCreateBox = form.querySelector("[data-create-course]");

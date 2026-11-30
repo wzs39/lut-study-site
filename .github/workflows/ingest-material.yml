@@ -1,0 +1,42 @@
+name: 收录投稿资料 / Ingest Approved Material
+
+# 流程：投稿人提交 Issue → 维护者给 Issue 加「收录资料」标签 → 这里自动归档并部署。
+# 标签只有对仓库有写权限的人能加，所以「加标签」本身就是审核动作。
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write # 提交 uploads/ 与账本
+  issues: write # 回帖告知结果
+  actions: write # 用 GITHUB_TOKEN 推送不会触发 push 工作流，需显式派发部署
+
+concurrency:
+  group: ingest-material
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    if: github.event.label.name == '收录资料'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      # 构建校验（build.py --check）在 ingest_issue.py 内部、提交前已经跑过：
+      # 不通过就撤掉新文件、不入库。所以这里不需要“推送完再验证”那种摆设步骤。
+      - name: Archive approved submission
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_EVENT_PATH: ${{ github.event_path }}
+          GITHUB_API_URL: ${{ github.api_url }}
+        run: python tools/ingest_issue.py
