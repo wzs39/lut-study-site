@@ -1083,7 +1083,7 @@ def build_upload(courses):
     body = (
         '<h1 id="upload-intro">实时资料上传中心 · Upload Center</h1>'
         '<p class="lead">支持按「课程 → 章节」上传 PDF / PPTX / DOCX / 图片 / 代码文件，或直接撰写 Markdown 补充笔记。'
-        "连接云端后可共享到对应章节；本机预览模式仅自己可见。</p>"
+        "可新建课程与章节，并在同一章节连续上传多份资料。未启用共享云端时，这些操作只保存在当前浏览器；跨用户共享需按 <code>SETUP_REALTIME.md</code> 完成 Supabase 配置。</p>"
         '<details class="card" id="courseware-cloud"><summary>云端原始课件库配置（推荐 Cloudflare R2 · 兼容 GCS / S3）</summary>'
         '<p class="sub">原始课件（820 份去隐私后的公开课件，约 656 MB）推荐托管在 <strong>Cloudflare R2</strong>（每月 10 GB 免费 + 永久 0 流量费），网页继续托管在 GitHub Pages。按 <code>SETUP_R2.md</code> 同步后填入公开前缀地址即可全站直开原件。</p>'
         '<div class="study-filters"><label>云端课件公开前缀地址（HTTPS）<input id="gcs-base-url" type="url" placeholder="https://pub-xxxxxxxxxxxxxxxx.r2.dev/courseware" autocomplete="off" spellcheck="false"></label></div>'
@@ -1093,7 +1093,7 @@ def build_upload(courses):
         '<p id="gcs-status" role="status" class="sub"></p>'
         '<p class="sub">全站生效请写入 <code>assets/config.js</code>：<code id="gcs-config-snippet"></code></p></details>'
         '<details class="card" id="sharing-setup"><summary>共享连接设置与检查</summary>'
-        '<p>维护者先运行 supabase/schema.sql。这里只填写项目地址和公开客户端密钥，设置仅作用于当前浏览器；全站启用请填写 assets/config.js 后部署。</p>'
+        '<p>维护者先运行最新的 supabase/schema.sql（含共享课程与章节目录表）。这里只填写项目地址和公开客户端密钥，设置仅作用于当前浏览器；全站启用请填写 assets/config.js 后部署。</p>'
         '<div class="study-filters"><label>Supabase 项目地址<input id="sharing-url" type="url" placeholder="https://project.supabase.co" autocomplete="off" spellcheck="false"></label>'
         '<label>公开 publishable / anon 密钥<input id="sharing-key" type="password" autocomplete="off" spellcheck="false"></label></div>'
         '<div class="reader-actions"><button class="study-button" type="button" id="sharing-test">只读检查连接</button>'

@@ -39,14 +39,17 @@
     document.getElementById('sharing-test').addEventListener('click',async function(){
       checked='';document.getElementById('sharing-save').disabled=true;
       try{
-        var config=values();status.textContent='正在只读检查资料表…';
-        var response=await fetch(config.supabaseUrl+'/rest/v1/'+encodeURIComponent(current.tableName||'chapter_materials')+'?select=id&limit=1',{
-          headers:headers(config.supabaseAnonKey),signal:AbortSignal.timeout(10000),redirect:'error'});
-        if(!response.ok)throw new Error('资料表返回 HTTP '+response.status+'，请检查建表和读取权限。');
-        if(!Array.isArray(await response.json()))throw new Error('资料表响应格式不正确。');
+        var config=values();status.textContent='正在检查资料、课程和章节目录表…';
+        var tables=[current.tableName||'chapter_materials','material_courses','material_chapters'];
+        var responses=await Promise.all(tables.map(function(table){return fetch(config.supabaseUrl+'/rest/v1/'+encodeURIComponent(table)+'?select=*&limit=1',{
+          headers:headers(config.supabaseAnonKey),signal:AbortSignal.timeout(10000),redirect:'error'});}));
+        for(var i=0;i<responses.length;i++){
+          if(!responses[i].ok)throw new Error(tables[i]+' 返回 HTTP '+responses[i].status+'，请运行最新的 supabase/schema.sql 并检查读取权限。');
+          if(!Array.isArray(await responses[i].json()))throw new Error(tables[i]+' 响应格式不正确。');
+        }
         if(signature(values())!==signature(config))throw new Error('检查期间配置发生变化，请重新检查。');
         checked=signature(config);document.getElementById('sharing-save').disabled=false;
-        status.textContent='读取连接通过。尚未验证写入权限；保存后仅实际发布成功才表示云端已收录。';
+        status.textContent='资料、课程和章节目录均可读取。尚未验证写入权限；保存后仅实际创建或发布成功才表示云端已收录。';
       }catch(error){status.textContent='连接未通过：'+error.message;}
     });
     document.getElementById('sharing-save').addEventListener('click',function(){

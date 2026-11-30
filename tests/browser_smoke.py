@@ -202,6 +202,17 @@ def check_layout(context, base):
 def check_sharing(browser,base):
     context=browser.new_context();page=context.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
     page.goto(base+'upload.html');page.wait_for_selector('.mat-form')
+    page.locator('select[name="course_id"]').select_option('__new_course__')
+    page.locator('input[name="new_course_id"]').fill('browser-local-course')
+    page.locator('input[name="new_course_name"]').fill('Browser Local Course')
+    page.locator('[data-create-course-button]').click()
+    page.wait_for_function("document.querySelector('[data-create-course] .mat-create-status').textContent.includes('课程已创建')")
+    page.locator('select[name="part_index"]').select_option('__new_part__')
+    page.locator('input[name="new_part_name"]').fill('Browser Local Chapter')
+    page.locator('[data-create-part-button]').click()
+    page.wait_for_function("document.querySelector('[data-create-part] .mat-create-status').textContent.includes('章节已创建')")
+    assert page.locator('select[name="course_id"]').input_value()=='browser-local-course'
+    assert page.locator('select[name="part_index"]').input_value()=='1'
     page.locator('[data-mode="note"]').click()
     for number in [1,2]:
         page.locator('input[name="title"]').fill('Browser test note')
@@ -218,18 +229,41 @@ def check_sharing(browser,base):
     assert page.evaluate('window.__noteAttack') is None
     page.keyboard.press('Escape');assert not page.locator('dialog.mat-modal').is_visible()
     page.reload();page.wait_for_selector('.mat-item');assert page.locator('.mat-item').count()==2
+    assert page.locator('select[name="course_id"] option[value="browser-local-course"]').count()==1
+    page.locator('select[name="course_id"]').select_option('browser-local-course')
+    assert 'Browser Local Chapter' in page.locator('select[name="part_index"]').all_text_contents()[0]
+    for number in [1,2]:
+        page.locator('[data-mode="file"]').click()
+        page.locator('input[name="title"]').fill('Local file '+str(number))
+        page.locator('input[name="file"]').set_input_files({"name":f"local-{number}.pdf","mimeType":"application/pdf","buffer":b"%PDF-1.4 browser test"})
+        page.locator('.mat-form button[type="submit"]').click()
+        page.wait_for_function("document.querySelector('.mat-status').textContent.includes('已保存到本机浏览器预览')")
+        page.wait_for_function(f"document.querySelectorAll('.mat-item').length==={number+2}")
 
-    requests=[];cloud=[];service_state={'fail_post':False}
+    requests=[];cloud=[];cloud_courses=[];cloud_chapters=[];storage_uploads=[];service_state={'fail_post':False}
     def service(route):
         request=route.request;requests.append(request.method)
         assert request.headers.get('apikey')=='sb_publishable_test'
         assert 'authorization' not in request.headers
-        if request.method=='POST' and service_state['fail_post']:
+        path=request.url.split('?',1)[0]
+        if '/storage/v1/object/' in path:
+            storage_uploads.append(path)
+            route.fulfill(status=200,content_type='application/json',body=json.dumps({'Key':path.rsplit('/',1)[-1]}))
+            return
+        table=path.rsplit('/',1)[-1]
+        if request.method=='POST' and table=='chapter_materials' and service_state['fail_post']:
             route.fulfill(status=403,content_type='application/json',body='{"message":"test write denied"}')
             return
-        if request.method=='POST':
-            data=request.post_data_json;cloud.append({**data,'id':'contract-record','created_at':'2020-01-01T00:00:00Z'})
-        route.fulfill(status=201 if request.method=='POST' else 200,content_type='application/json',body=json.dumps(cloud))
+        if request.method=='GET':
+            rows={'chapter_materials':cloud,'material_courses':cloud_courses,'material_chapters':cloud_chapters}.get(table,[])
+            route.fulfill(status=200,content_type='application/json',body=json.dumps(rows));return
+        data=request.post_data_json
+        row={**data,'created_at':'2020-01-01T00:00:00Z'}
+        if table=='material_courses': cloud_courses.append(row)
+        elif table=='material_chapters': cloud_chapters.append(row)
+        elif table=='chapter_materials': cloud.append({**row,'id':'contract-record-'+str(len(cloud)+1)})
+        else: raise AssertionError('unexpected cloud endpoint: '+request.url)
+        route.fulfill(status=201,content_type='application/json',body=json.dumps([row]))
     context.route('https://learning-test.supabase.co/**',service)
     page.locator('#sharing-setup summary').click()
     page.locator('#sharing-url').fill('https://learning-test.supabase.co')
@@ -240,23 +274,58 @@ def check_sharing(browser,base):
     page.locator('#sharing-key').fill('sb_publishable_test')
     page.locator('#sharing-test').click()
     page.wait_for_function("!document.querySelector('#sharing-save').disabled")
-    assert requests==['GET']
+    assert requests==['GET','GET','GET']
     page.locator('#sharing-save').click();page.wait_for_selector('.mat-form')
+    page.locator('select[name="course_id"]').select_option('__new_course__')
+    page.locator('input[name="new_course_id"]').fill('browser-cloud-course')
+    page.locator('input[name="new_course_name"]').fill('Browser Cloud Course')
+    page.locator('[data-create-course-button]').click()
+    page.wait_for_function("document.querySelector('[data-create-course] .mat-create-status').textContent.includes('课程已创建')")
+    page.locator('select[name="part_index"]').select_option('__new_part__')
+    page.locator('input[name="new_part_name"]').fill('Shared Chapter')
+    page.locator('[data-create-part-button]').click()
+    page.wait_for_function("document.querySelector('[data-create-part] .mat-create-status').textContent.includes('章节已创建')")
+    for number in [1,2]:
+        page.locator('input[name="title"]').fill('Cloud file '+str(number))
+        page.locator('input[name="file"]').set_input_files({"name":f"cloud-{number}.pdf","mimeType":"application/pdf","buffer":b"%PDF-1.4 cloud test"})
+        page.locator('.mat-form button[type="submit"]').click()
+        page.wait_for_function("document.querySelector('.mat-status').textContent.includes('云端已收录')")
+    assert len(cloud)==2 and len(storage_uploads)==2
+    assert all(row['course_id']=='browser-cloud-course' and row['part_index']==1 for row in cloud)
+    assert len({path.rsplit('/',1)[-1] for path in storage_uploads})==2
+    page.locator('select[name="course_id"]').select_option('30565')
+    page.locator('select[name="part_index"]').select_option('__new_part__')
+    page.locator('input[name="new_part_name"]').fill('Cloud chapter under existing course')
+    page.locator('[data-create-part-button]').click()
+    page.wait_for_function("document.querySelector('[data-create-part] .mat-create-status').textContent.includes('章节已创建')")
+    assert any(row['course_id']=='30565' for row in cloud_courses)
+    assert any(row['course_id']=='30565' and row['part_name']=='Cloud chapter under existing course' for row in cloud_chapters)
     page.locator('[data-mode="note"]').click()
     page.locator('input[name="title"]').fill('Cloud contract test')
     page.locator('textarea[name="note_markdown"]').fill('Simulated service contract; no real upload')
     page.locator('.mat-form button[type="submit"]').click()
     page.wait_for_function("document.querySelector('.mat-status').textContent.includes('云端已收录')")
-    assert len(cloud)==1 and cloud[0]['kind']=='note'
+    assert len(cloud)==3 and cloud[-1]['kind']=='note'
+    shared_context=browser.new_context();shared_context_errors=[]
+    shared_context.route('**/assets/config.js',lambda route:route.fulfill(status=200,content_type='text/javascript',body="window.STUDY_SITE_CONFIG=Object.assign({},window.STUDY_SITE_CONFIG||{},{supabaseUrl:'https://learning-test.supabase.co',supabaseAnonKey:'sb_publishable_test'});"))
+    shared_context.route('https://learning-test.supabase.co/**',service)
+    shared_page=shared_context.new_page();shared_page.on('pageerror',lambda error:shared_context_errors.append(str(error)))
+    shared_page.goto(base+'upload.html');shared_page.wait_for_selector('.mat-form')
+    shared_page.wait_for_function("document.querySelectorAll('select[name=\\\"course_id\\\"] option[value=\\\"browser-cloud-course\\\"]').length===1")
+    shared_page.locator('select[name="course_id"]').select_option('browser-cloud-course')
+    assert 'Shared Chapter' in shared_page.locator('select[name="part_index"]').all_text_contents()[0]
+    shared_page.wait_for_function("document.querySelectorAll('#upload-hub .mat-item').length===3")
+    assert not shared_context_errors,shared_context_errors
+    shared_context.close()
     service_state['fail_post']=True
     page.locator('input[name="title"]').fill('Rejected contract test')
     page.locator('textarea[name="note_markdown"]').fill('Keep this draft after a failed request')
     page.locator('.mat-form button[type="submit"]').click()
     page.wait_for_function("document.querySelector('.mat-status').textContent.includes('403')")
     assert page.locator('textarea[name="note_markdown"]').input_value()=='Keep this draft after a failed request'
-    assert len(cloud)==1
+    assert len(cloud)==3
     assert not errors,errors
-    context.close();print('PASS: local publication/persistence/history, safe note preview, public-key validation, read-only connection and mocked cloud POST contract',flush=True)
+    context.close();print('PASS: local/cloud course and chapter creation, same-chapter multi-file upload, local persistence/history, safe previews, public-key validation and mocked cloud permissions',flush=True)
 
 
 def main():

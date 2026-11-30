@@ -114,6 +114,47 @@
   /* ---------------- Local IndexedDB Store (Fallback / Preview Mode) ---------------- */
   var IDB_NAME = "lut_study_materials_v1";
   var IDB_STORE = "materials";
+  var LOCAL_STRUCTURE_KEY = "lut-material-directory-v1";
+
+  function readLocalStructure() {
+    try {
+      var value = JSON.parse(localStorage.getItem(LOCAL_STRUCTURE_KEY) || "{}");
+      return {
+        courses: Array.isArray(value.courses) ? value.courses : [],
+        chapters: Array.isArray(value.chapters) ? value.chapters : []
+      };
+    } catch (e) {
+      return { courses: [], chapters: [] };
+    }
+  }
+
+  function insertLocalStructure(table, payload) {
+    var structure = readLocalStructure();
+    var row = Object.assign({ created_at: new Date().toISOString() }, payload);
+    if (table === "material_courses") {
+      if (structure.courses.some(function (course) { return String(course.course_id).toLowerCase() === String(row.course_id).toLowerCase(); })) {
+        return Promise.reject(new Error("这个课程 ID 已存在。"));
+      }
+      structure.courses.push(row);
+    } else if (table === "material_chapters") {
+      if (!structure.courses.some(function (course) { return String(course.course_id) === String(row.course_id); })) {
+        return Promise.reject(new Error("课程目录未找到，请先创建课程。"));
+      }
+      if (structure.chapters.some(function (part) {
+        return String(part.course_id) === String(row.course_id) &&
+          (Number(part.part_index) === Number(row.part_index) || part.part_name.trim().toLowerCase() === row.part_name.toLowerCase());
+      })) return Promise.reject(new Error("该课程已有相同编号或名称的章节。"));
+      structure.chapters.push(row);
+    } else {
+      return Promise.reject(new Error("不支持的目录记录类型。"));
+    }
+    try {
+      localStorage.setItem(LOCAL_STRUCTURE_KEY, JSON.stringify(structure));
+      return Promise.resolve([row]);
+    } catch (error) {
+      return Promise.reject(new Error("无法保存本机课程目录：" + error.message));
+    }
+  }
 
   function openIDB() {
     return new Promise(function (resolve, reject) {
@@ -187,18 +228,74 @@
 
   /* ---------------- Catalog Loader (data/catalog.json) ---------------- */
   var catalogCache = null;
+  var catalogProblem = "";
+  var catalogCloudCourseIds = new Set();
+
+  function sbReadRows(table, columns) {
+    var url = SB_URL + "/rest/v1/" + encodeURIComponent(table) + "?select=" + encodeURIComponent(columns) + "&order=created_at.asc";
+    return fetch(url, { headers: sbHeaders({ Accept: "application/json" }) })
+      .then(function (r) {
+        if (!r.ok) return r.text().then(function (t) { throw new Error("Supabase query failed (" + r.status + "): " + t); });
+        return r.json();
+      })
+      .then(function (rows) {
+        if (!Array.isArray(rows)) throw new Error("云端目录响应格式不正确。");
+        return rows;
+      });
+  }
+
   function fetchCatalog() {
     if (catalogCache !== null) return Promise.resolve(catalogCache);
-    return fetch(PREFIX + "data/catalog.json")
+    var local = fetch(PREFIX + "data/catalog.json")
       .then(function (r) { return r.ok ? r.json() : []; })
       .then(function (arr) {
-        catalogCache = Array.isArray(arr) ? arr : [];
-        return catalogCache;
+        return Array.isArray(arr) ? arr : [];
       })
       .catch(function () {
-        catalogCache = [];
         return [];
       });
+    var cloud = IS_CLOUD
+      ? Promise.all([
+          sbReadRows("material_courses", "course_id,course_name,created_at"),
+          sbReadRows("material_chapters", "course_id,part_index,part_name,created_at")
+        ]).catch(function (error) {
+          catalogProblem = "云端课程/章节目录未就绪：" + (error && error.message ? error.message : String(error)) + "；请管理员更新 supabase/schema.sql。";
+          return [[], []];
+        })
+      : Promise.resolve((function () {
+          var local = readLocalStructure();
+          return [local.courses, local.chapters];
+        })());
+    if (!IS_CLOUD) catalogProblem = "未配置共享云端；课程、章节和资料可在本机试用，但其他人看不到。需要管理员先配置 Supabase。";
+
+    return Promise.all([local, cloud]).then(function (result) {
+      var courses = result[0].slice();
+      var metadata = result[1];
+      var courseMap = new Map();
+      catalogCloudCourseIds = new Set(metadata[0].map(function (row) { return String(row.course_id || ""); }).filter(Boolean));
+      courses.forEach(function (course) { courseMap.set(String(course.id), course); });
+      metadata[0].forEach(function (row) {
+        var id = String(row.course_id || "");
+        if (!id) return;
+        if (!courseMap.has(id)) {
+          var custom = { id: id, name_zh: row.course_name || id, name_en: row.course_name || id, parts: [], _custom: true };
+          courses.push(custom);
+          courseMap.set(id, custom);
+        }
+      });
+      metadata[1].forEach(function (row) {
+        var course = courseMap.get(String(row.course_id || ""));
+        var index = Number(row.part_index);
+        if (!course || !Number.isInteger(index) || index < 1) return;
+        course.parts = course.parts || [];
+        if (!course.parts.some(function (part) { return Number(part.index) === index; })) {
+          course.parts.push({ index: index, name: row.part_name || ("第 " + index + " 章"), slug: "part-" + index, lecture_count: 0, _custom: true });
+        }
+      });
+      courses.forEach(function (course) { (course.parts || []).sort(function (a, b) { return Number(a.index) - Number(b.index); }); });
+      catalogCache = courses;
+      return catalogCache;
+    });
   }
 
   /* ---------------- Supabase Cloud Client (Pure Fetch + Optional Realtime) ---------------- */
@@ -248,6 +345,36 @@
       if (!r.ok) return r.text().then(function (t) { throw new Error("文件上传失败 (" + r.status + "): " + t); });
       return path;
     });
+  }
+
+  function sbInsertRow(table, payload) {
+    if (!IS_CLOUD) return insertLocalStructure(table, payload);
+    var url = SB_URL + "/rest/v1/" + encodeURIComponent(table);
+    return fetch(url, {
+      method: "POST",
+      headers: sbHeaders({ "Content-Type": "application/json", Prefer: "return=representation" }),
+      body: JSON.stringify(payload)
+    }).then(function (r) {
+      if (!r.ok) return r.text().then(function (t) { throw new Error("保存目录失败 (" + r.status + "): " + t); });
+      return r.json();
+    }).then(function (rows) {
+      if (!Array.isArray(rows) || !rows.length) throw new Error("云端没有确认保存目录记录。");
+      return rows[0];
+    });
+  }
+
+  function ensureCloudCourse(course) {
+    var id = String(course.id);
+    if (catalogCloudCourseIds.has(id)) return Promise.resolve();
+    return sbInsertRow("material_courses", { course_id: id, course_name: course.name_zh || id })
+      .then(function () { catalogCloudCourseIds.add(id); })
+      .catch(function (error) {
+        if (!/\(409\)/.test(error && error.message || "")) throw error;
+        return sbReadRows("material_courses", "course_id,course_name,created_at").then(function (rows) {
+          if (!rows.some(function (row) { return String(row.course_id) === id; })) throw error;
+          catalogCloudCourseIds.add(id);
+        });
+      });
   }
 
   function sbInsertMaterial(payload, passcode) {
@@ -598,6 +725,21 @@
                 : "") +
             "</div>"
           : "") +
+        (showCourseSelect
+          ? '<div class="mat-create-box" data-create-course hidden>' +
+              '<div class="mat-grid">' +
+                '<label class="mat-field"><span>新课程 ID *</span><input name="new_course_id" maxlength="80" placeholder="例如：ME20A1234"></label>' +
+                '<label class="mat-field"><span>新课程名称 *</span><input name="new_course_name" maxlength="120" placeholder="课程名称"></label>' +
+              '</div>' +
+              '<div class="mat-create-actions"><button type="button" class="mat-btn" data-create-course-button>创建课程</button><span class="mat-create-status" role="status"></span></div>' +
+            '</div>'
+          : "") +
+        (showPartSelect && opts.allowCreatePart
+          ? '<div class="mat-create-box" data-create-part hidden>' +
+              '<label class="mat-field"><span>新章节名称 *</span><input name="new_part_name" maxlength="120" placeholder="例如：第 1 章 课程导论"></label>' +
+              '<div class="mat-create-actions"><button type="button" class="mat-btn" data-create-part-button>创建章节</button><span class="mat-create-status" role="status"></span></div>' +
+            '</div>'
+          : "") +
         '<div class="mat-grid">' +
           '<label class="mat-field"><span>资料标题 / Title</span><input type="text" name="title" placeholder="例如：Week 5 课堂手写笔记 / 补充习题解答（留空自动用文件名）"></label>' +
           '<label class="mat-field"><span>署名 / Uploader</span><input type="text" name="uploader" placeholder="昵称或姓名（选填，默认“同学”）"></label>' +
@@ -632,8 +774,60 @@
     var fileInput = root.querySelector(".mat-file-input");
     var dropText = root.querySelector(".mat-drop-text");
     var statusEl = root.querySelector(".mat-status");
+    var courseSelect = form.querySelector('select[name="course_id"]');
+    var partSelect = form.querySelector('select[name="part_index"]');
+    var courseCreateBox = form.querySelector("[data-create-course]");
+    var partCreateBox = form.querySelector("[data-create-part]");
     var mode = "file";
     var droppedFile = null;
+
+    function runCreate(button, box, callback, args) {
+      var message = box.querySelector(".mat-create-status");
+      button.disabled = true;
+      message.textContent = "正在保存到共享目录…";
+      message.className = "mat-create-status";
+      Promise.resolve().then(function () { return callback.apply(null, args); })
+        .then(function (text) {
+          message.textContent = text || "✓ 已保存到共享目录。";
+          message.className = "mat-create-status ok";
+        })
+        .catch(function (error) {
+          message.textContent = "✗ " + (error && error.message ? error.message : String(error));
+          message.className = "mat-create-status err";
+        })
+        .finally(function () { button.disabled = false; });
+    }
+
+    if (courseSelect) {
+      if (courseCreateBox) courseCreateBox.hidden = courseSelect.value !== "__new_course__";
+      courseSelect.addEventListener("change", function () {
+        if (courseCreateBox) courseCreateBox.hidden = courseSelect.value !== "__new_course__";
+        if (opts.onCourseChange) opts.onCourseChange(courseSelect.value);
+      });
+    }
+    if (partSelect) {
+      if (partCreateBox) partCreateBox.hidden = partSelect.value !== "__new_part__";
+      partSelect.addEventListener("change", function () {
+        if (partCreateBox) partCreateBox.hidden = partSelect.value !== "__new_part__";
+        if (opts.onPartChange) opts.onPartChange(partSelect.value);
+      });
+    }
+    var createCourseButton = form.querySelector("[data-create-course-button]");
+    if (createCourseButton && opts.onCreateCourse) {
+      createCourseButton.addEventListener("click", function () {
+        var id = (form.querySelector('input[name="new_course_id"]').value || "").trim();
+        var name = (form.querySelector('input[name="new_course_name"]').value || "").trim();
+        runCreate(createCourseButton, courseCreateBox, opts.onCreateCourse, [id, name]);
+      });
+    }
+    var createPartButton = form.querySelector("[data-create-part-button]");
+    if (createPartButton && opts.onCreatePart) {
+      createPartButton.addEventListener("click", function () {
+        var name = (form.querySelector('input[name="new_part_name"]').value || "").trim();
+        var courseId = courseSelect ? courseSelect.value : opts.courseId;
+        runCreate(createPartButton, partCreateBox, opts.onCreatePart, [courseId, name]);
+      });
+    }
 
     tabs.forEach(function (t) {
       t.addEventListener("click", function () {
@@ -715,6 +909,14 @@
       })
         .then(function () {
           form.reset();
+          if (courseSelect && courseId) {
+            courseSelect.value = courseId;
+            courseSelect.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+          if (partSelect && partInfo.index) {
+            partSelect.value = String(partInfo.index);
+            partSelect.dispatchEvent(new Event("change", { bubbles: true }));
+          }
           if (uploaderInput && uploaderVal) uploaderInput.value = uploaderVal;
           droppedFile = null;
           showSelectedFile(null);
@@ -851,7 +1053,8 @@
       el.innerHTML =
         '<div class="mat-hub-status">' + modeBannerHTML() + "</div>" +
         '<div class="card"><h2>上传讲义、课件或章节笔记</h2>' +
-          '<p class="sub">选择课程与章节后提交。云端模式供其他人读取，本机预览仅保存在当前浏览器；同名资料保留较早记录。</p>' +
+          '<p class="sub">选择已有课程与章节，或在下拉菜单末尾新建课程、章节。每个章节可以连续上传多份资料；同名资料保留较早记录。</p>' +
+          '<p class="mat-structure-hint" role="status">' + esc(IS_CLOUD ? (catalogProblem || "课程与章节目录由云端共享；新建后所有访问者都能使用。") : catalogProblem) + '</p>' +
           '<div class="mat-drawer"></div>' +
         "</div>" +
         '<div class="card">' +
@@ -873,13 +1076,24 @@
       var filterCourse = el.querySelector(".mat-filter-course");
       var filterPart = el.querySelector(".mat-filter-part");
 
-      drawer.innerHTML = buildFormHTML({ showCourseSelect: true, showPartSelect: true });
+      drawer.innerHTML = buildFormHTML({ showCourseSelect: true, showPartSelect: true, allowCreatePart: true });
       var courseSelect = drawer.querySelector('select[name="course_id"]');
       var partSelect = drawer.querySelector('select[name="part_index"]');
 
-      courseSelect.innerHTML = catalog.map(function (c) {
-        return '<option value="' + esc(c.id) + '">' + esc(c.name_zh) + " (" + esc(c.id) + ")</option>";
-      }).join("");
+      function courseOptions(includeCreate) {
+        var options = catalog.map(function (c) {
+          return '<option value="' + esc(c.id) + '">' + esc(c.name_zh) + " (" + esc(c.id) + ")</option>";
+        });
+        if (includeCreate) options.push('<option value="__new_course__">＋ 新建课程…</option>');
+        return options.join("");
+      }
+
+      function filterCourseOptions() {
+        filterCourse.innerHTML = '<option value="">全部课程</option>' + courseOptions(false);
+      }
+
+      courseSelect.innerHTML = courseOptions(true);
+      filterCourseOptions();
 
       function syncParts(cid, targetSelect, includeAll) {
         var c = catalog.find(function (x) { return String(x.id) === String(cid); });
@@ -889,7 +1103,18 @@
             opts.push('<option value="' + esc(p.index) + '" data-name="' + esc(p.name) + '">' + esc(p.name) + "</option>");
           });
         }
+        if (!includeAll) opts.push('<option value="__new_part__">＋ 新建章节…</option>');
         targetSelect.innerHTML = opts.join("");
+      }
+
+      function changeUploadCourse(cid) {
+        if (cid === "__new_course__") {
+          partSelect.innerHTML = '<option value="">请先创建课程</option>';
+          partSelect.disabled = true;
+          return;
+        }
+        partSelect.disabled = false;
+        syncParts(cid, partSelect, false);
       }
 
       // Support ?course=30352&part=2 query params
@@ -901,7 +1126,7 @@
       if (qp.get("part")) partSelect.value = qp.get("part");
 
       courseSelect.addEventListener("change", function () {
-        syncParts(courseSelect.value, partSelect, false);
+        changeUploadCourse(courseSelect.value);
       });
 
       filterCourse.addEventListener("change", function () {
@@ -924,6 +1149,43 @@
         getPartInfo: function () {
           var opt = partSelect.options[partSelect.selectedIndex];
           return opt ? { index: Number(opt.value), name: opt.getAttribute("data-name") || opt.textContent } : null;
+        },
+        allowCreatePart: true,
+        onCourseChange: changeUploadCourse,
+        onCreateCourse: function (id, name) {
+          if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/.test(id)) throw new Error("课程 ID 须为 1–80 位字母、数字、点、下划线或连字符，并以字母或数字开头。");
+          if (!name || name.length > 120) throw new Error("请输入 1–120 个字符的课程名称。");
+          if (catalog.some(function (c) { return String(c.id).toLowerCase() === id.toLowerCase(); })) throw new Error("这个课程 ID 已存在，请选择已有课程。");
+          return sbInsertRow("material_courses", { course_id: id, course_name: name }).then(function () {
+            var course = { id: id, name_zh: name, name_en: name, parts: [], _custom: true };
+            catalogCloudCourseIds.add(id);
+            catalog.push(course);
+            catalogCache = catalog;
+            courseSelect.innerHTML = courseOptions(true);
+            filterCourseOptions();
+            courseSelect.value = id;
+            changeUploadCourse(id);
+            partSelect.dispatchEvent(new Event("change", { bubbles: true }));
+            return "课程已创建；接着从章节下拉菜单选择“新建章节”。";
+          });
+        },
+        onCreatePart: function (courseId, name) {
+          var course = catalog.find(function (c) { return String(c.id) === String(courseId); });
+          if (!course || courseId === "__new_course__") throw new Error("请先选择或创建课程。");
+          if (!name || name.length > 120) throw new Error("请输入 1–120 个字符的章节名称。");
+          if ((course.parts || []).some(function (p) { return p.name.trim().toLowerCase() === name.toLowerCase(); })) throw new Error("该课程已经有同名章节。");
+          var index = (course.parts || []).reduce(function (max, p) { return Math.max(max, Number(p.index) || 0); }, 0) + 1;
+          return ensureCloudCourse(course).then(function () {
+            return sbInsertRow("material_chapters", { course_id: String(courseId), part_index: index, part_name: name });
+          }).then(function () {
+            course.parts = course.parts || [];
+            course.parts.push({ index: index, name: name, slug: "part-" + index, lecture_count: 0, _custom: true });
+            syncParts(courseId, partSelect, false);
+            partSelect.value = String(index);
+            partSelect.dispatchEvent(new Event("change", { bubbles: true }));
+            if (filterCourse.value === String(courseId)) syncParts(courseId, filterPart, true);
+            return "章节已创建，现可上传多份资料。";
+          });
         },
         onSubmitted: refresh
       });

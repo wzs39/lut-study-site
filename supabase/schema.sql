@@ -3,7 +3,53 @@
 -- Paste this entire file into Supabase Dashboard -> SQL Editor -> Run
 -- ============================================================================
 
--- 1. Materials metadata table
+-- 1. Shared course and chapter directory for the public upload centre
+create table if not exists public.material_courses (
+  course_id text primary key check (course_id ~ '^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$'),
+  course_name text not null check (char_length(course_name) between 1 and 120),
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.material_chapters (
+  course_id text not null references public.material_courses(course_id) on delete cascade,
+  part_index integer not null check (part_index >= 1),
+  part_name text not null check (char_length(part_name) between 1 and 120),
+  created_at timestamptz not null default now(),
+  primary key (course_id, part_index),
+  unique (course_id, part_name)
+);
+
+alter table public.material_courses enable row level security;
+alter table public.material_chapters enable row level security;
+
+drop policy if exists "Public can read material courses" on public.material_courses;
+create policy "Public can read material courses"
+  on public.material_courses for select
+  to anon, authenticated
+  using (true);
+
+drop policy if exists "Public can create material courses" on public.material_courses;
+create policy "Public can create material courses"
+  on public.material_courses for insert
+  to anon, authenticated
+  with check (true);
+
+drop policy if exists "Public can read material chapters" on public.material_chapters;
+create policy "Public can read material chapters"
+  on public.material_chapters for select
+  to anon, authenticated
+  using (true);
+
+drop policy if exists "Public can create material chapters" on public.material_chapters;
+create policy "Public can create material chapters"
+  on public.material_chapters for insert
+  to anon, authenticated
+  with check (true);
+
+grant select, insert on public.material_courses to anon, authenticated;
+grant select, insert on public.material_chapters to anon, authenticated;
+
+-- 2. Materials metadata table
 create table if not exists public.chapter_materials (
   id uuid primary key default gen_random_uuid(),
   course_id text not null,
@@ -24,7 +70,7 @@ create table if not exists public.chapter_materials (
 create index if not exists idx_chapter_materials_lookup
   on public.chapter_materials (course_id, part_index, created_at desc);
 
--- 2. Enable Row Level Security (public read + public insert)
+-- 3. Enable Row Level Security (public read + public insert)
 alter table public.chapter_materials enable row level security;
 
 drop policy if exists "Public can read chapter materials" on public.chapter_materials;
@@ -39,7 +85,7 @@ create policy "Public can insert chapter materials"
   to anon, authenticated
   with check (true);
 
--- 3. Optional: Passcode-protected insert RPC
+-- 4. Optional: Passcode-protected insert RPC
 -- If you want to require a class passcode for uploads:
 --   (a) Drop the "Public can insert chapter materials" policy above
 --   (b) Change 'LUT2026' below to your secret class passcode
@@ -84,7 +130,7 @@ $$;
 
 grant execute on function public.submit_material to anon, authenticated;
 
--- 4. Public Storage bucket for lecture files (up to 25 MB)
+-- 5. Public Storage bucket for lecture files (up to 25 MB)
 insert into storage.buckets (id, name, public, file_size_limit)
 values ('materials', 'materials', true, 26214400)
 on conflict (id) do update set public = true, file_size_limit = 26214400;
@@ -101,5 +147,5 @@ create policy "Public upload materials bucket"
   to anon, authenticated
   with check (bucket_id = 'materials');
 
--- 5. Enable Realtime publication
+-- 6. Enable Realtime publication
 alter publication supabase_realtime add table public.chapter_materials;
