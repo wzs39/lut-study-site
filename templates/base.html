@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page_title }}</title>
+<script>(function(){try{var t=localStorage.getItem('lut-v2-theme');if(t==='dark'||t==='light'){document.documentElement.dataset.theme=t;}else if(matchMedia('(prefers-color-scheme:dark)').matches){document.documentElement.dataset.theme='dark';}}catch(e){}})();</script>
+<link rel="stylesheet" href="{{ root_rel }}assets/app.css">
+<script defer src="{{ root_rel }}assets/app.js"></script>
+{% if page_type == 'submit' %}
+<script defer src="{{ root_rel }}assets/submit.js"></script>
+{% endif %}
+</head>
+<body data-root="{{ root_rel }}" data-page="{{ page_type }}"{% if lecture %} data-lecture-id="{{ lecture.id }}" data-lecture-title="{{ lecture.title }}" data-lecture-url="{{ page_rel_url }}" data-course-name="{{ course.name_zh }}"{% endif %}>
+<a class="skip-link sr-only" href="#main-content">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-brand-group">
+      <a class="brand" href="{{ root_rel }}index.html">LUT 讲义站</a>
+      <nav class="topbar-nav" aria-label="主导航">
+        <a class="nav-link" href="{{ root_rel }}index.html"{% if page_type in ('home', 'course', 'lecture') %} aria-current="page"{% endif %}>课程</a>
+        <a class="nav-link" href="{{ root_rel }}review.html"{% if page_type == 'review' %} aria-current="page"{% endif %}>考前速查</a>
+        <a class="nav-link" href="{{ root_rel }}submit.html"{% if page_type == 'submit' %} aria-current="page"{% endif %}>投稿笔记</a>
+      </nav>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" id="cmd-trigger" class="icon-btn" aria-label="搜索讲义与术语">搜索 <kbd class="kbd">Ctrl+K</kbd></button>
+      {% if page_type == 'lecture' %}
+      <button type="button" id="focus-toggle" class="icon-btn" aria-pressed="false" title="专注阅读 (F)">专注阅读</button>
+      {% endif %}
+      <button type="button" id="theme-toggle" class="icon-btn" aria-label="切换浅色或深色主题" title="切换配色模式">◐</button>
+    </div>
+  </div>
+</header>
+{% if page_type == 'lecture' %}
+<div id="read-progress" class="read-progress" aria-hidden="true"></div>
+{% endif %}
+
+{% block content %}{% endblock %}
+
+<dialog id="cmd-modal" class="modal" aria-label="全站检索">
+  <div class="modal-head">
+    <strong>全站检索</strong>
+    <button type="button" class="icon-btn modal-close" data-cmd-close aria-label="关闭搜索">关闭</button>
+  </div>
+  <div class="modal-body">
+    <label class="sr-only" for="cmd-input">搜索课程、讲义、考点或术语</label>
+    <input id="cmd-input" type="search" placeholder="输入关键词：补码、IEEE 754、Waterfall、Sisu…" autocomplete="off" spellcheck="false">
+    <ul id="cmd-results" role="listbox"></ul>
+  </div>
+</dialog>
+</body>
+</html>

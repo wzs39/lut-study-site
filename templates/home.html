@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+<main id="main-content" class="page-shell" tabindex="-1">
+  <header class="home-header">
+    <h1>课程讲义目录</h1>
+    <p class="home-sub">{{ total_courses }} 门课程 · {{ v2_lectures_count }} 讲已就绪（含 {{ handcrafted_total }} 篇深度精修样板）</p>
+  </header>
+
+  <section id="continue-bar" class="continue-bar" hidden aria-label="继续上次学习"></section>
+
+  <div class="filter-bar" role="group" aria-label="课程分类筛选">
+    <button type="button" class="filter-btn is-active" data-cat="all" aria-pressed="true">全部 {{ total_courses }}</button>
+    <button type="button" class="filter-btn" data-cat="v2" aria-pressed="false">精修样板 {{ handcrafted_courses_count }}</button>
+    <button type="button" class="filter-btn" data-cat="stem-cs" aria-pressed="false">编程与软件</button>
+    <button type="button" class="filter-btn" data-cat="stem-math" aria-pressed="false">数学与工程</button>
+    <button type="button" class="filter-btn" data-cat="lang" aria-pressed="false">语言课程</button>
+    <button type="button" class="filter-btn" data-cat="guide" aria-pressed="false">导览与通识</button>
+  </div>
+
+  <section class="course-ledger" aria-label="课程列表">
+    {% for course in courses %}
+    <article class="course-row{% if course.handcrafted_count > 0 %} is-v2{% endif %}" data-course-id="{{ course.id }}" data-cat="{{ course.category }}" data-has-v2="{{ 'true' if course.handcrafted_count > 0 else 'false' }}">
+      <div class="course-row-main">
+        <div class="course-row-title">
+          <span class="course-code">{{ course.code }}</span>
+          <a href="c/{{ course.id }}/index.html">{{ course.name_zh }}</a>
+          {% if course.handcrafted_count > 0 %}
+          <span class="v2-badge">精修 {{ course.handcrafted_count }} 讲</span>
+          {% endif %}
+          <span class="pill pill-muted">共 {{ course.v2_lectures|length }} 讲</span>
+          <span class="row-progress" data-course-progress="{{ course.id }}" data-v2-total="{{ course.v2_lectures|length }}"></span>
+        </div>
+        <p class="course-row-meta">{{ course.name_en }} · {{ course.chapters_count }} 章 {{ course.v2_lectures|length }} 讲 · {{ course.summary }}</p>
+      </div>
+      <div class="course-row-actions">
+        {% if course.handcrafted_count > 0 %}
+          {% for lec in course.handcrafted_lectures[:2] %}
+          <a class="btn" href="c/{{ course.id }}/{{ lec.slug }}.html">{{ lec.title }} →</a>
+          {% endfor %}
+        {% else %}
+          <a class="btn" href="c/{{ course.id }}/index.html">进入课程 →</a>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </section>
+</main>
+{% endblock %}
