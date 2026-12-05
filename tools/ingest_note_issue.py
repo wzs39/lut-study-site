@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Ingest an approved GitHub Issue note submission into study-site-v2 content/.
+"""Ingest an approved GitHub Issue note / multi-format file submission into study-site-v2.
 
 Supports:
-- Submitting a new note into an existing chapter (`chapter_mode == "existing"`)
+- Submitting notes and/or file attachments into an existing chapter (`chapter_mode == "existing"`)
 - Opening a brand-new chapter in `courses.yaml` (`chapter_mode == "new"`)
-- Strict validation, XSS sanitization, deterministic ASCII slug, SHA-256 ledger idempotency,
-  build verification (`ssg/build.py --check`), and atomic rollback on failure.
+- Multi-format attachment extraction from GitHub `user-attachments` URLs with strict host & redirect-hop checks
+- Injectable `fetcher` for offline unit tests, atomic rollback on validation failure, and SHA-256 ledger idempotency
 """
 
 from __future__ import annotations
@@ -15,11 +15,16 @@ import argparse
 import hashlib
 import json
 import os
+import posixpath
 import re
+import shutil
 import subprocess
 import sys
+import urllib.error
+import urllib.request
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
+from urllib.parse import unquote, urljoin, urlsplit
 
 import yaml
 
@@ -35,6 +40,24 @@ V2_ROOT = Path(__file__).resolve().parents[1]
 if str(V2_ROOT) not in sys.path:
     sys.path.insert(0, str(V2_ROOT))
 
+ALLOWED_EXTENSIONS = {
+    ".pdf", ".pptx", ".ppt", ".docx", ".doc", ".xlsx", ".xls", ".csv",
+    ".md", ".txt", ".py", ".ipynb", ".json", ".yaml", ".yml", ".sql", ".tex",
+    ".png", ".jpg", ".jpeg", ".webp", ".gif",
+    ".mp3", ".m4a", ".wav", ".mp4", ".zip",
+}
+
+BLOCKED_EXTENSIONS = {
+    ".html", ".htm", ".xhtml", ".svg", ".js", ".mjs", ".cjs",
+    ".exe", ".dll", ".bat", ".cmd", ".ps1", ".sh", ".jar",
+    ".php", ".aspx", ".jsp", ".msi", ".scr", ".com",
+}
+
+MAX_FILE_BYTES = 25 * 1024 * 1024
+MAX_TOTAL_BYTES = 100 * 1024 * 1024
+MAX_FILES = 10
+MAX_REDIRECTS = 5
+
 FIELD_HEADING_MAP: list[tuple[str, tuple[str, ...]]] = [
     ("course_id", ("course_id", "课程 id", "课程id", "课程")),
     ("chapter_mode", ("chapter_mode", "章节模式", "投稿模式")),
@@ -43,12 +66,15 @@ FIELD_HEADING_MAP: list[tuple[str, tuple[str, ...]]] = [
     ("tldr", ("tldr", "一句话摘要", "摘要")),
     ("author", ("author", "署名")),
     ("note_body", ("note_body", "笔记正文", "正文")),
+    ("attachments", ("attachments", "文件附件", "附件上传", "附件")),
     ("consent", ("consent", "发布确认", "确认")),
 ]
 
-FENCED_CODE_RE = re.compile(r"```.*?```", re.S)
 SVG_BLOCK_RE = re.compile(r"<svg\b.*?</svg>", re.S | re.I)
 HTML_TAG_RE = re.compile(r"<[^>]+>")
+MD_LINK_RE = re.compile(r"!?\[([^\]]*)\]\((https?://[^)\s]+)\)")
+IMG_SRC_RE = re.compile(r'<img\b[^>]*\bsrc=["\'](https?://[^"\']+)["\']', re.I)
+RAW_URL_RE = re.compile(r"https?://[^\s<>)\"']+")
 
 
 def _match_field_heading(heading_text: str) -> str | None:
@@ -86,9 +112,10 @@ def parse_issue_form_body(body: str) -> dict[str, str]:
 
 
 def sanitize_note_body(raw_body: str) -> str:
-    """Strip XSS vectors, ensure valid headings, and wrap body if needed."""
+    """Strip XSS vectors, ensure valid headings, and normalize spacing."""
     s = (raw_body or "").replace("\r\n", "\n").strip()
-    # Remove dangerous tags and their bodies first
+    if not s:
+        return ""
     for tag in ("script", "iframe", "object", "embed"):
         s = re.sub(rf"<\s*{tag}\b[^>]*>.*?<\s*/\s*{tag}\s*>", "", s, flags=re.I | re.S)
         s = re.sub(rf"</?\s*{tag}\b[^>]*>", "", s, flags=re.I)
@@ -96,7 +123,6 @@ def sanitize_note_body(raw_body: str) -> str:
     s = re.sub(r'\bon[a-z]+\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s>]+)', "", s, flags=re.I)
     s = re.sub(r"\n{3,}", "\n\n", s).strip()
 
-    # Demote top-level H1 headings outside code fences to H2
     out_lines: list[str] = []
     in_code = False
     has_h2 = False
@@ -114,8 +140,8 @@ def sanitize_note_body(raw_body: str) -> str:
         out_lines.append(line)
 
     cleaned = "\n".join(out_lines).strip()
-    if not has_h2:
-        cleaned = f"## 笔记正文\n\n{cleaned}" if cleaned else ""
+    if cleaned and not has_h2:
+        cleaned = f"## 笔记正文\n\n{cleaned}"
     return cleaned
 
 
@@ -123,6 +149,180 @@ def _plain_prose_chars(body: str) -> int:
     no_svg = SVG_BLOCK_RE.sub("", body)
     no_tags = HTML_TAG_RE.sub(" ", no_svg)
     return len(re.sub(r"\s+", " ", no_tags).strip())
+
+
+def _is_allowed_initial_url(url: str) -> bool:
+    parsed = urlsplit(url)
+    host = (parsed.hostname or "").lower().rstrip(".")
+    return parsed.scheme.lower() == "https" and host == "github.com" and parsed.path.startswith("/user-attachments/")
+
+
+def _is_allowed_download_host(hostname: str | None) -> bool:
+    if not hostname:
+        return False
+    h = hostname.lower().rstrip(".")
+    return h == "github.com" or h == "objects.githubusercontent.com" or h.endswith(".githubusercontent.com")
+
+
+def _extract_attachment_candidates(attachments_txt: str, note_body_txt: str) -> list[tuple[str, str]]:
+    """Return ordered unique [(url, label_hint)] from attachments and note_body."""
+    found: list[tuple[str, str]] = []
+    seen_urls: set[str] = set()
+
+    def _add(url: str, hint: str = "") -> None:
+        clean_url = url.rstrip(".,;:)")
+        if clean_url not in seen_urls:
+            seen_urls.add(clean_url)
+            found.append((clean_url, hint.strip()))
+
+    # 1. Inspect attachments section: every HTTP(S) URL here MUST be a valid github.com/user-attachments/ link
+    for label, url in MD_LINK_RE.findall(attachments_txt):
+        if not _is_allowed_initial_url(url):
+            raise ValueError(f"Disallowed attachment URL in attachments section: {url}")
+        _add(url, label)
+    for url in IMG_SRC_RE.findall(attachments_txt):
+        if not _is_allowed_initial_url(url):
+            raise ValueError(f"Disallowed attachment img URL in attachments section: {url}")
+        _add(url, "")
+    for url in RAW_URL_RE.findall(attachments_txt):
+        if not _is_allowed_initial_url(url):
+            raise ValueError(f"Disallowed attachment URL in attachments section: {url}")
+        _add(url, "")
+
+    # 2. Inspect note_body: collect user-attachments URLs & reject spoofed attachment links
+    for label, url in MD_LINK_RE.findall(note_body_txt):
+        parsed = urlsplit(url)
+        host = (parsed.hostname or "").lower()
+        if "user-attachments" in url or "githubusercontent.com" in host:
+            if not _is_allowed_initial_url(url):
+                raise ValueError(f"Disallowed attachment URL in note_body: {url}")
+            _add(url, label)
+    for url in IMG_SRC_RE.findall(note_body_txt):
+        parsed = urlsplit(url)
+        host = (parsed.hostname or "").lower()
+        if "user-attachments" in url or "githubusercontent.com" in host:
+            if not _is_allowed_initial_url(url):
+                raise ValueError(f"Disallowed attachment img URL in note_body: {url}")
+            _add(url, "")
+    for url in RAW_URL_RE.findall(note_body_txt):
+        parsed = urlsplit(url)
+        host = (parsed.hostname or "").lower()
+        if "user-attachments" in url or "githubusercontent.com" in host:
+            if not _is_allowed_initial_url(url):
+                raise ValueError(f"Disallowed attachment URL in note_body: {url}")
+            _add(url, "")
+
+    return found
+
+
+def _validate_filename_and_ext(raw_name: str, fallback_url: str) -> tuple[str, str]:
+    """Return (safe_filename, ext) or raise ValueError if extension is blocked/disallowed."""
+    candidate = unquote(raw_name or "").strip()
+    if not candidate or "." not in candidate:
+        url_base = unquote(posixpath.basename(urlsplit(fallback_url).path))
+        candidate = url_base or "attachment"
+    base = Path(candidate).name
+    base = re.sub(r"[\x00-\x1f/\\<>:\"|?*]+", "_", base).strip(". ")
+    if not base or ".." in base:
+        raise ValueError(f"Unsafe attachment filename: {raw_name!r}")
+    ext = Path(base).suffix.lower()
+    if ext in BLOCKED_EXTENSIONS:
+        raise ValueError(f"Blocked dangerous file extension {ext!r} for {base!r}")
+    if ext not in ALLOWED_EXTENSIONS:
+        raise ValueError(f"Unsupported file extension {ext!r} for {base!r}")
+    return base, ext
+
+
+class _NoAutoRedirectHandler(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req: urllib.request.Request, fp: Any, code: int, msg: str, headers: Any, newurl: str) -> None:
+        return None
+
+
+def _default_network_fetcher(url: str) -> tuple[bytes, str, str]:
+    """Download URL with strict hop-by-hop HTTPS + host allowlist redirect checks."""
+    opener = urllib.request.build_opener(_NoAutoRedirectHandler)
+    current = url
+    for _hop in range(MAX_REDIRECTS + 1):
+        parsed = urlsplit(current)
+        if parsed.scheme.lower() != "https" or not _is_allowed_download_host(parsed.hostname):
+            raise ValueError(f"Redirected to disallowed host or scheme: {current}")
+        req = urllib.request.Request(current, headers={"User-Agent": "lut-study-site-v2-ingest/1.0"})
+        try:
+            with opener.open(req, timeout=30) as resp:
+                status = getattr(resp, "status", 200)
+                if status in (301, 302, 303, 307, 308):
+                    loc = resp.headers.get("Location")
+                    if not loc:
+                        raise ValueError(f"Redirect response missing Location header from {current}")
+                    current = urljoin(current, loc)
+                    continue
+                chunks: list[bytes] = []
+                total = 0
+                while True:
+                    chunk = resp.read(65536)
+                    if not chunk:
+                        break
+                    total += len(chunk)
+                    if total > MAX_FILE_BYTES:
+                        raise ValueError(f"Attachment exceeds max size of {MAX_FILE_BYTES} bytes: {current}")
+                    chunks.append(chunk)
+                cd = resp.headers.get("Content-Disposition") or ""
+                cd_name = ""
+                m_cd = re.search(r'filename\*?=(?:UTF-8\'\')?"?([^";\r\n]+)"?', cd, flags=re.I)
+                if m_cd:
+                    cd_name = unquote(m_cd.group(1).strip())
+                return b"".join(chunks), cd_name, current
+        except urllib.error.HTTPError as exc:
+            if exc.code in (301, 302, 303, 307, 308):
+                loc = exc.headers.get("Location")
+                if not loc:
+                    raise ValueError(f"Redirect response missing Location header from {current}") from exc
+                current = urljoin(current, loc)
+                continue
+            raise ValueError(f"HTTP error {exc.code} downloading attachment {current}") from exc
+    raise ValueError(f"Exceeded max redirects ({MAX_REDIRECTS}) for {url}")
+
+
+def _unpack_fetcher_result(res: Any, initial_url: str, hint: str) -> tuple[bytes, str, str]:
+    """Normalize injectable fetcher return values and validate final URL host."""
+    final_url = initial_url
+    fname_hint = hint
+    if isinstance(res, (bytes, bytearray)):
+        data = bytes(res)
+    elif isinstance(res, dict):
+        raw = res.get("content", res.get("data", res.get("body", b"")))
+        data = bytes(raw)
+        if res.get("filename"):
+            fname_hint = str(res["filename"])
+        if res.get("final_url") or res.get("url"):
+            final_url = str(res.get("final_url") or res.get("url"))
+    elif isinstance(res, (tuple, list)):
+        data = bytes(res[0])
+        if len(res) >= 2 and res[1]:
+            s1 = str(res[1])
+            if "." in Path(s1).name:
+                fname_hint = s1
+        if len(res) >= 3 and res[2]:
+            s2 = str(res[2])
+            if s2.startswith(("http://", "https://")):
+                final_url = s2
+            elif "." in Path(s2).name:
+                fname_hint = s2
+    else:
+        raise ValueError(f"Unsupported fetcher return type: {type(res).__name__}")
+
+    parsed = urlsplit(final_url)
+    if parsed.scheme.lower() != "https" or not _is_allowed_download_host(parsed.hostname):
+        raise ValueError(f"Disallowed download/redirect target URL: {final_url}")
+    return data, fname_hint, final_url
+
+
+def _format_size_human(size_bytes: int) -> str:
+    if size_bytes < 1024:
+        return f"{size_bytes} B"
+    if size_bytes < 1024 * 1024:
+        return f"{size_bytes / 1024:.1f} KB"
+    return f"{size_bytes / (1024 * 1024):.2f} MB"
 
 
 def _make_ascii_slug(issue_number: int | None, course_id: str, chapter_name: str, note_title: str, raw_body: str) -> str:
@@ -155,7 +355,6 @@ def _validate_build(root: Path) -> None:
             raise ValueError(f"Site build check failed:\n{detail}")
         return
 
-    # Fallback for minimal isolated temp dirs containing only courses.yaml + content/
     from ssg.build import load_courses, load_lectures
 
     courses = load_courses(root / "courses.yaml")
@@ -170,8 +369,9 @@ def ingest_event(
     root: Path = V2_ROOT,
     dry_run: bool = False,
     no_push: bool = False,
+    fetcher: Callable[[str], Any] | None = None,
 ) -> dict[str, Any]:
-    """Validate, ingest, and build-check a GitHub issue note submission event."""
+    """Validate, ingest, and build-check a GitHub issue submission (notes and/or attachments)."""
     issue = event.get("issue") if isinstance(event, dict) else None
     if not isinstance(issue, dict):
         raise ValueError("Event JSON missing 'issue' object")
@@ -208,10 +408,19 @@ def ingest_event(
 
     author = re.sub(r"\s+", " ", fields.get("author", "")).strip() or "匿名同学"
     raw_body = fields.get("note_body", "")
+    raw_attachments = fields.get("attachments", "")
+
+    # Extract & pre-validate attachment URLs before downloading
+    attachment_candidates = _extract_attachment_candidates(raw_attachments, raw_body)
+    if len(attachment_candidates) > MAX_FILES:
+        raise ValueError(f"Too many attachments ({len(attachment_candidates)} > max {MAX_FILES})")
+
     sanitized_body = sanitize_note_body(raw_body)
     prose_chars = _plain_prose_chars(sanitized_body)
-    if not (60 <= prose_chars <= 14000):
-        raise ValueError(f"Note body length out of bounds (60-14000 prose chars after sanitization, got {prose_chars})")
+    if not attachment_candidates and not (60 <= prose_chars <= 14000):
+        raise ValueError(f"Note body length out of bounds (60-14000 prose chars when no attachments, got {prose_chars})")
+    if attachment_candidates and prose_chars > 14000:
+        raise ValueError(f"Note body exceeds max length (14000 prose chars, got {prose_chars})")
 
     courses_path = root / "courses.yaml"
     if not courses_path.is_file():
@@ -243,6 +452,7 @@ def ingest_event(
                 "tldr": tldr,
                 "author": author,
                 "note_body": raw_body,
+                "attachments": raw_attachments,
             },
             sort_keys=True,
             ensure_ascii=False,
@@ -262,18 +472,79 @@ def ingest_event(
             print(f"[SKIP] Duplicate submission already ingested (sha256={payload_sha256[:12]})")
             return {"status": "skipped", "sha256": payload_sha256, "path": str(existing_md), "slug": existing_entry.get("slug")}
 
-    slug = _make_ascii_slug(issue_number, course_id, chapter_name, note_title, raw_body)
+    slug = _make_ascii_slug(issue_number, course_id, chapter_name, note_title, raw_body + "\n" + raw_attachments)
+
+    # Download & validate attachments strictly before writing anything
+    dl_func = fetcher if fetcher is not None else _default_network_fetcher
+    downloaded_files: list[tuple[str, str, bytes]] = []
+    used_names: set[str] = set()
+    total_bytes = 0
+
+    for url, hint in attachment_candidates:
+        if not _is_allowed_initial_url(url):
+            raise ValueError(f"Disallowed initial attachment URL: {url}")
+        # Pre-check extension if present in hint or URL path before download
+        hint_ext = Path(hint).suffix.lower() if hint else ""
+        url_ext = Path(unquote(posixpath.basename(urlsplit(url).path))).suffix.lower()
+        for pre_ext in (hint_ext, url_ext):
+            if pre_ext in BLOCKED_EXTENSIONS:
+                raise ValueError(f"Blocked dangerous file extension {pre_ext!r} in {url}")
+
+        res = dl_func(url)
+        data, fname_hint, final_url = _unpack_fetcher_result(res, url, hint)
+        if len(data) > MAX_FILE_BYTES:
+            raise ValueError(f"Attachment exceeds max size of {MAX_FILE_BYTES} bytes ({len(data)} bytes): {url}")
+        total_bytes += len(data)
+        if total_bytes > MAX_TOTAL_BYTES:
+            raise ValueError(f"Total attachment size exceeds {MAX_TOTAL_BYTES} bytes ({total_bytes} bytes)")
+
+        safe_name, ext = _validate_filename_and_ext(fname_hint, final_url)
+        if safe_name in used_names:
+            stem = Path(safe_name).stem
+            idx = 2
+            while f"{stem}_{idx}{ext}" in used_names:
+                idx += 1
+            safe_name = f"{stem}_{idx}{ext}"
+        used_names.add(safe_name)
+        downloaded_files.append((safe_name, ext, data))
+
+    attachments_meta = [
+        {
+            "name": name,
+            "path": f"uploads/{course_id}/{slug}/{name}",
+            "ext": ext,
+            "size": len(data),
+        }
+        for name, ext, data in downloaded_files
+    ]
+
+    if attachments_meta and prose_chars < 60:
+        bullet_lines = [f"- `{att['name']}`（{_format_size_human(int(att['size']))}）" for att in attachments_meta]
+        intro = sanitized_body.strip()
+        if intro:
+            intro = re.sub(r"^##\s+笔记正文\s*", "", intro).strip()
+        parts = ["## 资料说明", "", tldr]
+        if intro:
+            parts.extend(["", intro])
+        parts.extend(["", "本篇投稿包含以下附件资料，请在下方「附件资料」区下载或在线预览：", "", *bullet_lines])
+        sanitized_body = "\n".join(parts).strip()
+
     target_dir = (root / "content" / course_id).resolve()
     content_root = (root / "content").resolve()
     if content_root not in target_dir.parents and target_dir != content_root:
         raise ValueError(f"Unsafe content directory resolved: {target_dir}")
     target_md = target_dir / f"{slug}.md"
 
+    upload_dir = (root / "uploads" / course_id / slug).resolve()
+    uploads_root = (root / "uploads").resolve()
+    if uploads_root not in upload_dir.parents:
+        raise ValueError(f"Unsafe upload directory resolved: {upload_dir}")
+
     max_order = max((int(r.get("order", 0)) for r in syllabus), default=0)
     next_order = max_order + 1
     archetype = str(target_course.get("archetype") or "stem")
 
-    frontmatter = {
+    frontmatter: dict[str, Any] = {
         "id": f"{course_id}/{slug}",
         "course_id": course_id,
         "slug": slug,
@@ -301,17 +572,20 @@ def ingest_event(
             }
         ],
     }
+    if attachments_meta:
+        frontmatter["attachments"] = attachments_meta
+
     yaml_str = yaml.safe_dump(frontmatter, allow_unicode=True, sort_keys=False, width=1000).strip()
     md_content = f"---\n{yaml_str}\n---\n\n{sanitized_body}\n"
 
     if dry_run:
         from ssg.build import validate_lecture_doc
 
-        doc_errors = validate_lecture_doc(target_md, frontmatter, sanitized_body, {course_id})
+        doc_errors = validate_lecture_doc(target_md, frontmatter, sanitized_body, {course_id}, check_attachment_files=False)
         if doc_errors:
             raise ValueError("Dry-run validation failed:\n" + "\n".join(doc_errors))
-        print(f"[DRY-RUN OK] {course_id}/{slug} ({chapter_mode}: {chapter_name})")
-        return {"status": "dry-run", "sha256": payload_sha256, "slug": slug, "path": str(target_md)}
+        print(f"[DRY-RUN OK] {course_id}/{slug} ({chapter_mode}: {chapter_name}, attachments={len(attachments_meta)})")
+        return {"status": "dry-run", "sha256": payload_sha256, "slug": slug, "path": str(target_md), "attachments": attachments_meta}
 
     syllabus.append({"order": next_order, "chapter": chapter_name, "slug": slug, "title": note_title})
     target_course["chapters_count"] = len({str(r.get("chapter", "")).strip() for r in syllabus if r.get("chapter")})
@@ -322,14 +596,21 @@ def ingest_event(
         "id": f"{course_id}/{slug}",
         "slug": slug,
         "path": f"content/{course_id}/{slug}.md",
+        "attachments": [att["path"] for att in attachments_meta],
     }
 
     target_dir.mkdir(parents=True, exist_ok=True)
     ledger_path.parent.mkdir(parents=True, exist_ok=True)
     md_existed = target_md.is_file()
     old_md_raw = target_md.read_text(encoding="utf-8") if md_existed else ""
+    upload_existed = upload_dir.exists()
 
     try:
+        if downloaded_files:
+            upload_dir.mkdir(parents=True, exist_ok=True)
+            for name, _ext, data in downloaded_files:
+                (upload_dir / name).write_bytes(data)
+
         target_md.write_text(md_content, encoding="utf-8", newline="\n")
         courses_path.write_text(
             yaml.safe_dump(courses_cfg, allow_unicode=True, sort_keys=False, width=1000),
@@ -352,9 +633,11 @@ def ingest_event(
             ledger_path.write_text(ledger_raw, encoding="utf-8", newline="\n")
         elif ledger_path.exists():
             ledger_path.unlink()
+        if not upload_existed and upload_dir.exists():
+            shutil.rmtree(upload_dir, ignore_errors=True)
         raise
 
-    print(f"[INGEST OK] {course_id}/{slug} -> {target_md}")
+    print(f"[INGEST OK] {course_id}/{slug} -> {target_md} (attachments={len(attachments_meta)})")
 
     if not no_push and (root / ".git").exists():
         rel_files = [
@@ -362,12 +645,20 @@ def ingest_event(
             "courses.yaml",
             ".github/note-ingest-ledger.json",
         ]
+        if downloaded_files:
+            rel_files.append(f"uploads/{course_id}/{slug}")
         subprocess.run(["git", "add", *rel_files], cwd=str(root), check=True)
         msg = f"feat(notes): ingest {course_id}/{slug}" + (f" (#{issue_number})" if issue_number is not None else "")
         subprocess.run(["git", "commit", "-m", msg], cwd=str(root), check=True)
         subprocess.run(["git", "push"], cwd=str(root), check=True)
 
-    return {"status": "ingested", "sha256": payload_sha256, "slug": slug, "path": str(target_md)}
+    return {
+        "status": "ingested",
+        "sha256": payload_sha256,
+        "slug": slug,
+        "path": str(target_md),
+        "attachments": attachments_meta,
+    }
 
 
 def main(argv: list[str] | None = None) -> int:

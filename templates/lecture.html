@@ -8,6 +8,9 @@
       {% for h in lecture.toc %}
       <li class="toc-item toc-l{{ h.level }}"><a href="#{{ h.id }}">{{ h.text }}</a></li>
       {% endfor %}
+      {% if lecture.attachments %}
+      <li class="toc-item toc-l2"><a href="#attachments">附件资料 ({{ lecture.attachments|length }})</a></li>
+      {% endif %}
       {% if lecture.practice %}
       <li class="toc-item toc-l2"><a href="#practice">自测练习 ({{ lecture.practice|length }})</a></li>
       {% endif %}
@@ -85,6 +88,40 @@
     <article class="prose">
       {{ lecture.body_html | safe }}
     </article>
+
+    {% if lecture.attachments %}
+    <section id="attachments" class="lecture-section" aria-labelledby="attachments-heading">
+      <div class="section-header">
+        <h2 id="attachments-heading">附件资料 ({{ lecture.attachments|length }})</h2>
+        <span class="pill pill-muted">多格式学习文件</span>
+      </div>
+      <ul class="att-list">
+        {% for att in lecture.attachments %}
+        <li class="att-row">
+          <div class="att-main">
+            <div class="att-meta">
+              <span class="file-type-pill">{{ att.badge }}</span>
+              <span class="att-name">{{ att.name }}</span>
+              <span class="att-size">{{ att.size_label }}</span>
+            </div>
+            <div class="att-actions">
+              {% if att.is_pdf or att.is_image %}
+              <a class="btn" href="{{ root_rel }}{{ att.path }}" target="_blank" rel="noopener">在线查看</a>
+              {% endif %}
+              <a class="btn btn-primary" href="{{ root_rel }}{{ att.path }}" download="{{ att.name }}">下载</a>
+            </div>
+          </div>
+          {% if att.is_image %}
+          <figure class="att-image">
+            <img src="{{ root_rel }}{{ att.path }}" alt="{{ att.name }}" loading="lazy">
+            <figcaption>{{ att.name }} · {{ att.size_label }}</figcaption>
+          </figure>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
 
     {% if lecture.practice %}
     <section id="practice" class="lecture-section" aria-labelledby="practice-heading">

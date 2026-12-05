@@ -71,18 +71,27 @@ python -m http.server -d dist 8000
   ```
   脚本对 `../study-site/` 严格只读，且会自动跳过 `HANDCRAFTED_SLUGS` 及所有非 `migrated`（含 `contributed`）的讲义。
 
-### 2. 同学投稿流程（`submit.html` → GitHub Issue）
+### 2. 同学投稿流程（`submit.html` → GitHub Issue，支持多格式文件上传）
 
 1. 访问站点顶栏 **投稿笔记**（`submit.html`，或在课程页点击「投稿本课笔记 / 新开章节 →」、讲义页点击「补充本章节笔记」自动预填课程与章节）。
-2. 选择「提交到已有章节」或「新开一个章节」，填写笔记标题、≤80 字摘要（TL;DR）、可选署名及不少于 60 字的 Markdown 正文（支持实时预览与推荐模板）。
-3. 勾选发布确认后，点击 **在 GitHub 上提交投稿 ↗** 跳转预填 Issue Form（`.github/ISSUE_TEMPLATE/submit-note.yml`），也可下载 `.md` 文件或复制完整 YAML+Markdown。
+2. 选择「提交到已有章节」或「新开一个章节」，填写笔记标题、≤80 字摘要（TL;DR）及可选署名；支持三种投稿形态：
+   - **纯 Markdown 笔记**：正文不少于 60 字（支持实时预览与推荐模板）。
+   - **纯文件投稿**：勾选「我将直接在 GitHub Issue 中拖入文件附件」，可不写或只写简短正文，跳转 Issue 后直接将文件拖入 GitHub 附件框或粘贴到 `附件文件链接` 栏。
+   - **图文/代码混合投稿**：同时撰写 Markdown 正文与上传多格式学习资料。
+3. **支持文件格式与安全限制**（最多 **10** 个文件、单文件 ≤ **25 MiB**、单篇总计 ≤ **100 MiB**）：
+   - 文档与演示：`.pdf`、`.pptx`、`.ppt`、`.docx`、`.doc`、`.xlsx`、`.xls`、`.csv`
+   - 笔记与代码：`.md`、`.txt`、`.py`、`.ipynb`、`.json`、`.yaml`、`.yml`、`.sql`、`.tex`
+   - 图片（讲义页支持内联预览）：`.png`、`.jpg`、`.jpeg`、`.webp`、`.gif`
+   - 音视频与压缩包：`.mp3`、`.m4a`、`.wav`、`.mp4`、`.zip`
+   - 明确拦截高危或可执行扩展名：`.html`、`.htm`、`.xhtml`、`.svg`、`.js`、`.mjs`、`.cjs`、`.exe`、`.dll`、`.bat`、`.cmd`、`.ps1`、`.sh`、`.jar`、`.php`、`.aspx`、`.jsp`、`.msi`、`.scr`、`.com`
+4. 勾选发布确认后，点击 **在 GitHub 上提交投稿 ↗** 跳转预填 Issue Form（`.github/ISSUE_TEMPLATE/submit-note.yml`），也可下载 `.md` 文件或复制完整 YAML+Markdown。
 
 ### 3. 维护者审核与自动入库（`收录笔记`）
 
 - 维护者在 GitHub Issue 页面审核内容无误后，为其添加 **`收录笔记`** 标签，即自动触发 `.github/workflows/ingest-note.yml`：
-  1. 运行 `python -X utf8 tools/ingest_note_issue.py --event-path "$GITHUB_EVENT_PATH"` 解析 Issue 表单字段。
-  2. 执行参数合法性与 XSS 清洗校验，生成确定性 `contrib-...` slug（写入 `content/<course_id>/<slug>.md`，标记 `quality: contributed` 与 `contributor`）；若为新开章节则同步追加至 `courses.yaml` 并更新章节与讲义计数。
-  3. 通过 `.github/note-ingest-ledger.json` 记录 SHA-256 防止重复入库，运行 `python -X utf8 ssg/build.py --check` 校验全站，校验失败自动回滚，校验通过则自动提交推送并触发 GitHub Pages 重新部署。
+  1. 运行 `python -X utf8 tools/ingest_note_issue.py --event-path "$GITHUB_EVENT_PATH"` 解析 Issue 表单字段及 `attachments` / 正文内的 GitHub 附件 URL（入口仅允许 `https://github.com/user-attachments/...` 链接，并严格校验逐跳重定向至 `github.com` / `*.githubusercontent.com` 白名单域名）。
+  2. 执行参数合法性、文件白名单与 XSS 清洗校验，将附件安全下载至 `uploads/<course_id>/<slug>/`，生成确定性 `contrib-...` slug（写入 `content/<course_id>/<slug>.md`，标记 `quality: contributed`、`contributor` 与 `attachments` 元数据）；若为新开章节则同步追加至 `courses.yaml` 并更新章节与讲义计数。
+  3. 通过 `.github/note-ingest-ledger.json` 记录 SHA-256 防止重复入库，运行 `python -X utf8 ssg/build.py --check` 校验全站与静态复制 `uploads/` → `dist/uploads/`，校验失败自动原子回滚所有改动（含已下载附件），校验通过则自动提交推送并触发 GitHub Pages 重新部署。
 
 ## GitHub Pages 部署
 
