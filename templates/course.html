@@ -27,13 +27,18 @@
             <a href="{{ item.slug }}.html"><strong>{{ item.title }}</strong></a>
             <p class="course-row-meta">{{ item.tldr }}</p>
           </div>
-          {% if item.quality == 'handcrafted' %}
-          <span class="v2-badge" data-lecture-badge="{{ item.id }}">精修</span>
-          {% elif item.quality == 'contributed' %}
-          <span class="contrib-badge" data-lecture-badge="{{ item.id }}">同学投稿 · {{ item.contributor or '匿名同学' }}</span>
-          {% else %}
-          <span class="pill pill-muted" data-lecture-badge="{{ item.id }}">讲义</span>
-          {% endif %}
+          <div class="lecture-badges">
+            {% if item.attachments %}
+            <span class="att-badge">附 {{ item.attachments|length }} 文件</span>
+            {% endif %}
+            {% if item.quality == 'handcrafted' %}
+            <span class="v2-badge" data-lecture-badge="{{ item.id }}">精修</span>
+            {% elif item.quality == 'contributed' %}
+            <span class="contrib-badge" data-lecture-badge="{{ item.id }}">同学投稿 · {{ item.contributor or '匿名同学' }}</span>
+            {% else %}
+            <span class="pill pill-muted" data-lecture-badge="{{ item.id }}">讲义</span>
+            {% endif %}
+          </div>
         </li>
         {% endfor %}
       </ol>

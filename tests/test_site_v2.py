@@ -239,7 +239,7 @@ def test_css_tokens_and_no_slop_gradients(built_site: Path) -> None:
     assert _contrast_ratio("#fbbf24", "#2e2310") >= 7.0
 
 
-def test_e2e_user_flows_desktop_and_mobile(site_url: str, built_site: Path) -> None:
+def test_e2e_user_flows_desktop_and_mobile(site_url: str, built_site: Path, tmp_path: Path) -> None:
     search_data = json.loads((built_site / "assets" / "search-data.json").read_text(encoding="utf-8"))
     practice_data = json.loads((built_site / "assets" / "practice-data.json").read_text(encoding="utf-8"))
     assert search_data.get("items"), "search-data.json has no items"
@@ -353,10 +353,17 @@ def test_e2e_user_flows_desktop_and_mobile(site_url: str, built_site: Path) -> N
             page.click('#flashcard-modal [data-fc="close"] >> nth=1')
             assert not page.locator("#flashcard-modal").evaluate("el => el.open")
 
-            # Note submission flow: prefill, existing <-> new chapter toggle, live preview & Issue URL
+            # Note submission flow: unselected placeholder, prefill, file upload, existing <-> new toggle, preview & Issue URL
             submit_catalog = json.loads((built_site / "assets" / "submit-catalog.json").read_text(encoding="utf-8"))
             course_86 = next(c for c in submit_catalog["courses"] if c["id"] == "86")
             target_chapter = course_86["chapters"][0]
+
+            # Unselected course chapter placeholder check
+            page.goto(f"{site_url}/submit.html", wait_until="networkidle")
+            page.wait_for_function(
+                "() => document.querySelector('#submit-chapter-select').textContent.includes('请先选择目标课程')"
+            )
+
             page.goto(f"{site_url}/submit.html?course=86&chapter={target_chapter}", wait_until="networkidle")
             assert page.locator("header.topbar .nav-link").count() == 3
             assert page.locator("header.topbar").bounding_box()["height"] <= 62
@@ -381,11 +388,45 @@ def test_e2e_user_flows_desktop_and_mobile(site_url: str, built_site: Path) -> N
             page.fill("#submit-title", "二进制补码快速验算")
             page.fill("#submit-tldr", "用补码取反加一验证溢出边界")
             page.fill("#submit-author", "测试同学")
+            page.check("#submit-consent")
+            assert page.locator("#submit-github-btn").get_attribute("aria-disabled") == "true"
+
+            # Multi-format upload: valid .pdf + .py enables submission without 60-char body
+            pdf_file = tmp_path / "Lecture3_Notes.pdf"
+            pdf_file.write_bytes(b"%PDF-1.4\n%fake pdf\n")
+            py_file = tmp_path / "binary_check.py"
+            py_file.write_text("print(bin(42))\n", encoding="utf-8")
+            md_file = tmp_path / "extra_note.md"
+            md_file.write_text("## 导入补充说明\n\n这是从本地 Markdown 文件导入的测试段落。\n", encoding="utf-8")
+            exe_file = tmp_path / "malware.exe"
+            exe_file.write_bytes(b"MZfake")
+
+            page.set_input_files("#submit-files", [str(pdf_file), str(py_file)])
+            assert page.locator("#submit-file-list .file-chip").count() == 2
+            assert page.locator("#submit-file-error").is_hidden()
+            assert page.locator("#submit-github-btn").get_attribute("aria-disabled") == "false"
+            file_issue_href = page.locator("#submit-github-btn").get_attribute("href") or ""
+            assert "attachments=" in file_issue_href
+            assert "Lecture3_Notes.pdf" in file_issue_href
+            assert "binary_check.py" in file_issue_href
+
+            # Blocked extension shows #submit-file-error and rejects the file
+            page.set_input_files("#submit-files", [str(exe_file)])
+            assert page.locator("#submit-file-error").is_visible()
+            assert "malware.exe" in page.locator("#submit-file-error").inner_text()
+            assert "malware.exe" not in page.locator("#submit-file-list").inner_text()
+
+            # .md file chip import button loads text into #submit-body (async File.text())
+            page.set_input_files("#submit-files", [str(md_file)])
+            page.locator(".file-import-btn").first.click()
+            page.wait_for_function(
+                "() => document.querySelector('#submit-body').value.includes('导入补充说明')"
+            )
+
             page.click("#fill-template-btn")
             page.click("#tab-preview")
             assert page.locator("#submit-preview").is_visible()
             assert page.locator("#submit-preview h2").count() >= 1
-            page.check("#submit-consent")
 
             assert page.locator("#submit-github-btn").get_attribute("aria-disabled") == "false"
             issue_href = page.locator("#submit-github-btn").get_attribute("href") or ""

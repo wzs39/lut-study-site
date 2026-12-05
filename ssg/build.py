@@ -32,12 +32,120 @@ CONTENT_DIR = ROOT / "content"
 TEMPLATES_DIR = ROOT / "templates"
 SRC_DIR = ROOT / "src"
 DIST_DIR = ROOT / "dist"
+UPLOADS_DIR = ROOT / "uploads"
 COURSES_FILE = ROOT / "courses.yaml"
 
 VALID_CATEGORIES = {"stem-cs", "stem-math", "lang", "guide"}
 VALID_ARCHETYPES = {"stem", "language", "guide"}
 VALID_TIERS = {"must", "warn"}
 VALID_QUALITIES = {"handcrafted", "migrated", "contributed"}
+
+ALLOWED_ATTACHMENT_EXTENSIONS = frozenset(
+    {
+        ".pdf",
+        ".pptx",
+        ".ppt",
+        ".docx",
+        ".doc",
+        ".xlsx",
+        ".xls",
+        ".csv",
+        ".md",
+        ".txt",
+        ".py",
+        ".ipynb",
+        ".json",
+        ".yaml",
+        ".yml",
+        ".sql",
+        ".tex",
+        ".png",
+        ".jpg",
+        ".jpeg",
+        ".webp",
+        ".gif",
+        ".mp3",
+        ".m4a",
+        ".wav",
+        ".mp4",
+        ".zip",
+    }
+)
+BLOCKED_ATTACHMENT_EXTENSIONS = frozenset(
+    {
+        ".html",
+        ".htm",
+        ".xhtml",
+        ".svg",
+        ".js",
+        ".mjs",
+        ".cjs",
+        ".exe",
+        ".dll",
+        ".bat",
+        ".cmd",
+        ".ps1",
+        ".sh",
+        ".jar",
+        ".php",
+        ".aspx",
+        ".jsp",
+        ".msi",
+        ".scr",
+        ".com",
+    }
+)
+IMAGE_ATTACHMENT_EXTENSIONS = frozenset({".png", ".jpg", ".jpeg", ".webp", ".gif"})
+MAX_ATTACHMENT_BYTES = 25 * 1024 * 1024
+MAX_TOTAL_ATTACHMENT_BYTES = 100 * 1024 * 1024
+MAX_ATTACHMENT_FILES = 10
+
+_ATTACHMENT_BADGES = {
+    ".pdf": "PDF",
+    ".pptx": "PPTX",
+    ".ppt": "PPT",
+    ".docx": "DOCX",
+    ".doc": "DOC",
+    ".xlsx": "XLSX",
+    ".xls": "XLS",
+    ".csv": "CSV",
+    ".md": "MD",
+    ".txt": "TXT",
+    ".py": "CODE",
+    ".ipynb": "CODE",
+    ".json": "CODE",
+    ".yaml": "CODE",
+    ".yml": "CODE",
+    ".sql": "CODE",
+    ".tex": "CODE",
+    ".png": "IMG",
+    ".jpg": "IMG",
+    ".jpeg": "IMG",
+    ".webp": "IMG",
+    ".gif": "IMG",
+    ".mp3": "AUDIO",
+    ".m4a": "AUDIO",
+    ".wav": "AUDIO",
+    ".mp4": "VIDEO",
+    ".zip": "ZIP",
+}
+
+
+def format_file_size(size_bytes: int) -> str:
+    """Format a byte count cleanly for attachment metadata."""
+    if size_bytes < 1024:
+        return f"{size_bytes} B"
+    if size_bytes < 1024 * 1024:
+        return f"{size_bytes / 1024:.1f} KB"
+    return f"{size_bytes / (1024 * 1024):.1f} MB"
+
+
+def attachment_badge(ext: str) -> str:
+    """Return a concise uppercase badge label for an attachment extension."""
+    norm = ext.lower()
+    if norm in _ATTACHMENT_BADGES:
+        return _ATTACHMENT_BADGES[norm]
+    return norm.lstrip(".").upper() or "FILE"
 
 REQUIRED_FRONTMATTER_KEYS = (
     "id",
@@ -176,7 +284,13 @@ def parse_frontmatter_file(path: Path) -> tuple[dict[str, Any], str]:
     return meta, body
 
 
-def validate_lecture_doc(path: Path, meta: dict[str, Any], body: str, valid_course_ids: set[str]) -> list[str]:
+def validate_lecture_doc(
+    path: Path,
+    meta: dict[str, Any],
+    body: str,
+    valid_course_ids: set[str],
+    check_attachment_files: bool = True,
+) -> list[str]:
     """Enforce frontmatter schema and content guardrails for a single lecture."""
     errors: list[str] = []
     rel = path.as_posix()
@@ -273,6 +387,59 @@ def validate_lecture_doc(path: Path, meta: dict[str, Any], body: str, valid_cour
                 if not isinstance(entry, dict) or not all(f in entry for f in fields):
                     errors.append(f"{rel}: {list_key}[{idx}] must contain {fields}")
 
+    raw_attachments = meta.get("attachments")
+    has_attachments = False
+    if raw_attachments is not None:
+        if not isinstance(raw_attachments, list):
+            errors.append(f"{rel}: 'attachments' must be a list")
+        else:
+            if len(raw_attachments) > MAX_ATTACHMENT_FILES:
+                errors.append(
+                    f"{rel}: 'attachments' count exceeds {MAX_ATTACHMENT_FILES} (found {len(raw_attachments)})"
+                )
+            has_attachments = len(raw_attachments) > 0
+            total_att_bytes = 0
+            root_dir = path.resolve().parent.parent.parent
+            uploads_root = (root_dir / "uploads").resolve()
+            for idx, att in enumerate(raw_attachments):
+                if not isinstance(att, dict):
+                    errors.append(f"{rel}: attachments[{idx}] must be a mapping")
+                    continue
+                att_name = str(att.get("name", "")).strip()
+                att_path = str(att.get("path", "")).strip()
+                att_ext = str(att.get("ext", "")).strip().lower()
+                att_size = att.get("size")
+                if not att_name:
+                    errors.append(f"{rel}: attachments[{idx}].name must be non-empty")
+                if not att_path or not att_path.startswith("uploads/"):
+                    errors.append(f"{rel}: attachments[{idx}].path must start with 'uploads/'")
+                elif ".." in Path(att_path).parts or att_path.startswith("/"):
+                    errors.append(f"{rel}: attachments[{idx}].path contains illegal traversal: '{att_path}'")
+                elif check_attachment_files:
+                    candidate = (root_dir / att_path).resolve()
+                    if not candidate.is_relative_to(uploads_root):
+                        errors.append(f"{rel}: attachments[{idx}].path escapes uploads/: '{att_path}'")
+                    elif not candidate.is_file():
+                        errors.append(f"{rel}: attachments[{idx}] file missing on disk: '{att_path}'")
+                if att_ext in BLOCKED_ATTACHMENT_EXTENSIONS or att_ext not in ALLOWED_ATTACHMENT_EXTENSIONS:
+                    errors.append(f"{rel}: attachments[{idx}].ext '{att_ext}' is not allowed")
+                if att_path and Path(att_path).suffix.lower() != att_ext:
+                    errors.append(
+                        f"{rel}: attachments[{idx}].ext '{att_ext}' does not match path suffix '{att_path}'"
+                    )
+                if not isinstance(att_size, int) or isinstance(att_size, bool) or att_size < 0:
+                    errors.append(f"{rel}: attachments[{idx}].size must be a non-negative integer")
+                else:
+                    if att_size > MAX_ATTACHMENT_BYTES:
+                        errors.append(
+                            f"{rel}: attachments[{idx}].size exceeds {MAX_ATTACHMENT_BYTES} bytes ({att_size})"
+                        )
+                    total_att_bytes += att_size
+            if total_att_bytes > MAX_TOTAL_ATTACHMENT_BYTES:
+                errors.append(
+                    f"{rel}: total attachment size exceeds {MAX_TOTAL_ATTACHMENT_BYTES} bytes ({total_att_bytes})"
+                )
+
     body_no_code = FENCED_CODE_RE.sub("", body)
     h1_matches = re.findall(r"^#\s+.+$", body_no_code, flags=re.M)
     if h1_matches:
@@ -315,12 +482,14 @@ def validate_lecture_doc(path: Path, meta: dict[str, Any], body: str, valid_cour
             if not (1500 <= prose_chars <= 5000):
                 errors.append(f"{rel}: guide core prose must be 1500-5000 chars (found {prose_chars})")
     elif quality == "contributed":
-        if not (1 <= h2_count <= 8):
-            errors.append(f"{rel}: contributed body must have 1-8 '##' headings (found {h2_count})")
+        min_h2 = 0 if has_attachments else 1
+        min_chars = 0 if has_attachments else 60
+        if not (min_h2 <= h2_count <= 8):
+            errors.append(f"{rel}: contributed body must have {min_h2}-8 '##' headings (found {h2_count})")
         if h2_count + h3_count > 24:
             errors.append(f"{rel}: contributed '##' + '###' heading count exceeds 24 (found {h2_count + h3_count})")
-        if not (60 <= prose_chars <= 14000):
-            errors.append(f"{rel}: contributed core prose must be 60-14000 chars (found {prose_chars})")
+        if not (min_chars <= prose_chars <= 14000):
+            errors.append(f"{rel}: contributed core prose must be {min_chars}-14000 chars (found {prose_chars})")
     else:
         if not (1 <= h2_count <= 8):
             errors.append(f"{rel}: migrated body must have 1-8 '##' headings (found {h2_count})")
@@ -407,11 +576,32 @@ def load_lectures(valid_course_ids: set[str], content_dir: Path = CONTENT_DIR) -
                 }
             )
 
+        attachments = []
+        for att in meta.get("attachments") or []:
+            if not isinstance(att, dict):
+                continue
+            ext = str(att.get("ext", "")).strip().lower()
+            raw_size = att.get("size", 0)
+            size_bytes = raw_size if isinstance(raw_size, int) and not isinstance(raw_size, bool) and raw_size >= 0 else 0
+            attachments.append(
+                {
+                    "name": str(att.get("name", "")).strip(),
+                    "path": str(att.get("path", "")).strip(),
+                    "ext": ext,
+                    "size": size_bytes,
+                    "size_label": format_file_size(size_bytes),
+                    "badge": attachment_badge(ext),
+                    "is_image": ext in IMAGE_ATTACHMENT_EXTENSIONS,
+                    "is_pdf": ext == ".pdf",
+                }
+            )
+
         lecture = {
             **meta,
             "course_id": str(meta["course_id"]),
             "quality": str(meta.get("quality", "handcrafted")),
             "contributor": str(meta.get("contributor", "")).strip(),
+            "attachments": attachments,
             "body_html": body_html,
             "toc": toc,
             "exam_points": exam_points,
@@ -449,6 +639,7 @@ def build_course_chapters(course: dict[str, Any], v2_lectures: list[dict[str, An
                     "migrated": True,
                     "quality": matched.get("quality", "handcrafted"),
                     "contributor": matched.get("contributor", ""),
+                    "attachments": matched.get("attachments", []),
                     "id": matched["id"],
                     "slug": matched["slug"],
                     "title": matched["title"],
@@ -467,6 +658,7 @@ def build_course_chapters(course: dict[str, Any], v2_lectures: list[dict[str, An
                         "migrated": True,
                         "quality": fallback.get("quality", "handcrafted"),
                         "contributor": fallback.get("contributor", ""),
+                        "attachments": fallback.get("attachments", []),
                         "id": fallback["id"],
                         "slug": fallback["slug"],
                         "title": fallback["title"],
@@ -492,6 +684,7 @@ def build_course_chapters(course: dict[str, Any], v2_lectures: list[dict[str, An
                     "migrated": True,
                     "quality": lec.get("quality", "handcrafted"),
                     "contributor": lec.get("contributor", ""),
+                    "attachments": lec.get("attachments", []),
                     "id": lec["id"],
                     "slug": lec["slug"],
                     "title": lec["title"],
@@ -593,9 +786,9 @@ def validate_rendered_pages(pages: dict[str, str], extra_assets: set[str]) -> li
 
 def build_site(write_output: bool = True) -> tuple[dict[str, str], dict[str, Any], list[str]]:
     """Compile all v2 pages, search index, and validate outputs."""
-    courses = load_courses()
+    courses = load_courses(COURSES_FILE)
     valid_ids = {str(c["id"]) for c in courses}
-    lectures_by_course, content_errors = load_lectures(valid_ids)
+    lectures_by_course, content_errors = load_lectures(valid_ids, CONTENT_DIR)
     if content_errors:
         return {}, {}, content_errors
 
@@ -818,8 +1011,17 @@ def build_site(write_output: bool = True) -> tuple[dict[str, str], dict[str, Any
     search_payload = {"items": search_items}
     practice_payload = {"practice": practice_items}
 
-    # Verify HTML & relative asset paths (app.css / app.js / submit.js are treated as expected assets).
+    # Verify HTML & relative asset paths (app.css / app.js / submit.js and uploads/* are expected assets).
     known_assets = {"assets/app.css", "assets/app.js", "assets/submit.js"}
+    if UPLOADS_DIR.is_dir():
+        for upload_file in UPLOADS_DIR.rglob("*"):
+            if not upload_file.is_file():
+                continue
+            ext = upload_file.suffix.lower()
+            if ext in BLOCKED_ATTACHMENT_EXTENSIONS or ext not in ALLOWED_ATTACHMENT_EXTENSIONS:
+                continue
+            known_assets.add(f"uploads/{upload_file.relative_to(UPLOADS_DIR).as_posix()}")
+
     render_errors = validate_rendered_pages(pages, known_assets)
     if render_errors:
         return pages, {"items": search_items, "practice": practice_items}, render_errors
@@ -858,6 +1060,20 @@ def build_site(write_output: bool = True) -> tuple[dict[str, str], dict[str, Any
                 shutil.copy2(src_path, dst_path)
             else:
                 print(f"[warn] optional asset not yet present: {src_path}")
+
+        uploads_dist = DIST_DIR / "uploads"
+        if uploads_dist.exists():
+            shutil.rmtree(uploads_dist)
+        if UPLOADS_DIR.is_dir():
+            for upload_file in UPLOADS_DIR.rglob("*"):
+                if not upload_file.is_file():
+                    continue
+                ext = upload_file.suffix.lower()
+                if ext in BLOCKED_ATTACHMENT_EXTENSIONS or ext not in ALLOWED_ATTACHMENT_EXTENSIONS:
+                    continue
+                dst_upload = uploads_dist / upload_file.relative_to(UPLOADS_DIR)
+                dst_upload.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(upload_file, dst_upload)
 
     return pages, {"items": search_items, "practice": practice_items}, []
 

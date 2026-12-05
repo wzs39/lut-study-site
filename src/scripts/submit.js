@@ -6,6 +6,47 @@
   var MAX_BODY_LEN = 14000;
   var MAX_TITLE_LEN = 100;
   var MAX_TLDR_LEN = 80;
+  var MAX_FILE_BYTES = 26214400;
+  var MAX_TOTAL_BYTES = 104857600;
+  var MAX_FILES = 10;
+
+  var ALLOWED_EXTS = {
+    '.pdf': 'PDF',
+    '.pptx': 'PPTX',
+    '.ppt': 'PPT',
+    '.docx': 'DOCX',
+    '.doc': 'DOC',
+    '.xlsx': 'XLSX',
+    '.xls': 'XLS',
+    '.csv': 'CSV',
+    '.md': 'MD',
+    '.txt': 'TXT',
+    '.py': 'CODE',
+    '.ipynb': 'CODE',
+    '.json': 'CODE',
+    '.yaml': 'CODE',
+    '.yml': 'CODE',
+    '.sql': 'CODE',
+    '.tex': 'CODE',
+    '.png': 'IMG',
+    '.jpg': 'IMG',
+    '.jpeg': 'IMG',
+    '.webp': 'IMG',
+    '.gif': 'IMG',
+    '.mp3': 'AUDIO',
+    '.m4a': 'AUDIO',
+    '.wav': 'AUDIO',
+    '.mp4': 'VIDEO',
+    '.zip': 'ZIP'
+  };
+
+  var BLOCKED_EXTS = {
+    '.html': true, '.htm': true, '.xhtml': true, '.svg': true,
+    '.js': true, '.mjs': true, '.cjs': true, '.exe': true,
+    '.dll': true, '.bat': true, '.cmd': true, '.ps1': true,
+    '.sh': true, '.jar': true, '.php': true, '.aspx': true,
+    '.jsp': true, '.msi': true, '.scr': true, '.com': true
+  };
 
   var form = document.getElementById('submit-form');
   if (!form) {
@@ -30,6 +71,11 @@
   var bodyInput = document.getElementById('submit-body');
   var previewBox = document.getElementById('submit-preview');
   var bodyCount = document.getElementById('body-count');
+  var dropzone = document.getElementById('submit-files-dropzone');
+  var fileInput = document.getElementById('submit-files');
+  var fileListEl = document.getElementById('submit-file-list');
+  var fileErrorEl = document.getElementById('submit-file-error');
+  var filesOnlyToggle = document.getElementById('files-only-toggle');
   var consentCheckbox = document.getElementById('submit-consent');
   var githubBtn = document.getElementById('submit-github-btn');
   var downloadBtn = document.getElementById('submit-download-btn');
@@ -40,6 +86,7 @@
     repo: (form.dataset && form.dataset.repo) || 'wzs39/lut-study-site',
     courses: [],
     courseMap: {},
+    files: [],
     pendingCourse: '',
     pendingChapter: '',
     lastIssueUrlTooLong: false,
@@ -263,6 +310,222 @@
     return '"' + text.replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"';
   }
 
+  function getFileExt(name) {
+    var base = String(name || '').trim();
+    var idx = base.lastIndexOf('.');
+    if (idx <= 0 || idx === base.length - 1) {
+      return '';
+    }
+    return base.slice(idx).toLowerCase();
+  }
+
+  function formatFileSize(bytes) {
+    var n = Number(bytes) || 0;
+    if (n < 1024) {
+      return n + ' B';
+    }
+    if (n < 1048576) {
+      return (n / 1024).toFixed(1).replace(/\.0$/, '') + ' KB';
+    }
+    return (n / 1048576).toFixed(2).replace(/\.00$/, '') + ' MB';
+  }
+
+  function showFileError(msg) {
+    if (!fileErrorEl) {
+      return;
+    }
+    if (!msg) {
+      fileErrorEl.textContent = '';
+      fileErrorEl.hidden = true;
+      return;
+    }
+    fileErrorEl.textContent = msg;
+    fileErrorEl.hidden = false;
+  }
+
+  function hasAttachmentMode() {
+    return state.files.length > 0 || Boolean(filesOnlyToggle && filesOnlyToggle.checked);
+  }
+
+  function totalFileBytes() {
+    var total = 0;
+    for (var i = 0; i < state.files.length; i += 1) {
+      total += state.files[i].size;
+    }
+    return total;
+  }
+
+  function importTextFile(item) {
+    if (!bodyInput || !item || !item.file) {
+      return;
+    }
+    var applyText = function (rawText) {
+      var text = String(rawText || '').replace(/\r\n/g, '\n').trim();
+      if (!text) {
+        setStatus('文件「' + item.name + '」内容为空。', 'warn');
+        return;
+      }
+      var existing = bodyInput.value.trim();
+      bodyInput.value = existing ? existing + '\n\n' + text : text;
+      setEditorTab('write');
+      refreshAll();
+      setStatus('已将「' + item.name + '」导入正文编辑区。', 'ok');
+    };
+
+    if (typeof item.file.text === 'function') {
+      item.file.text().then(applyText).catch(function () {
+        setStatus('无法读取文件「' + item.name + '」，请确认文件为 UTF-8 编码。', 'warn');
+      });
+      return;
+    }
+    if (typeof FileReader === 'function') {
+      var reader = new FileReader();
+      reader.onload = function () {
+        applyText(reader.result);
+      };
+      reader.onerror = function () {
+        setStatus('无法读取文件「' + item.name + '」。', 'warn');
+      };
+      reader.readAsText(item.file, 'UTF-8');
+    }
+  }
+
+  function renderFileList() {
+    if (!fileListEl) {
+      return;
+    }
+    fileListEl.innerHTML = '';
+    fileListEl.hidden = state.files.length === 0;
+
+    for (var i = 0; i < state.files.length; i += 1) {
+      (function (idx, item) {
+        var li = document.createElement('li');
+        li.className = 'file-chip';
+
+        var main = document.createElement('div');
+        main.className = 'file-chip-main';
+
+        var pill = document.createElement('span');
+        pill.className = 'file-type-pill';
+        pill.textContent = item.pill;
+
+        var nameSpan = document.createElement('span');
+        nameSpan.className = 'file-chip-name';
+        nameSpan.textContent = item.name;
+        nameSpan.title = item.name;
+
+        var sizeSpan = document.createElement('span');
+        sizeSpan.className = 'file-chip-size';
+        sizeSpan.textContent = formatFileSize(item.size);
+
+        main.appendChild(pill);
+        main.appendChild(nameSpan);
+        main.appendChild(sizeSpan);
+
+        var actions = document.createElement('div');
+        actions.className = 'file-chip-actions';
+
+        if (item.ext === '.md' || item.ext === '.txt') {
+          var importBtn = document.createElement('button');
+          importBtn.type = 'button';
+          importBtn.className = 'btn btn-sm file-import-btn';
+          importBtn.textContent = '导入到正文';
+          importBtn.addEventListener('click', function () {
+            importTextFile(item);
+          });
+          actions.appendChild(importBtn);
+        }
+
+        var removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'btn btn-sm file-remove-btn';
+        removeBtn.textContent = '移除';
+        removeBtn.setAttribute('aria-label', '移除附件 ' + item.name);
+        removeBtn.addEventListener('click', function () {
+          state.files.splice(idx, 1);
+          clearErrorIfWithinLimits();
+          renderFileList();
+          refreshAll();
+        });
+        actions.appendChild(removeBtn);
+
+        li.appendChild(main);
+        li.appendChild(actions);
+        fileListEl.appendChild(li);
+      })(i, state.files[i]);
+    }
+  }
+
+  function clearErrorIfWithinLimits() {
+    if (state.files.length <= MAX_FILES && totalFileBytes() <= MAX_TOTAL_BYTES) {
+      showFileError('');
+    }
+  }
+
+  function addFiles(candidateList) {
+    var list = candidateList ? Array.prototype.slice.call(candidateList) : [];
+    if (list.length === 0) {
+      return;
+    }
+    var errors = [];
+    var runningTotal = totalFileBytes();
+
+    for (var i = 0; i < list.length; i += 1) {
+      var file = list[i];
+      if (!file) {
+        continue;
+      }
+      var name = String(file.name || '').trim() || 'unnamed';
+      var ext = getFileExt(name);
+      var size = Number(file.size) || 0;
+
+      if (BLOCKED_EXTS[ext]) {
+        errors.push('已拦截危险文件「' + name + '」（安全限制禁止 ' + ext + '）');
+        continue;
+      }
+      if (!ext || !ALLOWED_EXTS[ext]) {
+        errors.push('不支持的文件格式「' + name + '」（仅支持文档/代码/音视频/图片/ZIP 常见学习格式）');
+        continue;
+      }
+      if (size > MAX_FILE_BYTES) {
+        errors.push('「' + name + '」超过单文件 25 MiB 上限（' + formatFileSize(size) + '）');
+        continue;
+      }
+
+      var isDup = state.files.some(function (existing) {
+        return existing.name === name && existing.size === size;
+      });
+      if (isDup) {
+        continue;
+      }
+      if (state.files.length >= MAX_FILES) {
+        errors.push('每次投稿最多选择 ' + MAX_FILES + ' 个文件（「' + name + '」未加入）');
+        continue;
+      }
+      if (runningTotal + size > MAX_TOTAL_BYTES) {
+        errors.push('所有文件总体积超过 100 MiB 上限（「' + name + '」未加入）');
+        continue;
+      }
+
+      runningTotal += size;
+      state.files.push({
+        file: file,
+        name: name,
+        ext: ext,
+        size: size,
+        pill: ALLOWED_EXTS[ext]
+      });
+    }
+
+    if (errors.length > 0) {
+      showFileError(errors.join('；'));
+    } else {
+      showFileError('');
+    }
+    renderFileList();
+    refreshAll();
+  }
+
   function buildFullMarkdown() {
     var course = getSelectedCourse();
     var cid = course ? course.id : (courseSelect ? courseSelect.value : '');
@@ -273,6 +536,11 @@
     var author = authorInput && authorInput.value.trim() ? authorInput.value.trim() : '匿名同学';
     var body = bodyInput ? bodyInput.value.trim() : '';
     var slug = makeSlug(title, cid);
+    if (!body && state.files.length > 0) {
+      body = '## 资料说明\n\n' + tldr + '\n\n' + state.files.map(function (f) {
+        return '- `' + f.name + '` (' + formatFileSize(f.size) + ')';
+      }).join('\n');
+    }
 
     var lines = [
       '---',
@@ -302,6 +570,21 @@
     return lines.join('\n') + '\n';
   }
 
+  function buildAttachmentsReminder() {
+    if (state.files.length > 0) {
+      return (
+        '请将以下已选本地文件直接拖入下方输入框（GitHub 会自动生成附件链接）：\n' +
+        state.files.map(function (f) {
+          return '- ' + f.name + ' (' + formatFileSize(f.size) + ')';
+        }).join('\n')
+      );
+    }
+    if (filesOnlyToggle && filesOnlyToggle.checked) {
+      return '请将要分享的 PDF / PPT / Word / 代码 / 图片 / 压缩包文件直接拖入此处上传。';
+    }
+    return '';
+  }
+
   function buildIssueUrl(includeBody) {
     var cid = courseSelect ? courseSelect.value : '';
     var mode = getChapterMode();
@@ -310,6 +593,7 @@
     var tldr = tldrInput ? tldrInput.value.trim() : '';
     var author = authorInput && authorInput.value.trim() ? authorInput.value.trim() : '匿名同学';
     var body = bodyInput ? bodyInput.value.trim() : '';
+    var attachmentsReminder = buildAttachmentsReminder();
 
     var params = new URLSearchParams();
     params.set('template', 'submit-note.yml');
@@ -320,7 +604,10 @@
     params.set('note_title', title);
     params.set('tldr', tldr);
     params.set('author', author);
-    if (includeBody) {
+    if (attachmentsReminder) {
+      params.set('attachments', attachmentsReminder);
+    }
+    if (includeBody && body) {
       params.set('note_body', body);
     }
     return 'https://github.com/' + state.repo + '/issues/new?' + params.toString();
@@ -381,8 +668,17 @@
       return;
     }
     var course = getSelectedCourse();
-    var chapters = (course && Array.isArray(course.chapters)) ? course.chapters : [];
     chapterSelect.innerHTML = '';
+
+    if (!course) {
+      var pickOpt = document.createElement('option');
+      pickOpt.value = '';
+      pickOpt.textContent = '请先选择目标课程…';
+      chapterSelect.appendChild(pickOpt);
+      return;
+    }
+
+    var chapters = Array.isArray(course.chapters) ? course.chapters : [];
 
     if (chapters.length === 0) {
       var emptyOpt = document.createElement('option');
@@ -416,7 +712,7 @@
       tldrCount.textContent = tldrLen + ' / ' + MAX_TLDR_LEN;
     }
     if (bodyCount) {
-      bodyCount.textContent = bodyLen + ' 字';
+      bodyCount.textContent = bodyLen + (hasAttachmentMode() ? ' 字（附件模式，正文可选）' : ' 字');
     }
   }
 
@@ -427,6 +723,7 @@
     var tldr = tldrInput ? tldrInput.value.trim() : '';
     var body = bodyInput ? bodyInput.value.trim() : '';
     var consent = Boolean(consentCheckbox && consentCheckbox.checked);
+    var attachMode = hasAttachmentMode();
 
     var missing = [];
     if (!cid) {
@@ -441,8 +738,8 @@
     if (!tldr || tldr.length > MAX_TLDR_LEN) {
       missing.push('一句话总结（1–80 字）');
     }
-    if (body.length < MIN_BODY_LEN || body.length > MAX_BODY_LEN) {
-      missing.push('Markdown 正文（60–14000 字，当前 ' + body.length + ' 字）');
+    if ((!attachMode && body.length < MIN_BODY_LEN) || body.length > MAX_BODY_LEN) {
+      missing.push('Markdown 正文（60–14000 字，或上传附件）');
     }
     if (!consent) {
       missing.push('勾选确认协议');
@@ -654,6 +951,52 @@
   }
   if (consentCheckbox) {
     consentCheckbox.addEventListener('change', refreshAll);
+  }
+  if (filesOnlyToggle) {
+    filesOnlyToggle.addEventListener('change', refreshAll);
+  }
+  if (fileInput) {
+    fileInput.addEventListener('change', function () {
+      addFiles(fileInput.files);
+    });
+  }
+  if (dropzone) {
+    dropzone.addEventListener('click', function (ev) {
+      if (!fileInput || ev.target === fileInput || (ev.target && ev.target.closest && ev.target.closest('button, label, input'))) {
+        return;
+      }
+      fileInput.click();
+    });
+    dropzone.addEventListener('keydown', function (ev) {
+      if ((ev.key === 'Enter' || ev.key === ' ') && fileInput) {
+        ev.preventDefault();
+        fileInput.click();
+      }
+    });
+    dropzone.addEventListener('dragenter', function (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      dropzone.classList.add('is-dragover');
+    });
+    dropzone.addEventListener('dragover', function (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      dropzone.classList.add('is-dragover');
+    });
+    dropzone.addEventListener('dragleave', function (ev) {
+      ev.stopPropagation();
+      if (!ev.relatedTarget || !dropzone.contains(ev.relatedTarget)) {
+        dropzone.classList.remove('is-dragover');
+      }
+    });
+    dropzone.addEventListener('drop', function (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      dropzone.classList.remove('is-dragover');
+      if (ev.dataTransfer && ev.dataTransfer.files) {
+        addFiles(ev.dataTransfer.files);
+      }
+    });
   }
 
   if (tabWrite) {

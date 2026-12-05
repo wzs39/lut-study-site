@@ -69,7 +69,7 @@
 
     <div class="submit-field">
       <div class="submit-field-head">
-        <label for="submit-body">笔记正文（Markdown） <span aria-hidden="true">*</span></label>
+        <label for="submit-body">笔记正文（Markdown，可选）</label>
         <span id="body-count" class="char-count">0 字</span>
       </div>
       <div class="editor-tabs" role="tablist" aria-label="编辑器视图切换">
@@ -77,8 +77,25 @@
         <button type="button" id="tab-preview" class="filter-btn" role="tab" aria-selected="false">实时预览</button>
         <button type="button" id="fill-template-btn" class="btn">填入推荐笔记模板</button>
       </div>
-      <textarea id="submit-body" name="note_body" rows="14" placeholder="请撰写不少于 60 字的笔记正文，推荐使用 ## 分节标题与具体例题……" required></textarea>
+      <textarea id="submit-body" name="note_body" rows="14" placeholder="可撰写不少于 60 字的笔记正文（推荐含 ## 分节标题与例题），或勾选下方「仅传附件」直接提交学习文件……"></textarea>
       <div id="submit-preview" class="prose submit-preview" hidden></div>
+    </div>
+
+    <div class="submit-field">
+      <div class="submit-field-head">
+        <label for="submit-files">附加学习文件（可选 · 最多 10 个，单文件 ≤ 25 MB，总计 ≤ 100 MB）</label>
+      </div>
+      <label class="checkbox-inline">
+        <input type="checkbox" id="files-only-toggle">
+        我将直接在 GitHub Issue 中拖入文件附件（正文可留空或只写简短说明）
+      </label>
+      <div id="submit-files-dropzone" class="file-dropzone" tabindex="0" role="button" aria-controls="submit-files">
+        <p class="file-dropzone-title">拖拽文件到此处，或点击选择本地学习资料（记录文件名/类型与大小校验，实际上传请在跳转 GitHub Issue 后拖入附件框）</p>
+        <p class="file-dropzone-hint">支持 PDF、PPTX/PPT、DOCX/DOC、XLSX/XLS、CSV/MD/TXT、代码与配置（PY/IPYNB/JSON/YAML/YML/SQL/TEX）、图片（PNG/JPG/WEBP/GIF）、音视频（MP3/M4A/WAV/MP4）及 ZIP（严禁 HTML/SVG/JS/EXE 等可执行脚本）</p>
+        <input type="file" id="submit-files" name="files" multiple accept=".pdf,.pptx,.ppt,.docx,.doc,.xlsx,.xls,.csv,.md,.txt,.py,.ipynb,.json,.yaml,.yml,.sql,.tex,.png,.jpg,.jpeg,.webp,.gif,.mp3,.m4a,.wav,.mp4,.zip">
+      </div>
+      <ul id="submit-file-list" class="file-chip-list" hidden></ul>
+      <p id="submit-file-error" class="field-error" role="alert" hidden></p>
     </div>
 
     <div class="submit-field submit-consent-row">
