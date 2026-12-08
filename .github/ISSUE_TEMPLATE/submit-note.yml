@@ -1,0 +1,79 @@
+name: 投稿课程笔记
+description: 向已有章节补充笔记或新开专题章节，经维护者添加「收录笔记」标签审核后自动发布到网站。
+title: "[投稿笔记] "
+labels:
+  - note-submission
+body:
+  - type: markdown
+    attributes:
+      value: |
+        推荐使用网站上的 [**投稿笔记** 页面](https://wzs39.github.io/lut-study-site/submit.html) 在线编辑、实时预览并一键带参跳转填写本表单。
+  - type: input
+    id: course_id
+    attributes:
+      label: 课程 ID
+      description: 来自 courses.yaml 的课程编号（如 86、30352、30565、62、80 等）
+      placeholder: "86"
+    validations:
+      required: true
+  - type: dropdown
+    id: chapter_mode
+    attributes:
+      label: 章节模式
+      description: existing = 补充到已有章节；new = 为课程新开一个章节
+      options:
+        - existing
+        - new
+      default: 0
+    validations:
+      required: true
+  - type: input
+    id: chapter_name
+    attributes:
+      label: 章节名称
+      description: 已有章节的完整名称，或准备新开的章节名称
+      placeholder: 第 2 章 数制与数据表示
+    validations:
+      required: true
+  - type: input
+    id: note_title
+    attributes:
+      label: 笔记标题
+      description: 简明清晰的讲义/笔记标题（不超过 100 字）
+      placeholder: 第 2 章 · 补码溢出的快速判定总结
+    validations:
+      required: true
+  - type: input
+    id: tldr
+    attributes:
+      label: 一句话摘要 (TL;DR)
+      description: 不超过 80 字符的核心概述
+      placeholder: 总结有符号加减法中进位与溢出的判断边界与常见考试陷阱。
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: 署名（可选）
+      description: 展示在「同学投稿」徽章上；留空则默认署名「匿名同学」
+      placeholder: 匿名同学
+    validations:
+      required: false
+  - type: textarea
+    id: note_body
+    attributes:
+      label: 笔记正文（Markdown）
+      description: 不少于 60 字；可使用 ## 二级分节标题、表格、代码块与 Unicode 数学符号（不支持直接嵌入 HTML script/iframe）。
+      placeholder: |
+        ## 核心要点与边界
+
+        在这里填写笔记正文……
+    validations:
+      required: true
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: 发布确认
+      options:
+        - label: 我确认该笔记不含侵权或有害脚本内容，并同意以 CC BY-NC-SA 4.0 协议公开发布于 LUT 讲义站。
+          required: true

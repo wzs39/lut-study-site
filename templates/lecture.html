@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="reader-shell">
+  <aside id="reader-nav" class="reader-nav" aria-label="讲义导航">
+    <p class="reader-nav-title">本讲目录</p>
+    <ul>
+      {% for h in lecture.toc %}
+      <li class="toc-item toc-l{{ h.level }}"><a href="#{{ h.id }}">{{ h.text }}</a></li>
+      {% endfor %}
+      {% if lecture.practice %}
+      <li class="toc-item toc-l2"><a href="#practice">自测练习 ({{ lecture.practice|length }})</a></li>
+      {% endif %}
+      {% if lecture.exam_points %}
+      <li class="toc-item toc-l2"><a href="#exam">考点速览 ({{ lecture.exam_points|length }})</a></li>
+      {% endif %}
+      {% if lecture.glossary %}
+      <li class="toc-item toc-l2"><a href="#glossary">中英术语表</a></li>
+      {% endif %}
+      {% if lecture.sources %}
+      <li class="toc-item toc-l2"><a href="#sources">原始课件溯源</a></li>
+      {% endif %}
+    </ul>
+
+    <p class="reader-nav-title" style="margin-top:1.25rem;"><a href="index.html">{{ course.name_zh }}</a></p>
+    <ul>
+      {% for item in course.v2_lectures %}
+      <li>
+        <a href="{{ item.slug }}.html"{% if item.slug == lecture.slug %} class="is-current" aria-current="page"{% endif %}>{{ item.title }}</a>
+      </li>
+      {% endfor %}
+    </ul>
+  </aside>
+
+  <main id="main-content" class="reader-main" tabindex="-1">
+    <header class="lecture-header">
+      <nav class="breadcrumbs" aria-label="当前位置">
+        <a href="../../index.html">课程</a>
+        <span aria-hidden="true">/</span>
+        <a href="index.html">{{ course.name_zh }}</a>
+        <span aria-hidden="true">/</span>
+        <span>{{ lecture.chapter }}</span>
+      </nav>
+
+      <p class="home-sub">{{ course.code }} · {{ lecture.chapter }}</p>
+      <h1 id="lecture-title">{{ lecture.title }}</h1>
+      {% if lecture.quality == 'contributed' %}
+      <p><span class="contrib-badge">同学投稿 · {{ lecture.contributor or '匿名同学' }}</span></p>
+      {% endif %}
+      {% if lecture.subtitle %}
+      <p class="home-sub">{{ lecture.subtitle }}</p>
+      {% endif %}
+      <p class="tldr">{{ lecture.tldr }}</p>
+
+      {% if lecture.prerequisites or lecture.outcomes %}
+      <div class="lecture-brief">
+        {% if lecture.prerequisites %}
+        <p class="home-sub"><strong>前置：</strong>{{ lecture.prerequisites | join(' · ') }}</p>
+        {% endif %}
+        {% if lecture.outcomes %}
+        <ul class="outcomes">
+          {% for outcome in lecture.outcomes %}
+          <li>{{ outcome }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+      {% endif %}
+
+      <div class="control-strip">
+        <button type="button" id="nav-toggle" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="reader-nav">目录</button>
+        <div class="status-group" role="group" aria-label="学习状态">
+          <button type="button" class="status-btn" data-lecture-status="unstarted" aria-pressed="true">未开始</button>
+          <button type="button" class="status-btn" data-lecture-status="studying" aria-pressed="false">学习中</button>
+          <button type="button" class="status-btn" data-lecture-status="review" aria-pressed="false">待复习</button>
+          <button type="button" class="status-btn" data-lecture-status="mastered" aria-pressed="false">已掌握</button>
+        </div>
+        {% if lecture.sources %}
+        <a class="btn" href="#sources">课件溯源 ({{ lecture.sources|length }})</a>
+        {% endif %}
+        <a class="btn" href="../../submit.html?course={{ course.id }}&amp;chapter={{ lecture.chapter | urlencode }}">补充本章节笔记</a>
+      </div>
+    </header>
+
+    <article class="prose">
+      {{ lecture.body_html | safe }}
+    </article>
+
+    {% if lecture.practice %}
+    <section id="practice" class="lecture-section" aria-labelledby="practice-heading">
+      <h2 id="practice-heading">自测练习</h2>
+      {% for item in lecture.practice %}
+      <div class="practice-item" id="{{ item.id }}" data-qid="{{ lecture.id }}/{{ item.id }}">
+        <div class="practice-prompt">{{ item.prompt_html | safe }}</div>
+        {% if item.hint %}
+        <details class="hint-toggle">
+          <summary>提示</summary>
+          <div class="toggle-body">{{ item.hint_html | safe }}</div>
+        </details>
+        {% endif %}
+        <details class="answer-toggle">
+          <summary>查看解答</summary>
+          <div class="toggle-body">{{ item.answer_html | safe }}</div>
+        </details>
+        <div class="q-status-group" role="group" aria-label="题目掌握状态">
+          <button type="button" class="q-status-btn" data-q-status="mastered" aria-pressed="false">已掌握</button>
+          <button type="button" class="q-status-btn" data-q-status="retry" aria-pressed="false">待重做</button>
+          <button type="button" class="q-status-btn" data-q-status="wrong" aria-pressed="false">做错了</button>
+        </div>
+      </div>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if lecture.exam_points %}
+    <section id="exam" class="lecture-section" aria-labelledby="exam-heading">
+      <h2 id="exam-heading">考点速览</h2>
+      {% for pt in lecture.exam_points %}
+      <article class="exam-item" data-tier="{{ pt.tier }}">
+        <div class="exam-item-head">
+          <span class="tier-pill" data-tier="{{ pt.tier }}">{{ '必考' if pt.tier == 'must' else '易错' }}</span>
+          <span class="exam-item-title">{{ pt.title }}</span>
+        </div>
+        <div class="exam-item-detail">{{ pt.detail_html | safe }}</div>
+      </article>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if lecture.glossary or lecture.sources %}
+    <section class="meta-drawers" aria-label="术语与课件溯源">
+      {% if lecture.glossary %}
+      <details id="glossary" class="meta-drawer">
+        <summary>本讲中英术语表（{{ lecture.glossary|length }} 项）</summary>
+        <div class="drawer-body">
+          <div class="table-wrap" role="region" tabindex="0">
+            <table>
+              <thead>
+                <tr><th>English</th><th>中文</th><th>说明</th></tr>
+              </thead>
+              <tbody>
+                {% for term in lecture.glossary %}
+                <tr><td><code>{{ term.en }}</code></td><td>{{ term.zh }}</td><td>{{ term.note }}</td></tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+      {% endif %}
+
+      {% if lecture.sources %}
+      <details id="sources" class="meta-drawer">
+        <summary>原始课件页码溯源（{{ lecture.sources|length }} 份）</summary>
+        <div class="drawer-body">
+          <ul>
+            {% for src in lecture.sources %}
+            <li><code>{{ src.file }}</code> · <span>{{ src.pages }}</span> — {{ src.note }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </details>
+      {% endif %}
+    </section>
+    {% endif %}
+
+    <nav class="lecture-pager" aria-label="上下讲导航" data-prev-url="{{ (prev_lecture.slug ~ '.html') if prev_lecture else '' }}" data-next-url="{{ (next_lecture.slug ~ '.html') if next_lecture else '' }}">
+      {% if prev_lecture %}
+      <a class="pager-link is-prev pager-prev" href="{{ prev_lecture.slug }}.html">
+        <span class="pager-dir">← 上一讲 [</span>
+        <span class="pager-title">{{ prev_lecture.title }}</span>
+      </a>
+      {% else %}
+      <div class="pager-empty" aria-disabled="true">已在本课开头</div>
+      {% endif %}
+      {% if next_lecture %}
+      <a class="pager-link is-next pager-next" href="{{ next_lecture.slug }}.html">
+        <span class="pager-dir">下一讲 ] →</span>
+        <span class="pager-title">{{ next_lecture.title }}</span>
+      </a>
+      {% else %}
+      <div class="pager-empty" aria-disabled="true">已到当前末尾</div>
+      {% endif %}
+    </nav>
+  </main>
+</div>
+{% endblock %}

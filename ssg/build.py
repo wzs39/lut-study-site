@@ -1,0 +1,884 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Modular static site generator and guardrail validator for study-site-v2."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import shutil
+import sys
+from pathlib import Path
+from typing import Any
+from urllib.parse import unquote, urlsplit
+
+import markdown
+import yaml
+from bs4 import BeautifulSoup
+from jinja2 import Environment, FileSystemLoader, select_autoescape
+from markdown.extensions.toc import slugify_unicode
+
+for _stream in (sys.stdout, sys.stderr):
+    reconfigure = getattr(_stream, "reconfigure", None)
+    if reconfigure is not None:
+        try:
+            reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError, OSError):
+            pass
+
+ROOT = Path(__file__).resolve().parents[1]
+CONTENT_DIR = ROOT / "content"
+TEMPLATES_DIR = ROOT / "templates"
+SRC_DIR = ROOT / "src"
+DIST_DIR = ROOT / "dist"
+COURSES_FILE = ROOT / "courses.yaml"
+
+VALID_CATEGORIES = {"stem-cs", "stem-math", "lang", "guide"}
+VALID_ARCHETYPES = {"stem", "language", "guide"}
+VALID_TIERS = {"must", "warn"}
+VALID_QUALITIES = {"handcrafted", "migrated", "contributed"}
+
+REQUIRED_FRONTMATTER_KEYS = (
+    "id",
+    "course_id",
+    "slug",
+    "chapter",
+    "order",
+    "archetype",
+    "title",
+    "subtitle",
+    "tldr",
+    "prerequisites",
+    "outcomes",
+    "exam_points",
+    "practice",
+    "glossary",
+    "sources",
+)
+
+FORBIDDEN_PPT_PHRASES = ("课件指出", "课件称它为", "课件列了", "本机核验")
+PLACEHOLDER_RE = re.compile(r"(?:\bTODO\b|\bTBD\b|//\s*\.\.\.)")
+PLACEHOLDER_PRACTICE_PROMPTS = {"练习 1", "答案与思路", "参考答案与思路"}
+PLACEHOLDER_PRACTICE_PROMPT_RE = re.compile(r"^练习\s*\d+$")
+PLACEHOLDER_PRACTICE_ANSWERS = {
+    "请对照本讲例题与讲义正文核对。",
+    "请对照本讲核心要点核对作答。",
+    "请对照本讲正文核对。",
+}
+LATEX_DOLLAR_RE = re.compile(r"(?<!\\)\$[^$\n]{1,120}\$|\$\$")
+LATEX_CMD_RE = re.compile(r"\\(?:frac|Delta|ln|sum|int|begin|alpha|beta|gamma|theta)\b")
+FENCED_CODE_RE = re.compile(r"```.*?```", re.S)
+INLINE_CODE_RE = re.compile(r"`[^`\n]+`")
+SVG_BLOCK_RE = re.compile(r"<svg\b.*?</svg>", re.S | re.I)
+HTML_TAG_RE = re.compile(r"<[^>]+>")
+XSS_PATTERN_RE = re.compile(r"<\s*(?:script|iframe|object|embed)\b|javascript\s*:|\bon[a-z]+\s*=", re.I)
+HARDCODED_SVG_COLORS = ("#f8fafc", "#0f172a", "#ffffff", "#000000")
+
+
+def heading_slugify(value: str, separator: str = "-") -> str:
+    """Generate deterministic non-empty anchors for CJK + ASCII headings."""
+    slug = slugify_unicode(value, separator)
+    return slug or "section"
+
+
+def html_to_plain_text(html_text: str) -> str:
+    """Convert short rendered HTML fragments to clean single-line text."""
+    text = BeautifulSoup(html_text or "", "html.parser").get_text(" ", strip=True)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def wrap_tables(html_text: str) -> str:
+    """Wrap rendered tables in .table-wrap for safe horizontal scrolling on mobile."""
+    if "<table" not in html_text:
+        return html_text
+    # Split around <pre>/<svg> blocks so code examples and inline SVGs remain byte-identical.
+    chunks = re.split(r"(<pre\b[^>]*>.*?</pre>|<svg\b[^>]*>.*?</svg>)", html_text, flags=re.S | re.I)
+    out: list[str] = []
+    for idx, chunk in enumerate(chunks):
+        if idx % 2 == 1:
+            out.append(chunk)
+            continue
+        out.append(
+            re.sub(
+                r'(<table\b[^>]*>.*?</table>)',
+                r'<div class="table-wrap" role="region" tabindex="0">\1</div>',
+                chunk,
+                flags=re.S | re.I,
+            )
+        )
+    return "".join(out)
+
+
+def render_markdown_fragment(text: str) -> str:
+    """Render short Markdown fields (exam detail, practice prompt/hint/answer) to HTML."""
+    md = markdown.Markdown(extensions=["tables", "fenced_code"])
+    return wrap_tables(md.convert((text or "").strip()))
+
+
+def render_markdown_body(body: str) -> tuple[str, list[dict[str, Any]]]:
+    """Render main lecture Markdown to HTML and extract h2/h3 TOC entries."""
+    md = markdown.Markdown(
+        extensions=["tables", "fenced_code", "toc", "md_in_html"],
+        extension_configs={"toc": {"slugify": heading_slugify, "toc_depth": "2-3"}},
+    )
+    html_out = wrap_tables(md.convert(body))
+    toc: list[dict[str, Any]] = []
+
+    def flatten(tokens: list[dict[str, Any]]) -> None:
+        for tok in tokens:
+            level = int(tok.get("level", 2))
+            if level in (2, 3):
+                toc.append({"level": level, "id": tok["id"], "text": tok["name"]})
+            if tok.get("children"):
+                flatten(tok["children"])
+
+    flatten(getattr(md, "toc_tokens", []))
+    return html_out, toc
+
+
+def strip_code_and_svg(text: str) -> str:
+    """Remove fenced code, inline code, and SVG blocks for prose/LaTeX checks."""
+    cleaned = FENCED_CODE_RE.sub("", text)
+    cleaned = SVG_BLOCK_RE.sub("", cleaned)
+    cleaned = INLINE_CODE_RE.sub("", cleaned)
+    return cleaned
+
+
+def plain_prose_length(body: str) -> int:
+    """Measure core prose character count excluding SVG markup and HTML tags."""
+    without_svg = SVG_BLOCK_RE.sub("", body)
+    without_tags = HTML_TAG_RE.sub(" ", without_svg)
+    normalized = re.sub(r"\s+", " ", without_tags).strip()
+    return len(normalized)
+
+
+def parse_frontmatter_file(path: Path) -> tuple[dict[str, Any], str]:
+    """Read UTF-8 Markdown file and split YAML frontmatter from body."""
+    raw = path.read_text(encoding="utf-8").replace("\r\n", "\n")
+    if not raw.startswith("---\n"):
+        raise ValueError(f"{path}: missing opening YAML frontmatter '---'")
+    end = raw.find("\n---\n", 4)
+    if end < 0:
+        if raw.endswith("\n---"):
+            end = len(raw) - 4
+            body = ""
+        else:
+            raise ValueError(f"{path}: missing closing YAML frontmatter '---'")
+    else:
+        body = raw[end + 5 :].lstrip("\n")
+    try:
+        meta = yaml.safe_load(raw[4:end])
+    except yaml.YAMLError as exc:
+        raise ValueError(f"{path}: invalid YAML frontmatter: {exc}") from exc
+    if not isinstance(meta, dict):
+        raise ValueError(f"{path}: frontmatter must parse as a YAML mapping")
+    return meta, body
+
+
+def validate_lecture_doc(path: Path, meta: dict[str, Any], body: str, valid_course_ids: set[str]) -> list[str]:
+    """Enforce frontmatter schema and content guardrails for a single lecture."""
+    errors: list[str] = []
+    rel = path.as_posix()
+
+    for key in REQUIRED_FRONTMATTER_KEYS:
+        if key not in meta:
+            errors.append(f"{rel}: missing required frontmatter key '{key}'")
+    if errors:
+        return errors
+
+    course_id = str(meta["course_id"])
+    slug = str(meta["slug"])
+    if not isinstance(meta["course_id"], str):
+        errors.append(f"{rel}: 'course_id' must be a string")
+    if course_id not in valid_course_ids:
+        errors.append(f"{rel}: unknown course_id '{course_id}'")
+    if path.parent.name != course_id:
+        errors.append(f"{rel}: parent directory '{path.parent.name}' must match course_id '{course_id}'")
+    if path.stem != slug:
+        errors.append(f"{rel}: filename stem '{path.stem}' must match slug '{slug}'")
+    if meta["id"] != f"{course_id}/{slug}":
+        errors.append(f"{rel}: id '{meta['id']}' must equal '{course_id}/{slug}'")
+    if not isinstance(meta["order"], int) or isinstance(meta["order"], bool):
+        errors.append(f"{rel}: 'order' must be an integer")
+    if meta["archetype"] not in VALID_ARCHETYPES:
+        errors.append(f"{rel}: invalid archetype '{meta['archetype']}'")
+    if not str(meta["title"]).strip():
+        errors.append(f"{rel}: 'title' must be non-empty")
+    if not str(meta["chapter"]).strip():
+        errors.append(f"{rel}: 'chapter' must be non-empty")
+    tldr = str(meta["tldr"]).strip()
+    if not tldr:
+        errors.append(f"{rel}: 'tldr' must be non-empty")
+    elif len(tldr) > 80:
+        errors.append(f"{rel}: 'tldr' exceeds 80 chars ({len(tldr)})")
+
+    if not isinstance(meta["prerequisites"], list):
+        errors.append(f"{rel}: 'prerequisites' must be a list")
+    outcomes = meta["outcomes"]
+    if not isinstance(outcomes, list) or not (2 <= len(outcomes) <= 5):
+        errors.append(f"{rel}: 'outcomes' must have 2-5 items")
+
+    quality = str(meta.get("quality", "handcrafted"))
+    if quality not in VALID_QUALITIES:
+        errors.append(f"{rel}: invalid quality '{quality}' (must be handcrafted, migrated, or contributed)")
+
+    if "contributor" in meta and not isinstance(meta["contributor"], str):
+        errors.append(f"{rel}: 'contributor' must be a string")
+
+    exam_points = meta["exam_points"]
+    if not isinstance(exam_points, list):
+        errors.append(f"{rel}: 'exam_points' must be a list")
+    else:
+        if quality != "contributed" and meta["archetype"] != "guide" and len(exam_points) == 0:
+            errors.append(f"{rel}: 'exam_points' must be non-empty for archetype '{meta['archetype']}'")
+        for idx, pt in enumerate(exam_points):
+            if not isinstance(pt, dict) or pt.get("tier") not in VALID_TIERS or not pt.get("title") or not pt.get("detail"):
+                errors.append(f"{rel}: exam_points[{idx}] must have tier(must|warn), title, detail")
+
+    practice = meta["practice"]
+    if not isinstance(practice, list):
+        errors.append(f"{rel}: 'practice' must be a list")
+    else:
+        if quality != "contributed" and meta["archetype"] != "guide" and len(practice) == 0:
+            errors.append(f"{rel}: 'practice' must be non-empty for archetype '{meta['archetype']}'")
+        seen_qids: set[str] = set()
+        seen_answers: set[str] = set()
+        for idx, item in enumerate(practice):
+            if not isinstance(item, dict) or not all(k in item for k in ("id", "prompt", "hint", "answer")):
+                errors.append(f"{rel}: practice[{idx}] must have id, prompt, hint, answer")
+                continue
+            qid = str(item["id"])
+            if not qid or qid in seen_qids:
+                errors.append(f"{rel}: duplicate or empty practice id '{qid}'")
+            seen_qids.add(qid)
+            prompt_norm = str(item["prompt"]).strip()
+            answer_norm = str(item["answer"]).strip()
+            if prompt_norm in PLACEHOLDER_PRACTICE_PROMPTS or PLACEHOLDER_PRACTICE_PROMPT_RE.match(prompt_norm):
+                errors.append(f"{rel}: practice[{idx}] has placeholder prompt '{prompt_norm}'")
+            if answer_norm in PLACEHOLDER_PRACTICE_ANSWERS:
+                errors.append(f"{rel}: practice[{idx}] has placeholder answer '{answer_norm}'")
+            if answer_norm and answer_norm in seen_answers:
+                errors.append(f"{rel}: practice[{idx}] duplicates an earlier practice answer in the same lecture")
+            seen_answers.add(answer_norm)
+
+    for list_key, fields in (("glossary", ("en", "zh", "note")), ("sources", ("file", "pages", "note"))):
+        items = meta[list_key]
+        if not isinstance(items, list):
+            errors.append(f"{rel}: '{list_key}' must be a list")
+        else:
+            if list_key == "sources" and len(items) == 0:
+                errors.append(f"{rel}: 'sources' must have at least 1 entry")
+            for idx, entry in enumerate(items):
+                if not isinstance(entry, dict) or not all(f in entry for f in fields):
+                    errors.append(f"{rel}: {list_key}[{idx}] must contain {fields}")
+
+    body_no_code = FENCED_CODE_RE.sub("", body)
+    h1_matches = re.findall(r"^#\s+.+$", body_no_code, flags=re.M)
+    if h1_matches:
+        errors.append(f"{rel}: body must not contain '# ' H1 headings")
+    if XSS_PATTERN_RE.search(body_no_code):
+        errors.append(f"{rel}: forbidden HTML/script XSS pattern detected in body")
+
+    h2_count = len(re.findall(r"^##\s+.+$", body_no_code, flags=re.M))
+    h3_count = len(re.findall(r"^###\s+.+$", body_no_code, flags=re.M))
+    prose_chars = plain_prose_length(body)
+    archetype = meta["archetype"]
+    body_soup = BeautifulSoup(body_no_code, "html.parser")
+    deep_dives = len(body_soup.find_all("details", class_="deep-dive"))
+    worked_examples = len(body_soup.find_all("div", class_="worked-example"))
+
+    if quality == "handcrafted":
+        if not (3 <= h2_count <= 6):
+            errors.append(f"{rel}: handcrafted body must have 3-6 '##' headings (found {h2_count})")
+        if h2_count + h3_count > 24:
+            errors.append(f"{rel}: handcrafted '##' + '###' heading count exceeds 24 (found {h2_count + h3_count})")
+        if archetype == "stem":
+            if not (4500 <= prose_chars <= 14000):
+                errors.append(f"{rel}: stem core prose must be 4500-14000 chars (found {prose_chars})")
+            if isinstance(practice, list) and len(practice) < 5:
+                errors.append(f"{rel}: stem lecture must have >= 5 practice items (found {len(practice)})")
+            if deep_dives < 2:
+                errors.append(f"{rel}: stem lecture must have >= 2 <details class=\"deep-dive\"> blocks (found {deep_dives})")
+            if worked_examples < 1:
+                errors.append(f"{rel}: stem lecture must have >= 1 <div class=\"worked-example\"> block (found {worked_examples})")
+        elif archetype == "language":
+            if not (2500 <= prose_chars <= 10000):
+                errors.append(f"{rel}: language core prose must be 2500-10000 chars (found {prose_chars})")
+            if isinstance(practice, list) and len(practice) < 4:
+                errors.append(f"{rel}: language lecture must have >= 4 practice items (found {len(practice)})")
+            if deep_dives < 1:
+                errors.append(f"{rel}: language lecture must have >= 1 <details class=\"deep-dive\"> block (found {deep_dives})")
+            if worked_examples < 1:
+                errors.append(f"{rel}: language lecture must have >= 1 <div class=\"worked-example\"> block (found {worked_examples})")
+        elif archetype == "guide":
+            if not (1500 <= prose_chars <= 5000):
+                errors.append(f"{rel}: guide core prose must be 1500-5000 chars (found {prose_chars})")
+    elif quality == "contributed":
+        if not (1 <= h2_count <= 8):
+            errors.append(f"{rel}: contributed body must have 1-8 '##' headings (found {h2_count})")
+        if h2_count + h3_count > 24:
+            errors.append(f"{rel}: contributed '##' + '###' heading count exceeds 24 (found {h2_count + h3_count})")
+        if not (60 <= prose_chars <= 14000):
+            errors.append(f"{rel}: contributed core prose must be 60-14000 chars (found {prose_chars})")
+    else:
+        if not (1 <= h2_count <= 8):
+            errors.append(f"{rel}: migrated body must have 1-8 '##' headings (found {h2_count})")
+        if h2_count + h3_count > 32:
+            errors.append(f"{rel}: migrated '##' + '###' heading count exceeds 32 (found {h2_count + h3_count})")
+    if quality == "migrated" and prose_chars < 500:
+        errors.append(f"{rel}: migrated core prose must be >= 500 chars (found {prose_chars})")
+
+    body_no_fig = re.sub(r"<figure\b.*?</figure>", "", body_no_code, flags=re.S | re.I)
+    for svg_m in SVG_BLOCK_RE.finditer(body_no_fig):
+        if re.search(r"\n[ \t]*\n", svg_m.group(0)):
+            errors.append(f"{rel}: bare <svg> block contains blank lines (wrap in <figure> or remove blank lines)")
+
+    check_text = strip_code_and_svg(body)
+    if LATEX_DOLLAR_RE.search(check_text) or LATEX_CMD_RE.search(check_text):
+        errors.append(f"{rel}: raw LaTeX syntax detected outside code blocks")
+
+    full_text = yaml.safe_dump(meta, allow_unicode=True) + "\n" + body
+    for phrase in FORBIDDEN_PPT_PHRASES:
+        if phrase in full_text:
+            errors.append(f"{rel}: forbidden PPT-retelling phrase '{phrase}'")
+    if PLACEHOLDER_RE.search(full_text):
+        errors.append(f"{rel}: placeholder text (TODO/TBD/...) detected")
+    if "[array" in full_text:
+        errors.append(f"{rel}: unparsed LaTeX '[array' remnant detected")
+
+    return errors
+
+
+def load_courses(courses_path: Path = COURSES_FILE) -> list[dict[str, Any]]:
+    """Load and validate courses.yaml."""
+    raw = yaml.safe_load(courses_path.read_text(encoding="utf-8"))
+    courses = raw.get("courses", []) if isinstance(raw, dict) else []
+    if not courses:
+        raise ValueError(f"{courses_path}: no courses defined")
+    for course in courses:
+        if course.get("category") not in VALID_CATEGORIES:
+            raise ValueError(f"Invalid category for course {course.get('id')}: {course.get('category')}")
+        if course.get("archetype") not in VALID_ARCHETYPES:
+            raise ValueError(f"Invalid archetype for course {course.get('id')}: {course.get('archetype')}")
+    return sorted(courses, key=lambda c: int(c.get("order", 999)))
+
+
+def load_lectures(valid_course_ids: set[str], content_dir: Path = CONTENT_DIR) -> tuple[dict[str, list[dict[str, Any]]], list[str]]:
+    """Load, validate, and compile all v2 Markdown lectures."""
+    by_course: dict[str, list[dict[str, Any]]] = {}
+    errors: list[str] = []
+
+    if not content_dir.is_dir():
+        return by_course, errors
+
+    for md_file in sorted(content_dir.glob("*/*.md")):
+        try:
+            meta, body = parse_frontmatter_file(md_file)
+        except ValueError as exc:
+            errors.append(str(exc))
+            continue
+
+        file_errors = validate_lecture_doc(md_file, meta, body, valid_course_ids)
+        errors.extend(file_errors)
+
+        body_html, toc = render_markdown_body(body)
+        exam_points = []
+        for pt in meta.get("exam_points", []):
+            exam_points.append(
+                {
+                    "tier": pt["tier"],
+                    "title": pt["title"],
+                    "detail": pt["detail"],
+                    "detail_html": render_markdown_fragment(pt["detail"]),
+                }
+            )
+        practice = []
+        for item in meta.get("practice", []):
+            practice.append(
+                {
+                    "id": item["id"],
+                    "prompt": item["prompt"],
+                    "prompt_html": render_markdown_fragment(item["prompt"]),
+                    "hint": item.get("hint", ""),
+                    "hint_html": render_markdown_fragment(item.get("hint", "")) if item.get("hint") else "",
+                    "answer": item["answer"],
+                    "answer_html": render_markdown_fragment(item["answer"]),
+                }
+            )
+
+        lecture = {
+            **meta,
+            "course_id": str(meta["course_id"]),
+            "quality": str(meta.get("quality", "handcrafted")),
+            "contributor": str(meta.get("contributor", "")).strip(),
+            "body_html": body_html,
+            "toc": toc,
+            "exam_points": exam_points,
+            "practice": practice,
+        }
+        by_course.setdefault(lecture["course_id"], []).append(lecture)
+
+    for cid in by_course:
+        by_course[cid].sort(key=lambda item: (int(item.get("order", 999)), item["slug"]))
+
+    return by_course, errors
+
+
+def build_course_chapters(course: dict[str, Any], v2_lectures: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Merge v2 lectures with optional syllabus items from courses.yaml without 404 links."""
+    v2_by_slug = {lec["slug"]: lec for lec in v2_lectures}
+    v2_by_order = {int(lec["order"]): lec for lec in v2_lectures}
+    used_slugs: set[str] = set()
+    chapters: list[dict[str, Any]] = []
+    chapter_map: dict[str, list[dict[str, Any]]] = {}
+
+    def add_item(ch_name: str, entry: dict[str, Any]) -> None:
+        if ch_name not in chapter_map:
+            chapter_map[ch_name] = []
+            chapters.append({"name": ch_name, "lectures": chapter_map[ch_name]})
+        chapter_map[ch_name].append(entry)
+
+    for row in course.get("syllabus", []):
+        matched = v2_by_slug.get(row["slug"])
+        if matched:
+            used_slugs.add(matched["slug"])
+            add_item(
+                matched["chapter"],
+                {
+                    "migrated": True,
+                    "quality": matched.get("quality", "handcrafted"),
+                    "contributor": matched.get("contributor", ""),
+                    "id": matched["id"],
+                    "slug": matched["slug"],
+                    "title": matched["title"],
+                    "tldr": matched["tldr"],
+                },
+            )
+        else:
+            fallback = v2_by_order.get(int(row["order"]))
+            if fallback and fallback["slug"] not in used_slugs and not any(
+                r["slug"] == fallback["slug"] for r in course.get("syllabus", [])
+            ):
+                used_slugs.add(fallback["slug"])
+                add_item(
+                    fallback["chapter"],
+                    {
+                        "migrated": True,
+                        "quality": fallback.get("quality", "handcrafted"),
+                        "contributor": fallback.get("contributor", ""),
+                        "id": fallback["id"],
+                        "slug": fallback["slug"],
+                        "title": fallback["title"],
+                        "tldr": fallback["tldr"],
+                    },
+                )
+            else:
+                add_item(
+                    row["chapter"],
+                    {
+                        "migrated": False,
+                        "quality": "pending",
+                        "slug": row["slug"],
+                        "title": row["title"],
+                    },
+                )
+
+    for lec in v2_lectures:
+        if lec["slug"] not in used_slugs:
+            add_item(
+                lec["chapter"],
+                {
+                    "migrated": True,
+                    "quality": lec.get("quality", "handcrafted"),
+                    "contributor": lec.get("contributor", ""),
+                    "id": lec["id"],
+                    "slug": lec["slug"],
+                    "title": lec["title"],
+                    "tldr": lec["tldr"],
+                },
+            )
+
+    return chapters
+
+
+def validate_rendered_pages(pages: dict[str, str], extra_assets: set[str]) -> list[str]:
+    """Validate DOM contracts, zero inline styles, SVG rules, and internal links/anchors."""
+    errors: list[str] = []
+    ids_by_page: dict[str, set[str]] = {}
+    parsed_pages: dict[str, BeautifulSoup] = {}
+
+    for rel_path, html_text in pages.items():
+        soup = BeautifulSoup(html_text, "html.parser")
+        parsed_pages[rel_path] = soup
+        ids_by_page[rel_path] = {tag["id"] for tag in soup.find_all(attrs={"id": True})}
+
+        if soup.find_all("style"):
+            errors.append(f"{rel_path}: inline <style> tag is forbidden")
+
+        inline_scripts = [s.string or "" for s in soup.find_all("script") if not s.get("src")]
+        if len(inline_scripts) != 1:
+            errors.append(f"{rel_path}: expected exactly 1 tiny anti-FOUC inline script, found {len(inline_scripts)}")
+        elif len(inline_scripts[0].encode("utf-8")) >= 300:
+            errors.append(f"{rel_path}: inline anti-FOUC script exceeds 300 bytes")
+
+        for svg in soup.find_all("svg"):
+            if not (svg.get("viewbox") or svg.get("viewBox")):
+                errors.append(f"{rel_path}: inline <svg> missing viewBox")
+            if not (svg.get("aria-label") or svg.get("aria-labelledby") or svg.get("role") == "img"):
+                errors.append(f"{rel_path}: inline <svg> missing accessible semantics")
+            svg_raw = str(svg).lower()
+            for hex_color in HARDCODED_SVG_COLORS:
+                if hex_color in svg_raw:
+                    errors.append(f"{rel_path}: inline <svg> uses hardcoded color {hex_color}; use CSS variables")
+
+        for orphan in soup.find_all(["rect", "text", "path", "circle", "line", "polygon"]):
+            if not orphan.find_parent("svg"):
+                errors.append(f"{rel_path}: orphaned SVG element <{orphan.name}> outside <svg>")
+
+        for code_el in soup.find_all("code"):
+            if re.search(r"</?(?:sup|sub)\b", code_el.get_text(), flags=re.I):
+                errors.append(f"{rel_path}: literal <sup>/<sub> inside <code>: {code_el.get_text()[:60]}")
+
+        for label_el in soup.select(".example-label"):
+            if "`" in label_el.get_text():
+                errors.append(f"{rel_path}: literal backtick inside .example-label: {label_el.get_text()[:60]}")
+
+        for p_el in soup.find_all("p"):
+            if re.search(r"\n-\s+\S", p_el.get_text()):
+                errors.append(f"{rel_path}: collapsed '- ' bullet inside <p>: {p_el.get_text()[:60]}")
+
+    known_files = set(pages.keys()) | extra_assets
+
+    for rel_path, soup in parsed_pages.items():
+        base_parent = Path(rel_path).parent
+        attrs_to_check = [("a", "href"), ("link", "href"), ("script", "src"), ("img", "src")]
+        for tag_name, attr_name in attrs_to_check:
+            for tag in soup.find_all(tag_name):
+                raw_url = tag.get(attr_name)
+                if not raw_url:
+                    continue
+                parsed = urlsplit(raw_url)
+                if parsed.scheme or parsed.netloc:
+                    continue
+                if parsed.path:
+                    resolved = (base_parent / unquote(parsed.path)).as_posix()
+                    # Normalize '..' segments deterministically
+                    norm_parts: list[str] = []
+                    for part in resolved.split("/"):
+                        if part in ("", "."):
+                            continue
+                        if part == "..":
+                            if not norm_parts:
+                                errors.append(f"{rel_path}: escaping relative path {raw_url}")
+                                norm_parts = ["__ESCAPE__"]
+                                break
+                            norm_parts.pop()
+                        else:
+                            norm_parts.append(part)
+                    target = "/".join(norm_parts)
+                else:
+                    target = rel_path
+
+                if target not in known_files:
+                    errors.append(f"{rel_path}: broken {tag_name}[{attr_name}] -> '{raw_url}' (resolved '{target}')")
+                    continue
+                if parsed.fragment and target.endswith(".html"):
+                    frag = unquote(parsed.fragment)
+                    if frag not in ids_by_page.get(target, set()):
+                        errors.append(f"{rel_path}: missing anchor '#{frag}' in '{target}'")
+
+    return errors
+
+
+def build_site(write_output: bool = True) -> tuple[dict[str, str], dict[str, Any], list[str]]:
+    """Compile all v2 pages, search index, and validate outputs."""
+    courses = load_courses()
+    valid_ids = {str(c["id"]) for c in courses}
+    lectures_by_course, content_errors = load_lectures(valid_ids)
+    if content_errors:
+        return {}, {}, content_errors
+
+    env = Environment(
+        loader=FileSystemLoader(str(TEMPLATES_DIR)),
+        autoescape=select_autoescape(["html", "xml"]),
+        trim_blocks=True,
+        lstrip_blocks=True,
+    )
+
+    enriched_courses: list[dict[str, Any]] = []
+    v2_lectures_total = 0
+    v2_courses_count = 0
+    handcrafted_total = 0
+    handcrafted_courses_count = 0
+    total_legacy_lectures = 0
+
+    for course in courses:
+        cid = str(course["id"])
+        v2_lecs = lectures_by_course.get(cid, [])
+        has_v2 = len(v2_lecs) > 0
+        handcrafted_lecs = [l for l in v2_lecs if l.get("quality", "handcrafted") == "handcrafted"]
+        if has_v2:
+            v2_courses_count += 1
+            v2_lectures_total += len(v2_lecs)
+        if handcrafted_lecs:
+            handcrafted_courses_count += 1
+            handcrafted_total += len(handcrafted_lecs)
+        total_legacy_lectures += int(course.get("lectures_count", 0))
+        enriched_courses.append(
+            {
+                **course,
+                "id": cid,
+                "has_v2": has_v2,
+                "v2_lectures": v2_lecs,
+                "handcrafted_lectures": handcrafted_lecs,
+                "handcrafted_count": len(handcrafted_lecs),
+                "chapters": build_course_chapters(course, v2_lecs),
+            }
+        )
+
+    # Show courses with handcrafted showcases first, preserving defined order within each group.
+    home_courses = sorted(enriched_courses, key=lambda c: (c["handcrafted_count"] == 0, int(c["order"])))
+
+    pages: dict[str, str] = {}
+
+    home_tpl = env.get_template("home.html")
+    pages["index.html"] = home_tpl.render(
+        page_title="LUT 讲义站 v2 · 课程目录",
+        page_type="home",
+        root_rel="",
+        courses=home_courses,
+        total_courses=len(enriched_courses),
+        total_legacy_lectures=total_legacy_lectures,
+        v2_courses_count=v2_courses_count,
+        v2_lectures_count=v2_lectures_total,
+        handcrafted_total=handcrafted_total,
+        handcrafted_courses_count=handcrafted_courses_count,
+    )
+
+    course_tpl = env.get_template("course.html")
+    lecture_tpl = env.get_template("lecture.html")
+
+    exam_items: list[dict[str, Any]] = []
+    search_items: list[dict[str, Any]] = []
+    practice_items: list[dict[str, Any]] = []
+
+    for course in enriched_courses:
+        if not course["has_v2"]:
+            continue
+        cid = course["id"]
+        search_items.append(
+            {
+                "type": "course",
+                "title": course["name_zh"],
+                "subtitle": f"{course['code']} · {course['name_en']}",
+                "url": f"c/{cid}/index.html",
+                "keywords": f"{cid} {course['code']} {course['name_en']} {course['summary']}",
+            }
+        )
+        pages[f"c/{cid}/index.html"] = course_tpl.render(
+            page_title=f"{course['name_zh']} · LUT 讲义站 v2",
+            page_type="course",
+            root_rel="../../",
+            course=course,
+        )
+
+        v2_lecs = course["v2_lectures"]
+        for idx, lec in enumerate(v2_lecs):
+            rel_url = f"c/{cid}/{lec['slug']}.html"
+            prev_lec = v2_lecs[idx - 1] if idx > 0 else None
+            next_lec = v2_lecs[idx + 1] if idx + 1 < len(v2_lecs) else None
+
+            pages[rel_url] = lecture_tpl.render(
+                page_title=f"{lec['title']} · {course['name_zh']}",
+                page_type="lecture",
+                root_rel="../../",
+                course=course,
+                lecture=lec,
+                page_rel_url=rel_url,
+                prev_lecture=prev_lec,
+                next_lecture=next_lec,
+            )
+
+            search_items.append(
+                {
+                    "type": "lecture",
+                    "title": lec["title"],
+                    "subtitle": f"{course['name_zh']} · {lec['chapter']}",
+                    "url": rel_url,
+                    "keywords": f"{lec.get('subtitle', '')} {lec['tldr']} {' '.join(lec.get('outcomes', []))}",
+                }
+            )
+
+            for heading in lec["toc"]:
+                if heading["level"] != 2:
+                    continue
+                search_items.append(
+                    {
+                        "type": "heading",
+                        "title": heading["text"],
+                        "subtitle": f"{course['name_zh']} · {lec['title']}",
+                        "url": f"{rel_url}#{heading['id']}",
+                        "keywords": heading["text"],
+                    }
+                )
+
+            for pt in lec["exam_points"]:
+                exam_entry = {
+                    "tier": pt["tier"],
+                    "title": pt["title"],
+                    "detail_html": pt["detail_html"],
+                    "course_id": cid,
+                    "course_name": course["name_zh"],
+                    "lecture_id": lec["id"],
+                    "lecture_title": lec["title"],
+                    "url": f"{rel_url}#exam",
+                }
+                exam_items.append(exam_entry)
+                search_items.append(
+                    {
+                        "type": "exam",
+                        "title": pt["title"],
+                        "subtitle": f"{'必考' if pt['tier'] == 'must' else '易错'} · {course['name_zh']} · {lec['title']}",
+                        "url": f"{rel_url}#exam",
+                        "keywords": "",
+                    }
+                )
+
+            for q in lec["practice"]:
+                practice_items.append(
+                    {
+                        "id": f"{lec['id']}/{q['id']}",
+                        "course": course["name_zh"],
+                        "lecture": lec["title"],
+                        "url": f"{rel_url}#{q['id']}",
+                        "prompt": html_to_plain_text(q["prompt_html"]),
+                        "hint": html_to_plain_text(q["hint_html"]),
+                        "answer": html_to_plain_text(q["answer_html"]),
+                    }
+                )
+
+    must_count = sum(1 for item in exam_items if item["tier"] == "must")
+    warn_count = sum(1 for item in exam_items if item["tier"] == "warn")
+    review_courses_map: dict[str, dict[str, Any]] = {}
+    for item in exam_items:
+        cid = item["course_id"]
+        if cid not in review_courses_map:
+            review_courses_map[cid] = {
+                "id": cid,
+                "name_zh": item["course_name"],
+                "count": 0,
+            }
+        review_courses_map[cid]["count"] += 1
+    review_courses = [
+        review_courses_map[c["id"]]
+        for c in enriched_courses
+        if c["id"] in review_courses_map
+    ]
+    review_tpl = env.get_template("review.html")
+    pages["review.html"] = review_tpl.render(
+        page_title="考前速查与闪卡复习 · LUT 讲义站 v2",
+        page_type="review",
+        root_rel="",
+        exam_items=exam_items,
+        review_courses=review_courses,
+        total_exam_points=len(exam_items),
+        must_count=must_count,
+        warn_count=warn_count,
+        total_practice=len(practice_items),
+    )
+
+    submit_courses: list[dict[str, Any]] = []
+    for course in enriched_courses:
+        chapters_ordered: list[str] = []
+        for ch in course["chapters"]:
+            ch_name = str(ch["name"]).strip()
+            if ch_name and ch_name not in chapters_ordered:
+                chapters_ordered.append(ch_name)
+        submit_courses.append(
+            {
+                "id": course["id"],
+                "code": course["code"],
+                "name_zh": course["name_zh"],
+                "archetype": course["archetype"],
+                "chapters": chapters_ordered,
+            }
+        )
+    submit_catalog = {"repo": "wzs39/lut-study-site", "courses": submit_courses}
+    submit_tpl = env.get_template("submit.html")
+    pages["submit.html"] = submit_tpl.render(
+        page_title="投稿笔记 · LUT 讲义站 v2",
+        page_type="submit",
+        root_rel="",
+        courses=enriched_courses,
+        submit_catalog=submit_catalog,
+        repo="wzs39/lut-study-site",
+    )
+
+    search_payload = {"items": search_items}
+    practice_payload = {"practice": practice_items}
+
+    # Verify HTML & relative asset paths (app.css / app.js / submit.js are treated as expected assets).
+    known_assets = {"assets/app.css", "assets/app.js", "assets/submit.js"}
+    render_errors = validate_rendered_pages(pages, known_assets)
+    if render_errors:
+        return pages, {"items": search_items, "practice": practice_items}, render_errors
+
+    if write_output:
+        for rel_path, html_text in pages.items():
+            target = DIST_DIR / rel_path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(html_text, encoding="utf-8", newline="\n")
+
+        assets_dist = DIST_DIR / "assets"
+        assets_dist.mkdir(parents=True, exist_ok=True)
+        (assets_dist / "search-data.json").write_text(
+            json.dumps(search_payload, ensure_ascii=False, separators=(",", ":")) + "\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+        (assets_dist / "practice-data.json").write_text(
+            json.dumps(practice_payload, ensure_ascii=False, separators=(",", ":")) + "\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+        (assets_dist / "submit-catalog.json").write_text(
+            json.dumps(submit_catalog, ensure_ascii=False, separators=(",", ":")) + "\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+
+        asset_sources = (
+            (SRC_DIR / "styles" / "app.css", assets_dist / "app.css"),
+            (SRC_DIR / "scripts" / "app.js", assets_dist / "app.js"),
+            (SRC_DIR / "scripts" / "submit.js", assets_dist / "submit.js"),
+        )
+        for src_path, dst_path in asset_sources:
+            if src_path.is_file():
+                shutil.copy2(src_path, dst_path)
+            else:
+                print(f"[warn] optional asset not yet present: {src_path}")
+
+    return pages, {"items": search_items, "practice": practice_items}, []
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Build or validate study-site-v2.")
+    parser.add_argument("--check", action="store_true", help="Validate Markdown schema, guardrails, and generated HTML.")
+    args = parser.parse_args(argv)
+
+    pages, search_payload, errors = build_site(write_output=True)
+    if errors:
+        for err in errors:
+            print(f"[FAIL] {err}", file=sys.stderr)
+        return 1
+
+    action = "CHECK OK" if args.check else "BUILD OK"
+    print(
+        f"[{action}] {len(pages)} HTML pages | {len(search_payload['items'])} search items | {len(search_payload['practice'])} practice cards"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

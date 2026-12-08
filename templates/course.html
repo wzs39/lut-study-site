@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<main id="main-content" class="page-shell" tabindex="-1">
+  <nav class="breadcrumbs" aria-label="当前位置">
+    <a href="../../index.html">课程目录</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{{ course.name_zh }}</span>
+  </nav>
+
+  <header class="course-header">
+    <p class="home-sub">{{ course.code }} · {{ course.name_en }}</p>
+    <h1>{{ course.name_zh }}</h1>
+    <p class="home-sub">{{ course.summary }}</p>
+    <p class="home-sub">共 {{ course.chapters_count }} 章 · {{ course.v2_lectures|length }} 讲{% if course.handcrafted_count > 0 %}（含 {{ course.handcrafted_count }} 篇精修样板）{% endif %} <span class="row-progress" data-course-progress="{{ course.id }}" data-v2-total="{{ course.v2_lectures|length }}"></span></p>
+    <p class="course-actions"><a class="btn" href="../../submit.html?course={{ course.id }}">投稿本课笔记 / 新开章节 →</a></p>
+  </header>
+
+  <section aria-label="章节与讲次目录">
+    {% for chapter in course.chapters %}
+    <div class="chapter-group">
+      <h2>{{ chapter.name }}</h2>
+      <ol class="chapter-list">
+        {% for item in chapter.lectures %}
+        <li class="chapter-item">
+          <div>
+            <a href="{{ item.slug }}.html"><strong>{{ item.title }}</strong></a>
+            <p class="course-row-meta">{{ item.tldr }}</p>
+          </div>
+          {% if item.quality == 'handcrafted' %}
+          <span class="v2-badge" data-lecture-badge="{{ item.id }}">精修</span>
+          {% elif item.quality == 'contributed' %}
+          <span class="contrib-badge" data-lecture-badge="{{ item.id }}">同学投稿 · {{ item.contributor or '匿名同学' }}</span>
+          {% else %}
+          <span class="pill pill-muted" data-lecture-badge="{{ item.id }}">讲义</span>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ol>
+    </div>
+    {% endfor %}
+  </section>
+</main>
+{% endblock %}

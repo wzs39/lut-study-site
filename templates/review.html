@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+<main id="main-content" class="page-shell" tabindex="-1">
+  <header class="review-header">
+    <div>
+      <h1>考前速查与闪卡复习</h1>
+      <p class="home-sub">共收录 {{ total_exam_points }} 条核心考点（必考 {{ must_count }} 条 · 易错 {{ warn_count }} 条）与 {{ total_practice }} 道自测题。</p>
+    </div>
+    <button type="button" id="flashcard-launch" class="btn primary">开始闪卡抽查</button>
+  </header>
+
+  <div class="review-filters" role="group" aria-label="考点筛选">
+    <button type="button" class="filter-btn is-active" data-tier-filter="all" aria-pressed="true">全部考点 {{ total_exam_points }}</button>
+    <button type="button" class="filter-btn" data-tier-filter="must" aria-pressed="false">仅看必考 {{ must_count }}</button>
+    <button type="button" class="filter-btn" data-tier-filter="warn" aria-pressed="false">仅看易错 {{ warn_count }}</button>
+    <button type="button" class="filter-btn" data-tier-filter="wrong" aria-pressed="false">我的错题与待重做</button>
+  </div>
+
+  <div class="review-course-filters" role="group" aria-label="按课程筛选">
+    <button type="button" class="filter-btn is-active" data-course-filter="all" aria-pressed="true">全部课程</button>
+    {% for rc in review_courses %}
+    <button type="button" class="filter-btn" data-course-filter="{{ rc.id }}" aria-pressed="false">{{ rc.name_zh }} ({{ rc.count }})</button>
+    {% endfor %}
+  </div>
+
+  <p id="review-count" class="home-sub" role="status" style="margin-bottom:0.75rem;">显示全部 {{ total_exam_points }} 条考点</p>
+  <p id="review-empty" class="home-sub" hidden>当前筛选条件下暂无匹配考点。</p>
+
+  <section class="review-list" aria-label="考点清单">
+    {% for item in exam_items %}
+    <article class="exam-item" data-tier="{{ item.tier }}" data-course-id="{{ item.course_id }}" data-lecture-id="{{ item.lecture_id }}">
+      <div class="exam-item-head">
+        <span class="tier-pill" data-tier="{{ item.tier }}">{{ '必考' if item.tier == 'must' else '易错' }}</span>
+        <span class="exam-item-title">{{ item.title }}</span>
+      </div>
+      <div class="exam-item-detail">{{ item.detail_html | safe }}</div>
+      <p class="home-sub" style="margin-top:0.4rem;">
+        <a href="{{ item.url }}">{{ item.course_name }} · {{ item.lecture_title }} →</a>
+      </p>
+    </article>
+    {% endfor %}
+  </section>
+
+  <section id="wrong-practice-list" class="review-list" hidden aria-label="错题与待重做列表"></section>
+
+  <dialog id="flashcard-modal" class="modal" aria-label="闪卡抽查">
+    <div class="modal-head">
+      <strong>闪卡自测抽查</strong>
+      <button type="button" class="icon-btn modal-close" data-fc="close">关闭</button>
+    </div>
+    <div class="modal-body">
+      <div class="flashcard-box">
+        <div class="flashcard-meta"><span id="fc-source"></span><span id="fc-count"></span></div>
+        <p class="flashcard-prompt" id="fc-prompt"></p>
+        <div class="flashcard-panel" id="fc-hint" hidden></div>
+        <div class="flashcard-panel" id="fc-answer" hidden></div>
+        <div class="flashcard-actions">
+          <button type="button" class="btn" data-fc="hint">显示提示</button>
+          <button type="button" class="btn" data-fc="answer">查看解析</button>
+          <button type="button" class="btn primary" data-fc="mastered">已掌握</button>
+          <button type="button" class="btn" data-fc="retry">仍需复习</button>
+          <button type="button" class="btn" data-fc="next">下一题</button>
+          <button type="button" class="btn" data-fc="close">关闭</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</main>
+{% endblock %}
