@@ -1,356 +1,150 @@
 ---
 id: 30331/cv-assignment
-course_id: '30331'
+course_id: "30331"
 slug: cv-assignment
 chapter: 第 2 章 学位规划与求职材料
 order: 4
 archetype: guide
-quality: migrated
+quality: handcrafted
 title: 第 4 讲 · CV 作业：结构、写法与提交
 subtitle: 'The CV Assignment: Structure, Writing and Submission'
-tldr: 第 1 讲说“暑期实习要尽早找”，第 3 讲把三年排进了日历；本讲交付第一份可用的求职材料
+tldr: 掌握 11 项 CV 核心结构、10 秒可读与 ATS 单栏硬规则、LUT 英芬样板差异，以及无实习学生用项目填补实战经历法。
 prerequisites:
-- 已掌握「学习导论」前面章节核心内容
+  - 已完成第 1 讲对软件工程岗位分类与 12 月起暑期实习招聘节奏的认知
+  - 梳理好个人教育背景、课程软件项目、语言成绩及课外技术成果清单
 outcomes:
-- 列出 CV 的 11 个组成部分，并判断哪些是“有才写”的可选部分
-- 用 10 秒规则与 ATS 要求检查一份 CV
-- 把课程项目改写成“动作 + 技术 + 结果”的要点句
-- 在没有正式工作经验时，用项目、竞赛、职务与爱好证明能力
-- 按目标岗位调整 3–5 段最相关经历的顺序并导出 PDF
+  - 准确梳理 CV 的 11 个标准组成部分，区分 7 项必备模块与 4 项“有才写（if you have some）”模块
+  - 严格执行九项格式硬指标（10 秒规则、1–2 页、≥9–10 pt 字号、单栏 ATS 友好友好关键词及全篇一致等级词）
+  - 依据 LUT 英芬双语样板规避“使用学校邮箱”等常见硬伤，按本地习惯规范本地化表达
+  - 针对零正式实习背景，运用“强动词 + 技术栈 + 对象规模 + 量化产出”重构个人项目与竞赛成果，导出规范 PDF 提交
 exam_points:
-- tier: must
-  title: CV 的 11 个部分；九条格式要求（10 秒规则、1–2 页、字号 9–10、要点句、一
-  detail: CV 的 11 个部分；九条格式要求（10 秒规则、1–2 页、字号 9–10、要点句、一致性、相关性排序、ATS、拼写）；提交格式为 PDF；作业 3 在 10 月底截止。
-- tier: warn
-  title: 易错 1
-  detail: 用学校邮箱。样板直接标注 “Not LUT or LAB address!”。
-- tier: warn
-  title: 易错 2
-  detail: 技能只写“熟悉/精通”而不给等级体系。要统一用 Native / Excellent / Good / Intermediate / Basics 这类可比较的词。
-- tier: warn
-  title: 易错 3
-  detail: 用分栏、文本框、图形化时间轴。ATS 读不出来，10 秒规则也会失效。
-- tier: warn
-  title: 进阶
-  detail: 能解释“为什么教育经历放在工作经历之前”以及“什么时候该反过来”——依据是当前身份与岗位相关性，不是固定规则。
+  - tier: must
+    title: CV 的 11 个组成部分（7 必备 + 4 可选）与 10 月底 PDF 提交要求
+    detail: Assignment 3 要求结合 LUT Career Services 与 TEK 范例制作英文或芬兰文 CV，于 **10 月底以 PDF 格式上传**。必备七项：**Headline、Personal information、Short profile、Education（学生阶段置于工作经历之前）、Work experience、Language skills、IT skills**；可选四项（if you have some）：**Projects、Positions of trust、Competence certificates、References**。
+  - tier: must
+    title: 九条格式硬要求（10 秒可读规则、1–2 页与 ATS 机器解析兼容）
+    detail: CV 须做到让雇主在 **10 秒内**抓取关键信息：标准 **1–2 页**、标题显眼、**字号 ≥ 9–10**、全篇采用**要点句（bullet points）**、日期与技能等级写法全文一致、按岗位匹配度排序（突出 **3–5 段**最相关经历）、单栏排版兼容 **ATS 招聘扫描机器人**并零拼写语法错。
+  - tier: warn
+    title: 在求职简历中使用 `@student.lut.fi` 学校邮箱或分栏图文简历
+    detail: >-
+      LUT 官方样板用醒目红字标明 **`Email: Not LUT or LAB address!`**（芬兰文版 *Ei LUT/LAB s-posti!*），求职必须填写毕业后不失效的个人规范邮箱；同时禁止使用花哨多栏、文本框与图形化技能进度条，以免 ATS 读取乱码。
+  - tier: warn
+    title: 技能栏乱写“熟悉/精通”而不给统一分级，或无经验者干脆留空工作经历
+    detail: 技能必须统一使用可比照等级（如 `Native / Excellent / Good / Intermediate / Basics` 或芬兰语 *Äidinkieli / Erinomainen / Hyvä / Perusteet*）；无全职实习的本科生应坦诚注明暂无正式雇佣经历并立即指向自研开源项目、黑客松与课程大作业成果。
 practice:
-- id: q1
-  prompt: 列出 CV 的 11 个组成部分，并标出哪四项是“有才写”。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: headline、personal information、short profile、education、work experience、language skills、IT skills、projects、positions of trust、competence certificates、references。其中 projects、positions of trust、competence certificates、references 是“有才写”。
-- id: q2
-  prompt: 把这句话改成 CV 要点句：“我参加过一个小组项目，负责前端，做了一些页面，最后拿了不错的分数。”
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: 示例：“Built the front end of a 5-person course project (React, 6 pages), implemented responsive layouts and form validation, and contributed to a final grade of 4/5.”——动作、技术、规模、结果都有。
-- id: q3
-  prompt: 你的 CV 有 3 页，其中 1 页是高中经历与爱好。按本讲标准给出压缩方案。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: 保留：与岗位相关的教育、经历、项目、技能、语言；压缩：高中只留一行（学校、时间、毕业）；爱好只留 1–2 项能证明能力的；删掉与岗位无关的早期经历或移入 “More experience”。目标 1–2 页，字号不小于 9–10。
-- id: q4
-  prompt: 为什么要避免用 LUT 邮箱？给出两个具体理由与一个替代做法。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: 理由：学校邮箱可能在你毕业后失效或被限制转发；求职场景中雇主期望稳定可达的个人邮箱，样板也明确写 “Not LUT or LAB address!”。替代：用“名.姓”形式的个人邮箱，并在 CV 与求职信里保持一致。
-- id: q5
-  prompt: 写一份 4 句的 profile，目标岗位是“软件开发实习生”。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: 示例：“First-year Software Engineering student at LUT in the double-degree programme with Hebei University of Technology. I build Python tools and web prototypes and have deployed local LLM setups. I am looking for my first trainee or internship role in software development, part-time during term and full-time in summer 2027.”（四句：身份、能力、目标、可用时间。）
+  - id: q1
+    prompt: 一份工程学生英文 CV 草稿在核查时发现以下四处问题：① 联系信息栏填了 `firstname.surname@student.lut.fi`；② 使用了精美的双栏排版配左侧深蓝技能星级进度条；③ 工作经历写着“熟悉 Python，擅长团队合作”；④ 教育背景排在高中之前、页数共 3 页（含大量高中社团）。请逐项指出隐患并给出可直接修改的方案。
+    hint: 对照 LUT 官方样板的邮箱禁忌、ATS 纯文本解析机制、强动词量化写法以及 1–2 页相关度筛选规则作答。
+    answer: ① **邮箱错误**：学校邮箱存在毕业失效与转发受限风险且违反官方样板 `Not LUT or LAB address!` 警示，须改为 `firstname.surname@gmail.com` 等稳定个人规范邮箱；② **ATS 解析崩溃**：双栏与星级图形条会导致 ATS 机器人将文本读成错乱碎片或漏掉技能关键词，须重构为**纯单栏线性版式**并采用标准纯文本列表；③ **空洞措辞**：去掉“熟悉/擅长”主观形容词，技能拆成 `Python — Proficient` 等统一等级词，团队能力改写为“在 5 人 6 周项目中协调周会与 Trello backlog”；④ **篇幅超标冗余**：高中经历缩为“学校、时间、毕业年份”一行甚至略去无关社团，把整份 CV 精准压缩在 **1–2 页**并仅突出与软件岗匹配的 3–5 段重点经历与项目。
+  - id: q2
+    prompt: 请将以下平淡无奇的学生自述改写为符合“动作动词 + 技术栈 + 对象规模 + 可核查结果”的英文 CV 要点句：“我在软件工程大一团队项目里负责后端开发，写了数据库和几个接口，最后我们组圆满完成了演示。”
+    hint: 挑选用强动词（如 Built / Designed / Implemented）开头，补全团队人数、技术组件名与具体交付量词（如接口数或测试结果）。
+    answer: 规范改写示例：`"Built and documented the RESTful backend for a 5-person university timetable project using Python (FastAPI) and SQLite; designed 10 API endpoints, implemented unit tests covering 90% of conflict-detection cases, and delivered the live prototype in the final review."`（动词 **Built/designed** 起手，清晰交代团队规模、具体技术栈、接口数量与验证结果，满足 HR 10 秒扫读与 ATS 关键词抓取）。
+  - id: q3
+    prompt: 如果你是一名没有任何正式公司实习经历的双学位一年级软件工程新生，如何在“Profile”与“Work Experience / Projects”板块诚实展示自身竞争力，从而既不编造经历又能打动 12 月开放申请的暑期实习招聘官？
+    hint: 参考课程真实一年级学生 CV 布局：突出在读双学位身份、可工作时间段（Availability）、自驱代码作品集（GitHub）与黑客松实践。
+    answer: ① **Profile 四句式定调**：写明双学位大一身份、已掌握核心开发技术栈（Python/TypeScript/Git 等）、明确的暑期实习求职目标及**关键可用时间线**（如 `Available part-time during term, full-time in summer 2027`）；② **Work Experience 诚实转化**：坦诚注明暂无正式全职/实习头衔，但紧接着明示实战能力源于个人开源工具、课程大型项目及行业黑客松（如 `Energy Hackathon`）并强调**可迁移技能**（问题解决、快速自学与敏捷协作）；③ **将 Projects 推至核心视觉区**：附上可访问的 GitHub 仓库链接，每项用 1–2 行写清技术栈与解决痛点；④ 补充语言考级（如 IELTS / 芬兰语 A1）与团队信任职务。
 glossary:
-- en: curriculum vitae (CV)
-  zh: 履历
-  note: A structured document of education, experience and skills.
-- en: resume
-  zh: 简历
-  note: North-American term for a short CV; the headline may read CV, Curriculum Vitae or Resume.
-- en: headline
-  zh: 标题行
-  note: The line identifying the document, e.g. “CV”.
-- en: profile
-  zh: 简短自述
-  note: Three to four sentences on who you are, your direction and what you offer.
-- en: transferable skills
-  zh: 可迁移技能
-  note: General skills such as problem solving or organising that apply across jobs.
-- en: applicant tracking system (ATS)
-  zh: 申请人跟踪系统
-  note: Software that scans applications before a human reads them; keep formatting simple.
-- en: 10 second rule
-  zh: 10 秒规则
-  note: The CV must be readable and understandable in less than ten seconds.
-- en: competence certificate
-  zh: 能力证书
-  note: A certificate proving a specific competence, e.g. a language or safety certificate.
-- en: position of trust
-  zh: 信任职务
-  note: A role such as a student association board member or team captain.
-- en: references
-  zh: 推荐人
-  note: People who can recommend you; often “available upon request”.
-- en: work try-out
-  zh: 试工
-  note: Unpaid trial work that counts as experience.
-- en: skill level
-  zh: 技能等级
-  note: A consistent scale such as Native / Excellent / Good / Basics.
-- en: PDF
-  zh: 便携文档格式
-  note: The required submission format for the CV assignment.
-- en: thesis
-  zh: 学位论文
-  note: Listed under education with its topic when relevant.
+  - en: Curriculum Vitae (CV) vs Resume
+    zh: 履历与简历
+    note: 欧洲学术与职场常称 CV（或 Resume），本课程标准作业要求控制在 1–2 页且以 PDF 提交。
+  - en: 10-Second Rule
+    zh: 10 秒速读法则
+    note: 招聘官通常在 10 秒内扫完姓名头衔、最近教育/经历与关键词，要求版式清晰、重点一眼跳出。
+  - en: Applicant Tracking System (ATS)
+    zh: 申请人自动跟踪筛选系统
+    note: 网申时先于人工读取简历的解析程序，要求采用单栏纯文本逻辑、规范标准章节标题与岗位关键词。
+  - en: Short Profile
+    zh: 个人简介摘要
+    note: 置于顶部的 3–4 句高度浓缩自述：身份背景、核心能力方向、佐证成果及目标/可用工作时间。
+  - en: Transferable Skills
+    zh: 可迁移通用技能
+    note: LUT 样板特别强调的非纯编程软实力（问题解决、团队协同、时间管理），哪怕非 IT 打工亦能证明可靠性。
+  - en: Skill Level Scale
+    zh: 统一技能等级体系
+    note: 全文须统一使用清晰档位（如 Native / Excellent / Good / Intermediate / Basics）标定工具与语言水平。
+  - en: Position of Trust
+    zh: 信任职务
+    note: 社团理事、学生组织干事或比赛队长等担责履历，对缺乏正式工作经验的在校生极具背书价值。
+  - en: References
+    zh: 推荐人栏
+    note: 可写 "References available upon request"（应要求提供）或附作品集/GitHub 入口，勿未经许可公开他人手机号。
 sources:
-- file: 5_Assignments_2_Upload your CV_intro_intro.html.txt
-  pages: 第 1 段与范例
-  note: 作业要求、Career Services 说明、TEK 与 LUT 样板
-- file: 5_Assignments_2_Upload your CV_intro_intro.html.txt
-  pages: “The CV should have” 清单
-  note: 11 个组成部分与可选标记
-- file: 5_Assignments_2_Upload your CV_intro_intro.html.txt
-  pages: “should also fulfill” 清单
-  note: 10 秒规则、1–2 页、字号、要点句、一致性、相关性排序、ATS、拼写
-- file: 5_Assignments_2_Upload your CV_intro_intro.html.txt
-  pages: 末段
-  note: 以 PDF 上传
-- file: FYC CV (EN).pdf.txt
-  pages: p1 全页
-  note: 英文样板：抬头、profile、教育、工作、技能、语言、推荐人的具体写法与注记
-- file: FYC CV (FI).pdf.txt
-  pages: p1 全页
-  note: 芬兰文样板的章节名与等级词（Erinomainen / Hyvä / Perusteet、Äidinkieli）
-- file: Zishuo_Wang_CV.pdf.txt
-  pages: p1
-  note: 真实学生 CV：无正式工作经验时的 profile、项目、竞赛、证书与爱好写法；可用时间一行
-- file: （跳过）
-  pages: Zishuo_Wang_CV.pdf.txt p2
-  note: 空白页
-- file: （补充）
-  pages: —
-  note: “动作 + 技术 + 对象 + 结果”的写法模板、文件名规范与投递前 10 秒自测，属于基于样板句式的迁移方法，非原文条款
+  - file: 5_Assignments/2_Upload your CV/intro/intro.html
+    pages: 全文
+    note: 作业说明、Career Services 与 TEK 样板链接、CV 11 个组成部分清单、九条格式规范与 PDF 提交要求
+  - file: FYC CV (EN).pdf / FYC CV (FI).pdf
+    pages: p1
+    note: LUT 官方英芬样板对比：禁用学校邮箱警示、Profile 结构、教育前置于工作、等级词汇及可迁移技能提醒
+  - file: 课程匿名一年级双学位学生 CV 样例
+    pages: p1
+    note: 零正式实习学生通过可用时间声明、Python/Web 项目、黑客松、竞赛及 GitHub 作品集呈现工程实战能力的示范架构
 ---
 
-## 一、作业要求：用什么材料、交什么格式
+## 1. 作业规格、11 个核心模块与学生排序原则
 
-作业说明只有一句核心要求：借助 **Career Services 的通用 CV 说明**创建一份 CV。它给出两类范例：TEK 的 CV 示例（其中有一份专门面向学士学位学生的示例），以及 LUT Career Services 的 CV 样板（英文版与芬兰文版）。最后一句是提交要求：**把 CV 作为 PDF 文件上传**。
+**Assignment 3（10 月底截止，提交 PDF）**要求结合 LUT Career Services 通用指南与 TEK / FYC 样板打造个人第一份标准化求职 CV。课程作业规范明确列出简历的 **11 个标准板块**——其中前七项为无论有无经历均须具备的基石模块，后四项标有 *“if you have some”*（有则展示）：
 
-这意味着评分的不是“好看”，而是“是否符合通用规范 + 是否可读 + 是否与目标岗位相关”。模板只是外壳，内容与结构才是评分点。
+| 编号 | 英文模块名 | 中文模块与归属 | 在读学生排版要领与样板规则 |
+|---|---|---|---|
+| **1–3** | **Headline / Personal Info / Short Profile** | 标题行、个人信息、简短自述（必备） | 标题明写 `CV`；**严禁用 LUT/LAB 邮箱**（`Not LUT or LAB address!`），贴个性化 LinkedIn 或 GitHub 链接；Profile 用 **3–4 句**交代身份、技术主攻方向与可工作时段（如学期兼职+暑期全职） |
+| **4** | **Education** | 教育经历（必备，**学生置于工作前**） | 倒序排列：仅保留**最高与最近在读学位**，标明专业项目、已获学分比例及毕业论文方向/核心专业课；高中可缩至一行 |
+| **5** | **Work Experience** | 工作经历（必备） | 每份申请优选最相关的 **3–5 段**；若暂无正式软件公司实习，切勿编造或留一片空白，应说明实践经验源于开源/竞赛/校内项目，或将兼职零售、客服等经历放进 *More experience* 突出**可迁移技能** |
+| **6–7** | **Language Skills / IT Skills** | 语言与 IT 技能（必备） | 采用“工具/语种 + 等级”两列对齐；等级词汇全篇严禁混搭（如统一选用 `Native / Excellent / Good / Intermediate / Basics`） |
+| **8–11** | **Projects / Positions of Trust / Certificates / References** | 项目、信任职务、证书与推荐人（有则写） | 零实习新生应将 **Projects** 推为视觉核心（写清技术栈与功能产出）；内容精简时可将职务/证书/爱好合并收拢为单栏标题以防版面破碎；推荐人一般写 **`References available upon request`**（须先征得同意） |
 
-## 二、CV 必须有的 11 个部分
+## 2. 九条格式铁律、10 秒法则与 ATS 机器解析防线
 
-作业说明用一份清单列出了 CV 的组成部分，其中七项为基本必备，另四项标有 “if you have some”，属于“有才写”。
+精美的视觉模板不能挽救杂乱的内容结构。任务说明给出九项直接对标招聘官与自动筛选系统的硬指标：**10 秒内快速读懂、篇幅 1–2 页、小标题清晰抢眼、正文 ≥ 9–10 pt 字号、全面采用要点句（Bullet points）替代长段文字、时间线（如 `09/2026–`）与技能等级全局一致、紧扣岗位需求排序、充分兼容 ATS 招聘系统解析，以及零拼写语法差错**。
 
-| 序号 | 部分（英文） | 中文 | 是否必备 |
-| --- | --- | --- | --- |
-| 1 | A headline (CV, Curriculum Vitae or Resume) | 标题行 | 必备 |
-| 2 | Personal information | 个人信息 | 必备 |
-| 3 | Short profile | 简短自述 | 必备 |
-| 4 | Education | 教育经历 | 必备 |
-| 5 | Work experience | 工作经历 | 必备 |
-| 6 | Language skills | 语言能力 | 必备 |
-| 7 | IT skills | IT 技能 | 必备（对学生尤其重要） |
-| 8 | Projects (if you have some) | 项目 | 有则写 |
-| 9 | Positions of trust (if you have some) | 信任职务 | 有则写 |
-| 10 | Competence certificates (if you have some) | 能力证书 | 有则写 |
-| 11 | References (if you have some) | 推荐人 | 有则写 |
+投递芬兰语岗位时还需留意**本地化（而非直接机翻）**细节：章节对应改用 `KOULUTUS`（教育）、`TYÖKOKEMUS`（工作）、`TAIDOT`（技能）、`KIELITAITO`（语言）、`SUOSITTELIJAT`（推荐人），等级改用芬兰职场习惯词 `Äidinkieli / Erinomainen / Hyvä / Perusteet`，同样附有勿填学校邮箱警示（*Ei LUT/LAB s-posti!*）。
 
-注意顺序：教育经历排在 work experience 之前。对在读学生这是合理的——你当前的身份是学生，教育就是你最相关的“经历”。等你有了全职工作，再把工作经历提前。
+<figure class="diagram">
+<svg viewBox="0 0 680 215" width="100%" role="img" aria-label="10秒规则与 ATS 单栏兼容版 CV 视觉排版及要点 STAR/动作公式架构">
+  <rect x="8" y="8" width="664" height="199" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+  <text x="24" y="34" font-size="13" font-weight="700" fill="var(--ink)">ATS 兼容型学生 CV 双检架构：10 秒黄金第一屏 + 强动词要点句公式</text>
+  <rect x="24" y="52" width="298" height="114" rx="7" fill="var(--surface-alt)" stroke="var(--line)"/>
+  <text x="173" y="72" font-size="12" font-weight="700" text-anchor="middle" fill="var(--accent)">单栏版式解剖（1–2 页 / ≥9–10 pt）</text>
+  <text x="36" y="92" font-size="11" fill="var(--ink)">[顶部] 姓名 + 岗位头衔 + 个人邮箱 + GitHub</text>
+  <text x="36" y="110" font-size="11" fill="var(--ink)">[摘要] 3–4 句 Profile（含暑期可到岗时间）</text>
+  <text x="36" y="128" font-size="11" fill="var(--ink)">[主干] Education(在读居前) → Projects / Exp</text>
+  <text x="36" y="146" font-size="11" fill="var(--ink)">[底部] IT/Language 统一等级表 + 证书/推荐</text>
+  <text x="173" y="160" font-size="9" text-anchor="middle" fill="var(--bad)">✗ 禁多栏、文本框、技能星级图、学校邮箱</text>
+  <rect x="338" y="52" width="318" height="114" rx="7" fill="var(--accent-soft)" stroke="var(--accent)"/>
+  <text x="497" y="72" font-size="12" font-weight="700" text-anchor="middle" fill="var(--accent)">经历与项目提炼公式（替代平庸自述）</text>
+  <text x="350" y="94" font-size="11" font-weight="600" fill="var(--ink)">强动词开头 + 技术栈 + 对象规模 + 量化结果</text>
+  <text x="350" y="113" font-size="10" fill="var(--bad)">弱：Worked on a team project using Python.</text>
+  <text x="350" y="131" font-size="10" fill="var(--ok)">强：Built a subtitle tool (Python, FastAPI) in</text>
+  <text x="362" y="146" font-size="10" fill="var(--ok)">a 4-person team; exported SRT &amp; Anki decks.</text>
+  <text x="497" y="160" font-size="9" text-anchor="middle" fill="var(--accent)">配合 STAR 法则压缩，让每条经历都可被面试官追问</text>
+  <rect x="24" y="176" width="632" height="22" rx="4" fill="var(--warn-soft)" stroke="var(--warn)"/>
+  <text x="340" y="191" font-size="11" font-weight="600" text-anchor="middle" fill="var(--warn)">交稿前必测：10 秒扫读能否抓准专业与三大工具？PDF 复制到记事本后结构文字是否完整不乱码？</text>
+</svg>
+<figcaption>图 1：兼顾招聘官 10 秒速读第一屏设计与 ATS 机器纯文本解析兼容性的学生 CV 蓝图</figcaption>
+</figure>
 
-## 三、九条格式硬要求
+<details class="deep-dive" markdown="1">
+<summary>深水解析：无实习经历的大一双学位新生如何靠“自驱作品集 + 明确档期”突围</summary>
 
-作业说明的第二份清单是“你的 CV 还必须满足这些要求”，每一条都可以直接当检查项：
+查看课程匿名高分大一新生真实简历范例可以看到“零公司经历”破局的四大法宝：**① 明确写死可工作时段**（在联系栏直写 `Part-time during term, full-time summer 2027` 极大减少招聘官筛人顾虑）；**② 在工作经历处坦诚交代实战来源**（明确标示虽无正式雇佣头衔，但具备独立开源 Python 工具、本地 LLM 部署及企业黑客松实战）；**③ 用具体课程名与自研项目支撑技术栈**（将数据结构、数字逻辑、UML 建模与 GitHub 可验证代码链接并列）；**④ 用定量证书锚定语言门槛**（如英语标出 IELTS 6.0、芬兰语标明 A1 Basics），整页饱满有力却不越过 1–2 页红线。
 
-1. **10 秒规则**：CV 必须清晰到能在 10 秒内被读懂。
-2. **标准长度 1–2 页**。
-3. 设计清晰、小标题可理解，**标题要一眼能找到**。
-4. 字体易读，**字号不小于 9–10**。
-5. 用**要点句（bullet points）或结构化句子**：关键信息在长段落里最容易丢失。
-6. 全文**一致**：时间段写法统一（如 4/2021），技能等级写法统一（如 “Chinese – native”“MATLAB – excellent”）。
-7. 按**与岗位的匹配度**组织章节，最相关的技能与经历要最先跳出来。
-8. 考虑**申请人跟踪系统（ATS）与 CV 机器人**：一些在线投递会先被程序扫描，所以格式要简单，并放入与岗位相关的关键词。
-9. 检查拼写与语法。
+</details>
 
-> **10 秒规则不是修辞**：招聘方通常先扫三个位置：标题行与姓名、最近一段教育/工作、技能关键词。如果你的小标题不显眼、时间写成三种格式、技能只写“熟悉”，10 秒就什么都读不到。
-
-## 四、LUT 样板逐块拆解（FYC CV, EN）
-
-这份样板的价值在于：它把每一条抽象要求变成了具体写法，甚至把“不要写什么”也标在了版面上。
-
-### 4.1 抬头与联系方式
-
-版面顶部是 **NAME** 与 **TITLE**（姓名与职业称号），右侧是联系方式：电话（+358…）、邮箱、LinkedIn、作品集或其他必要链接。样板在邮箱旁直接标注 **“Email: Not LUT or LAB address!”**——求职用个人邮箱，不用学校邮箱；LinkedIn 要写**个性化地址**，而不是系统生成的一串数字。
-
-### 4.2 PROFILE（简短自述）
-
-样板原文：“I am a result-oriented soon-to-graduate M.Sc. (Tech.) who is focused on environmental development projects. I work with a prompt and professional approach both at the customer interface and within the team. If you want to know me better, watch my brief video introduction Here [hyperlink].”
-
-四句话的结构值得照抄：**身份 + 方向**（即将毕业的理工硕士，聚焦环境发展项目）→ **工作方式**（在客户界面与团队内部都迅速、专业）→ **行动召唤**（想看更多可看短视频介绍）。没有形容词堆砌，每句都能被追问。
-
-### 4.3 EDUCATION（教育经历）
-
-样板给两段：硕士在前——Master of Science (Technology)，Major: Chemical Engineering，Master’s programme: Biorefineries，Minor: Environmental Technology，**50/120 ECTS**，LUT，8/2020–；学士在后——Bachelor of Engineering，Degree program: Sustainable Solutions Engineering，Thesis: Development of an environmental system for Xxx，LAB University of Applied Sciences，8/2016–5/2020。
-
-旁边的注记是整页最重要的一句方法论：**“Additional education if it’s relevant for the position. Mainly the highest degree and the latest, on-going education are enough.”**——只写与岗位相关的教育；通常最高学位与最近/在读的教育就够了。
-
-### 4.4 WORK EXPERIENCE（工作经历）
-
-样板用三段结构：**Title**（职称）→ **Job description** 要点 → **Company | 时间**。示例是 Senior Data Analyst：收集并分析循环经济数据（在专用软件与客户界面中）；排查软件问题；在一个需要强案例能力与任务导向的团队型单元中工作。版面上还有一句提醒：**“Remember transferable skills!”**——别忘了可迁移技能，不要只写技术。
-
-数量规则：**每份申请写 3–5 段最相关的工作经历**。其余可以放进 “More experience”：实习或其他无薪经历（如 work try-out）；与专业不直接相关的工作——**“all work experience is important if you don’t have enough experience in your own field yet!”**
-
-### 4.5 SKILLS / IT SKILLS / LANGUAGE SKILLS
-
-SKILLS 列的是软技能：Problem solving、Organizational skills、Design thinking、User research and training、Self-motivation、Sustainable development mindset。IT SKILLS 用“工具 + 等级”两列：O365 Excellent、C++ Excellent、MathLab Basics、Apotti Good、Social media Intermediate（FB, Twitter, vlogs）。LANGUAGE SKILLS 同样两列：Finnish Native、English Working proficiency、Swedish Basics。
-
-注记说明用法：只放对目标岗位必要的技能，需要时加第二页。等级词要统一——样板用 Excellent / Good / Intermediate / Basics 四档，全文不混用“熟练/精通/了解”。
-
-### 4.6 证书、职务、爱好、项目与其他
-
-样板把五类内容合并成一个标题：**CERTIFICATES / POSITIONS OF TRUST / HOBBIES / PROJECTS / OTHER**。这是一个实用设计：内容少的类别不必各自占一个标题，避免版面被切碎。
-
-### 4.7 REFERENCES（推荐人）
-
-两种写法任选：**“References available upon request”**，或列出 Name / Title 并注明 “Contact information upon request”。不要未经同意把别人的手机号写上去。
-
-## 五、芬兰文版：不是翻译，是本地化
-
-FYC CV (FI) 与英文版结构一一对应，但用词按芬兰招聘习惯改写：TYÖKOKEMUS（工作经历）、KOULUTUS（教育）、SUOSITTELIJAT（推荐人）、TAIDOT（技能）、KIELITAITO（语言能力）、SERTIFIKAATIT / HARRASTUKSET / LUOTTAMUSTOIMET / PROJEKTIT / MUU。
-
-几个细节值得注意：邮箱标注为 **“Ei LUT/LAB s-posti!”**（不要用 LUT/LAB 邮箱）；技能等级用 **Erinomainen**（优秀）、**Hyvä**（良好）、**Perusteet**（基础）；语言用 **Äidinkieli**（母语）；工作经历旁提醒 **“Muista myös yleiset taidot, ei vain tekninen osaaminen!”**（也要记住通用技能，不只是技术能力）。
-
-结论：投芬兰语岗位就用芬兰语版本，并且用本地等级词；不要用英文版直接机翻，等级词与章节名会显得不专业。
-
-| 英文 | 芬兰文 | 说明 |
-| --- | --- | --- |
-| Work experience | TYÖKOKEMUS | 工作经历 |
-| Education | KOULUTUS | 教育 |
-| Skills | TAIDOT | 技能 |
-| Language skills | KIELITAITO | 语言能力 |
-| References | SUOSITTELIJAT | 推荐人 |
-| Native | Äidinkieli | 母语 |
-| Excellent / Good / Basics | Erinomainen / Hyvä / Perusteet | 技能等级 |
-
-## 六、一份真实的学生 CV：没有工作经验怎么写
-
-Zishuo Wang 的 CV 是本课程的真实样例（版式注明取自本课程的模板）。它的最大价值是回答“没有正式工作经历怎么办”。
-
-抬头与联系方式：姓名 + “SOFTWARE ENGINEERING STUDENT”；电话、学校邮箱、地点 Lahti、国籍、出生日期、GitHub、可工作时间（**“Part-time during term, full-time summer 2027”**）。这一行“可用时间”对招实习生的人非常有用，很多学生 CV 会漏。
-
-PROFILE 用四句交代身份与目标：LUT 双学位项目（与河北工业大学合作）软件工程一年级学生；会写 Python 工具与网页原型、部署本地 LLM、使用开源工具；**正在找第一份 trainee 或实习岗位**。
-
-SKILLS 是软技能（问题解决、团队协作、快速自学、调试排错、技术写作、敏捷与迭代思维）；IT SKILLS 用“工具 + 等级”（Python Proficient、Git/GitHub Proficient、UML 2.0 Good、MS Office Good、HTML/CSS/JS Good、TypeScript/React Good、Docker Good、C/C++ Basics、Linux/Bash Basics、Nuclei/Fofa Basics）；LANGUAGE SKILLS 用“语言 + 等级”（Chinese Native、English (IELTS 6.0) Working proficiency、Finnish (A1) Basics）。
-
-WORK EXPERIENCE 一栏没有空白，也没有编造：**“No formal work or internship experience to date. Practical experience comes from my own Python and open-source projects, local LLM deployment work and the LUT Energy Hackathon 2026.”** 这句话把“没有”转成了“有，只是来自别处”。
-
-EDUCATION 写学士（BSc Tech，LUT Lahti，09/2026–expected 2030），下面用一行写专业与双学位项目编号（ST251），再用一行列课程（Programming、Data Structures and Algorithms、Software Engineering、Discrete Mathematics、UML 2.0 Modelling、Digital Logic）；高中一段写 09/2023–06/2026 与高考（Gaokao, Hebei, 2026）。
-
-PROJECTS 是整页的核心：每个项目一行标题 + 技术栈 + 一到两句“做了什么、能干什么”。例如 Lecture Translator（Python、FastAPI、Docker、Ollama）做讲座实时双语字幕，支持课程会话、术语表翻译，可导出 Markdown、Word、SRT 与 Anki；LUT Timetable（TypeScript、React、Electron、Capacitor）做 LUT 与 LAB 学生的时间表应用，自动同步 SISU 与 TimeEdit、处理冲突、按课程上色、支持筛选与上课提醒。
-
-最后是 COMPETITIONS（Energy Hackathon 2026，为 Kempower 做技术与市场调研并做出可运行原型）、CERTIFICATES / POSITIONS OF TRUST / HOBBIES（IELTS 6.0；短视频比赛一等奖；团校与团活动；爱好 Python 脚本、本地 AI 模型部署、游戏模组、AI 图像与视频生成），以及 REFERENCES（代码作品集 GitHub；并注明 CV 版式来自本课程模板）。
-
-> **无经验者的可用素材**：课程项目、开源仓库、黑客松、竞赛、志愿与社团职务、 freelance 小活、以及“自己搭过的东西”。关键不是头衔，而是可验证的产出（仓库链接、演示、文档）。
-
-## 七、把“做过”写成“能证明能力”
-
-样板与真实 CV 的共同写法是：**动作动词开头 + 技术/方法 + 对象 + 结果或规模**。对比一下：
-
-| 弱写法 | 强写法 | 差别 |
-| --- | --- | --- |
-| Worked on a course project | Built a Python CLI that converts lecture audio to bilingual subtitles (Whisper + FastAPI), exported to SRT and Anki | 有技术、有对象、有产出 |
-| Good at teamwork | Coordinated a 5-person team in a 6-week course project; ran weekly 15-minute status meetings and kept a Trello backlog | 有规模、有方法、可核验 |
-| Used AI in studies | Used Copilot as a code reviewer for 4 assignments; wrote the Declaration of AI usage for each submission | 符合本课程的 AI 规则，且能证明判断力 |
-
-对没有量化结果的项目，用“规模、复杂度、约束”代替数字：几人团队、几周、多少行/多少个接口、支持哪些平台、处理了哪些边界情况。
-
-## 八、ATS 与投递：格式上的隐形门槛
-
-作业说明专门提醒 ATS 与 CV 机器人：一些在线投递会先被程序扫描，所以要**保持格式简单**，并**放入与岗位相关的关键词**。可操作的规则是：
-
-- 用单栏版式，不用分栏、表格套表格、文本框
-- 章节标题用常规写法（Education / Work experience），不用图形化标题
-- 技能写成标准工具名（Python、Docker、Figma），不用自造缩写
-- 时间统一写成 09/2026 – 06/2030 或 9/2026–6/2030，全文一致
-- 导出为 PDF，文件名写“姓_名_CV.pdf”，不要用 “final_v3”
-- 提交前用纯文本方式打开一次，检查是否还能读出章节与关键词
-
-### 九、常见失分点
-
-按作业说明与两份样板反推，最容易失分的地方是：没有标题行（读者不知道这是什么文件）；用学校邮箱；小标题不显眼；用长段落代替要点；时间格式三种混用；技能等级只写“熟悉”；写了 3 页；放了一堆与岗位无关的经历；拼写与语法错误；以及把 PDF 交成了 Word 或图片。
-
-> **作业 3 的两个硬指标**：10 月底截止、以 PDF 上传。内容上必须覆盖 11 个部分中的必备项，并满足 1–2 页、字号 ≥9–10、10 秒可读。
-
-> **用 STAR 法写 CV 里的经历条目**：CV 每条经历都可以用 STAR 压缩：**S**ituation 场景、**T**ask 任务、**A**ction 你做的动作、**R**esult 可量化的结果。对比：*«负责社团宣传»*（弱）vs *«Led a 4-person team to redesign the club website; visits grew 40% in 3 months»*（强）。动词开头用强动词（led, built, organized, automated），数字优先于形容词。芬兰雇主的 CV 惯例是 1–2 页、无照片。
-
-### 典型例题与解析
+## 3. 要点句重构演练与交稿前双检清单
 
 <div class="worked-example" markdown="1">
-<div class="example-label">例 1 从零做出一页 CV 的六步</div>
+<div class="example-label">例题 · 对一份学生技术简历执行“10 秒规则 + ATS 纯文本”双检与精简</div>
 
-**第 1 步：收集素材（30 分钟）。**列出教育（学校、专业、起止、学分、论文题目）、工作与实习（公司、职称、起止、三件做过的事）、项目（技术栈、产出、链接）、技能（工具 + 等级）、语言（等级或考试分数）、证书、职务、爱好。
-
-**第 2 步：选版式（10 分钟）。**用单栏、标题清晰、字号 ≥9–10 的模板；不要用双栏或图形化时间轴。
-
-**第 3 步：写 profile（15 分钟）。**四句：身份与方向 / 你擅长什么 / 一个证据 / 行动召唤或可用时间。
-
-**第 4 步：按“教育 → 经历 → 项目 → 技能 → 语言 → 其他”填。**每段经历写 2–4 条要点，动词开头，带技术或方法。
-
-**第 5 步：统一格式。**所有时间用同一种写法；技能等级只用四档词；章节标题大小一致。
-
-**第 6 步：自检与导出。**用 10 秒规则看一遍（能否立刻找到姓名、最近教育、三项关键技能）；检查拼写；导出 PDF 并命名。
+1. **ATS 剥离验证**：将导出的 `Firstname_Lastname_CV.pdf` 全选复制粘贴到纯文本记事本。若发现教育和工作板块顺序乱跳或技能词消失，立即删除图形时间轴与隐形表格嵌套，改用标准单栏段落流重写。
+2. **10 秒与关键词校准**：把纸面或屏幕展示给不了解你项目的同学 10 秒后收起，检验对方能否立刻答出“主修专业、最近核心项目、最强的 3 个技术工具”以及可实习时段。若不能，精简次要校园琐事并把最匹配目标岗位的 **3–5 段**经历与关键技术栈（Python/TypeScript/Docker/Test Automation 等）顶到第一页上半屏。
 
 </div>
 
-<div class="worked-example" markdown="1">
-<div class="example-label">例 2 把“课程项目”改写成能过 10 秒规则的要点句</div>
+### CV 作业提交前七项核对清单
 
-原始素材：软件工程课小组项目，做了一个图书借阅系统的后端，用了 Spring Boot 和 MySQL，写了接口文档，最后演示。
-
-**改写：**“Built the REST backend of a library-loan system in a 5-person course team (Spring Boot, MySQL); designed 12 endpoints, wrote the OpenAPI documentation, and demoed the working flow in the final review.”
-
-**拆解：**动作（Built）＋对象（REST backend of a library-loan system）＋规模（5-person team、12 endpoints）＋技术（Spring Boot, MySQL）＋结果（documentation, working demo）。
-
-**再压缩到一行（CV 用）：**“Library-loan backend — Spring Boot, MySQL; 12 REST endpoints, OpenAPI docs, 5-person team.”每个词都能被追问，没有形容词。
-
-</div>
-
-<div class="worked-example" markdown="1">
-<div class="example-label">例 3 用 10 秒规则与 ATS 双检一份 CV</div>
-
-**10 秒测试：**把 CV 给一个不了解你的同学看 10 秒，然后合上，问他三个问题：这人学什么、最近在做什么、最擅长哪三个工具。三个都答对，说明层级与关键词有效。
-
-**ATS 测试：**把 PDF 另存为纯文本（或复制到记事本），检查章节标题是否还在、技能是否还能读成一行行文字、时间是否完整。若变成一堆碎片，说明用了文本框、分栏或图形化标题。
-
-**修正常见动作：**把图形化时间轴改成普通列表；把“技能”做成“工具 — 等级”的两列表；把邮箱从学校邮箱换成个人邮箱；把三页压到两页，删掉与岗位无关的早期经历。
-
-</div>
-
-<div class="worked-example" markdown="1">
-<div class="example-label">例 4 只有一段实习和三门课，怎么选“3–5 段最相关经历”？</div>
-
-先写目标岗位的三个关键词（例如“后端、测试、云”）。然后把所有素材逐条标注命中哪个关键词：实习（后端接口，命中 2 个）＞课程项目（测试自动化，命中 1 个）＞黑客松（云端部署，命中 1 个）＞社团财务（组织能力，命中 0 个）。
-
-按命中数排序，取前 3–5 段；命中 0 的放进 “Other” 或删掉。若总经历不足 3 段，就把项目拆成两段（如“后端”与“测试”各一段），并用课程作业补足。
-
-**判断标准：**招聘方读完前三分之一页，就应该知道你与这个岗位的匹配点在哪里。
-
-</div>
-
-### CV 完成清单
-
-- 标题行写明 CV / Curriculum Vitae / Resume
-- 个人信息含个人邮箱（非 LUT/LAB）、电话、地点、LinkedIn 个性化地址
-- profile 四句以内，含身份、方向、证据、可用时间
-- 教育按“最高 + 最近/在读”排列，含专业、项目、学分或论文题目
-- 工作/项目每段 2–4 条要点，动词开头，含技术或方法
-- 技能写成“工具 — 等级”，等级词全文统一
-- 时间格式全文统一（如 09/2026 – 06/2030）
-- 总长 1–2 页，字号不小于 9–10
-- 最相关的 3–5 段经历排在最前
-- 已用纯文本方式检查 ATS 可读性
-- 拼写与语法已检查（可用工具辅助，但需人工确认）
-- 导出为 PDF，文件名含姓名
-
-### 投递前 10 秒自测
-
-- 10 秒内能否说出“这人学什么专业”
-- 10 秒内能否说出“最近在做什么”
-- 10 秒内能否说出“最擅长哪三个工具”
-- 标题与小标题是否一眼可见
-- 第一屏是否出现与岗位相关的关键词
+- [ ] **标题与合规邮箱**：顶部显眼标明 `CV`，使用**非 LUT/LAB** 的稳定个人规范邮箱并附 GitHub / 个性化 LinkedIn
+- [ ] **教育前置于工作**：学生阶段将 Education（含双学位项目、已修学分与核心课程）放在 Work Experience 之前
+- [ ] **1–2 页与字号达标**：全文压缩在 1–2 页内，正文字号 ≥ 9–10 pt，日期形式与四档技能等级词全程严格一致
+- [ ] **强动词要点句**：所有项目与经历采用 `动作 + 技术 + 规模 + 结果` 要点句，完全清除无依据空泛形容词
+- [ ] **ATS 纯单栏可解析**：零双栏嵌套、零文本框、零星级图形条，已通过复制进纯文本编辑器验证字序完美可读
+- [ ] **无误导出规范命名**：人工核实拼写与语法零失误，以 `Firstname_Lastname_CV.pdf` 单文件 PDF 按 10 月底截止要求提交

@@ -1,396 +1,230 @@
 ---
-id: 33295/t9-perhe
-course_id: '33295'
-slug: t9-perhe
-chapter: 第 3 章 否定、学习与家庭
+id: "33295/t9-perhe"
+course_id: "33295"
+slug: "t9-perhe"
+chapter: "第 3 章 否定、学习与家庭"
 order: 8
-archetype: language
-quality: migrated
-title: Tunti 9 · 家庭、朋友与「有」结构
-subtitle: Family, Friends and Possession
-tldr: 第九讲的主题是“人”：家人、朋友、婚恋状态，以及一个全新的语法结构——用 adessiivi 表示“有”
+archetype: "language"
+quality: "handcrafted"
+title: "Tunti 9 · 家庭、朋友与「有」结构"
+subtitle: "Family, Friends and Possession"
+tldr: "掌握家庭与婚恋词汇、adessiivi 拥有句型（Minulla on）、否定宾语部分格及复数与数字切换。"
 prerequisites:
-- 已掌握「芬兰语 1」前面章节核心内容
+  - "掌握 olla 现在时变位（on / ovat）及否定式 ei ole"
+  - "熟悉数词 ≥ 2 后名词用单数部分格（kaksi lasta）以及元音和谐规律"
 outcomes:
-- 说出 20 个以上的家庭与人际关系词，包括口语变体（mummi、kämppis、bestis）
-- 用 minulla / sinulla / hänellä / meillä / teillä / heillä + on 表达“有”
-- 用 Onko sinulla …? 提问并给出 On / Ei ole 的完整回答
-- 在问“有没有孩子/兄弟姐妹”时把宾语改成复数 partitive（lapsia、siskoja）
-- 说出五种 siviilisääty（naimisissa、naimaton、eronnut、leski、sinkku）并正确造句
+  - "熟练掌握 20 余个家庭成员、婚恋状态（siviilisääty）与朋友层级（kämppis, bestis）词汇"
+  - "无误使用 minulla / sinulla / hänellä / meillä / teillä / heillä + on 表达“有”与否定 ei ole"
+  - "准确分辨问句复数部分格（Onko sinulla lapsia?）与答句数字后单数部分格（kaksi lasta）"
+  - "流畅回答 TEKSTI 3（Viljalan perhe）九问及口试第 18–20 题家庭话题"
 exam_points:
-- tier: must
-  title: adessiivi 拥有句型六个人称；Onko sinulla …? 与 Ei ole；复
-  detail: adessiivi 拥有句型六个人称；Onko sinulla …? 与 Ei ole；复数 partitive（lapsia、siskoja、veljiä）；五种 siviilisääty；TEKSTI 3 的九问。
-- tier: warn
-  title: 易错 1
-  detail: 用 olla 代替“有”：Minä olen koira 意思完全变了。拥有必须用 adessiivi + on。
-- tier: warn
-  title: 易错 2
-  detail: 否定句漏 partitive：Minulla ei ole auto。凡是否定“有”，宾语都要 partitive。
-- tier: warn
-  title: 易错 3
-  detail: 问句与答句的 partitive 层级混用：问 lapsia（复数）、答 kaksi lasta（数字 + 单数）。写成 kaksi lapsia 是双重错误。
-- tier: warn
-  title: 进阶
-  detail: hänellä 与 heillä 是这一讲最容易写错的两个形：一个是前元音取 -llä，一个虽然只有中性元音 e 也取 -llä（heillä）。把这两个词单独抄十遍，比整表重背更有效。
+  - tier: "must"
+    title: "“有”的固定结构：拥有者在上格（-lla/-llä）+ 动词永远单数 on"
+    detail: "芬兰语没有动词 have，使用 **`minulla / sinulla / hänellä / meillä / teillä / heillä + on`**（或人名 `Ellillä on`）。**无论拥有者是复数还是被拥有物是复数（`Heillä on kaksoset.`），动词一律用单数 `on`（或否定 `ei ole`），绝不用 `ovat`**。"
+  - tier: "must"
+    title: "hänellä 与 heillä 须用前元音后缀 -llä"
+    detail: "`hän` 含前元音 `ä`，`he` 仅含中性元音 `e`，两者均属于前元音组：`hänellä`、`heillä`（口语 `sillä / niillä`）。绝不可写成 `*hänella` 或 `*heilla`。"
+  - tier: "must"
+    title: "问“有没有”用复数部分格（lapsia），答具体数量用数字 + 单数部分格（kaksi lasta）"
+    detail: "数量不确定时用复数部分格：`Onko sinulla lapsia / siskoja / veljiä?` 回答数量 ≥ 2 回到单数部分格：`Minulla on kaksi lasta / kaksi veljeä.`（`1` 个则用单数主格 `yksi lapsi / yksi veli`）。"
+  - tier: "must"
+    title: "否定“没有”时动词用 ei ole，被否定物必变部分格"
+    detail: "`Minulla ei ole autoa.`、`Ellillä ei ole veljeä.`、`Minulla ei ole lapsia.` 严禁写成 `*Minulla ei ole auto` 或 `*Minä olen koira`。"
+  - tier: "warn"
+    title: "婚恋词 naimisissa 固定为复数形式"
+    detail: "`naimisissa`（已婚）形态上是复数内格，切忌写成 `*naimisessa`；同样 `kaksoset`（双胞胎）只有复数。注意 `eronnut`（离婚）、`leski`（丧偶）、`naimaton`（未婚）、`sinkku`（单身）。"
 practice:
-- id: q1
-  prompt: 把“我有两个姐妹”写成芬兰语（注意数字后的格）。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: '`Minulla on kaksi siskoa.`（`sisko → siskoa`，数字 2 后用单数 partitive。）'
-- id: q2
-  prompt: 把 `Minulla on auto.` 改成否定句与一般疑问句。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: 否定：`Minulla ei ole autoa.`；疑问：`Onko sinulla auto?`（否定句宾语 partitive，问句宾语 nominative。）
-- id: q3
-  prompt: 填空：`Onko sinulla ______ (lapsi)?`；`Minulla on kaksi ______ (lapsi).`
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: '`lapsia`（复数 partitive，问不确定数量）；`lasta`（数字后的单数 partitive）。'
-- id: q4
-  prompt: 用 `hänellä` 造句：“她有一只猫和两只狗”。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: '`Hänellä on kissa ja kaksi koiraa.`（`koira → koiraa`；`kissa` 单数不加格，因为只有一个。）'
-- id: q5
-  prompt: 回答：`Oletko naimisissa?`（用“我离婚了”）
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: '`En, olen eronnut.`（课件原句；否定词用 en，因为问句主语是 sinä。）'
-- id: q6
-  prompt: 改错：`Minä on kaksi sisko. Hänella on koira.`
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: 两处：`Minulla on kaksi siskoa.`（拥有者用 adessiivi，数字后 partitive）；`Hänellä on koira.`（`hänellä` 拼写与 -llä）。
+  - id: "q1"
+    prompt: "完成以下拥有句型六人称替换，并译为中文：“我 / 你 / 他 / 我们 / 你们 / 他们 有一只狗（`koira`）和两个孩子（`lapsi`）。”"
+    hint: "记住 `hänellä` 和 `heillä` 用 `-llä`；即使有两个孩子，动词仍然只能用 `on`；“两个孩子”用单数部分格。"
+    answer: "`Minulla / Sinulla / Hänellä / Meillä / Teillä / Heillä on koira ja kaksi lasta.`（所有六个句子都用 `on`，绝不能写 `ovat`）。"
+  - id: "q2"
+    prompt: "将 `Minulla on auto ja veli.` 改为：(1) 否定句“我没有车也没有兄弟”；(2) 对他人的肯定疑问句“你有车和兄弟吗？”"
+    hint: "否定句中 `ei ole` 后的 `auto` 和 `veli` 都要变为单数部分格（`veli → velje- + -ä`）；肯定一般疑问句保持主格。"
+    answer: "(1) 否定：`Minulla ei ole autoa eikä veljeä.`（或 `Minulla ei ole autoa ja Minulla ei ole veljeä.`）。(2) 疑问：`Onko sinulla auto ja veli?`"
+  - id: "q3"
+    prompt: "用 `lapsi` 的三种形态填空并说明各自语法依据：\n(1) `Onko sinulla ______?`  (2) `Minulla on yksi ______.`  (3) `Minulla on kaksi ______.`"
+    hint: "区分：不确定复数询问（复数部分格）、数量为 1（主格）、数量 ≥ 2（单数部分格）。"
+    answer: "(1) `lapsia`（不确定数量复数疑问，用复数部分格）；(2) `lapsi`（数量为 1，用主格）；(3) `lasta`（数词 ≥ 2，用单数部分格）。"
+  - id: "q4"
+    prompt: "根据对话情境回答：`— Oletko naimisissa?`（用“不是，我离婚了”）；`— Seurusteletteko te?`（用“不，我们只是朋友”）。"
+    hint: "注意 `eronnut` 的双写 `nn`，以及第二句答句中 `vain ystäviä` 使用复数部分格。"
+    answer: "`En, olen eronnut.`；`Ei. Me olemme vain ystäviä.`（对 `te` 问句的否定回答亦可用 `Emme. Me olemme vain ystäviä.`）。"
+  - id: "q5"
+    prompt: "改错并指出错误根源：`*Minä olen koira. Hänella ovat kaksi lapsia. Hän on naimisessa.`"
+    hint: "逐一检查：(1) “我有”的格与动词；(2) `hänellä` 拼写与 `on/ovat` 规则；(3) 数字后名词形态；(4) `naimisissa` 拼写。"
+    answer: "改正为 `Minulla on koira. Hänellä on kaksi lasta. Hän on naimisissa.` 错因：`Minä olen koira` 意为“我是一条狗”，必须用上格 `Minulla on`；`hänellä` 须用 `-llä` 且动词恒为单数 `on`；`kaksi` 后用单数部分格 `lasta`；`naimisissa` 固定为 `-issa`。"
 glossary:
-- en: perhe
-  zh: 家庭
-  note: Meillä on iso perhe.
-- en: vanhemmat
-  zh: 父母
-  note: Plural of vanhempi.
-- en: lapsi
-  zh: 孩子
-  note: Partitive lasta; plural partitive lapsia.
-- en: sisko
-  zh: 姐妹
-  note: Colloquial; formal sisar.
-- en: veli
-  zh: 兄弟
-  note: 兄弟
-- en: isovanhemmat
-  zh: 祖父母
-  note: 祖父母
-- en: lapsenlapsi
-  zh: 孙辈
-  note: Compound; inflects on the final part.
-- en: kaksoset
-  zh: 双胞胎
-  note: Plural only.
-- en: Minulla on
-  zh: 我有
-  note: Adessive + on.
-- en: Sinulla on
-  zh: 你有
-  note: 你有
-- en: Hänellä on
-  zh: 他/她有
-  note: Note the front-vowel -llä.
-- en: Onko sinulla…?
-  zh: 你有……吗？
-  note: 'Answer: On. / Ei ole.'
-- en: Minulla ei ole
-  zh: 我没有
-  note: Object then takes the partitive.
-- en: Kenellä on?
-  zh: 谁有？
-  note: Adessive of kuka.
-- en: lapsia
-  zh: 孩子们（复数部分格）
-  note: Indefinite plural object.
-- en: naimisissa
-  zh: 已婚
-  note: Plural inessive form.
-- en: eronnut
-  zh: 离婚的
-  note: Olen eronnut.
-- en: leski
-  zh: 丧偶的
-  note: Olen leski.
-- en: sinkku
-  zh: 单身
-  note: Olen sinkku.
-- en: kämppis
-  zh: 室友
-  note: Colloquial for kämppäkaveri.
+  - en: "perhe / vanhemmat"
+    zh: "家庭 / 父母"
+    note: "vanhemmat 仅作复数使用（isä + äiti）"
+  - en: "lapsi / lasta / lapsia"
+    zh: "孩子（主格 / 单部分格 / 复部分格）"
+    note: "yksi lapsi, kaksi lasta, Onko sinulla lapsia?"
+  - en: "sisko / veli"
+    zh: "姐妹 / 兄弟"
+    note: "复数部分格 siskoja / veljiä；单数部分格 siskoa / veljeä"
+  - en: "isoisä / isoäiti"
+    zh: "祖父(外祖父) / 祖母(外祖母)"
+    note: "口语常见 ukki / pappa / vaari 与 mummi / mummo"
+  - en: "lapsenlapsi"
+    zh: "孙辈"
+    note: "复合词，变格只在末成分 lapsi 上变化"
+  - en: "kaksoset"
+    zh: "双胞胎"
+    note: "仅作复数使用，搭配 Heillä on kaksoset."
+  - en: "Minulla on / Minulla ei ole"
+    zh: "我有 / 我没有"
+    note: "在上格（adessiivi）+ 单数 on / ei ole"
+  - en: "Hänellä / Heillä"
+    zh: "他(她)有…… / 他们有……"
+    note: "前元音与纯中性词均取 -llä，切忌写 -lla"
+  - en: "Kenellä on …?"
+    zh: "谁有……？"
+    note: "kuka 的上格，回答 Minulla on. / Annalla on."
+  - en: "siviilisääty"
+    zh: "婚姻状态"
+    note: "naimisissa（已婚）, naimaton（未婚）, eronnut（离婚）, leski（丧偶）, sinkku（单身）"
+  - en: "seurustella"
+    zh: "谈恋爱"
+    note: "否定回答常用 En, olen sinkku. 或 Ei. Me olemme vain ystäviä."
+  - en: "puoliso / avomies / avovaimo"
+    zh: "配偶 / 同居男伴 / 同居女伴"
+    note: "avoliitto 指未婚同居；已婚伴侣为 aviomies / vaimo"
+  - en: "kämppis / bestis"
+    zh: "室友 / 死党（口语）"
+    note: "分别对应书面复合词 kämppäkaveri 与 paras ystävä"
 sources:
-- file: 09_Tunti 8/5_PerheJaYstävät.pptx
-  pages: slide 1–3
-  note: 核心家庭词、祖父母、孙辈、兄弟姐妹与双胞胎
-- file: 09_Tunti 8/5_PerheJaYstävät.pptx
-  pages: slide 4
-  note: siviilisääty 与伴侣词（naimisissa、eronnut、leski、sinkku、avomies、puoliso）
-- file: 09_Tunti 8/5_PerheJaYstävät.pptx
-  pages: slide 5
-  note: 朋友层级词（tuttava、naapuri、kaveri、kämppis、bestis）
-- file: 09_Tunti 8/4_Kenellä on perus.pptx
-  pages: slide 1–4
-  note: Kenellä on / Kenellä ei ole / Onko sinulla 四句问答
-- file: 09_Tunti 8/3_TEKSTI 3 KYSY PARILTA.html
-  pages: 全篇
-  note: Viljala 一家的九个问题
-- file: 09_Tunti 8/1_KOTITEHTÄVÄ 7（Sanasto, Viljalan perhe.docx）
-  pages: 全篇
-  note: perhe、naimisissa、vaimo、aviomies、lapsi、lähellä、vanhemmat、äiti、isä、isoäiti、isoisä、kohta、lapsenlapsi、sisko 十四个词
-- file: （跳过）
-  pages: —
-  note: TEKSTI 3 课文正文未随抽取保留，仅保留九问与词汇表；slide 1–6 的人物插图（Papunet）未抽取
-- file: （拓展）
-  pages: —
-  note: 9.4 的“问用复数 partitive、答用数字 + 单数 partitive”是课件例句（lapsia / kaksi lasta）背后的规则化表述；9.3 的 Eikö sinulla ole…? 为按 8.5 规则补全
+  - file: "09_Tunti 8\\5_PerheJaYstävät.pptx"
+    pages: "slide 1–6"
+    note: "家庭核心词汇、祖辈/孙辈/兄妹称谓、婚姻状况 siviilisääty 与朋友层级词"
+  - file: "09_Tunti 8\\4_Kenellä on perus.pptx"
+    pages: "slide 1–4"
+    note: "Kenellä on? / Kenellä ei ole? / Onko sinulla? 拥有问答训练"
+  - file: "09_Tunti 8\\3_TEKSTI 3 KYSY PARILTA.html"
+    pages: "全文"
+    note: "Viljala 一家九个配对提问"
+  - file: "09_Tunti 8\\1_KOTITEHTÄVÄ 7 TEKSTI 3, sanasto (vocabulary)\\intro\\Sanasto, Viljalan perhe.docx"
+    pages: "全文"
+    note: "Viljalan perhe 14 个核心词汇（含 lähellä、kohta）"
+  - file: "15_Kokeet_Exams\\3_Finnish 1_2024.docx"
+    pages: "第 9、11 部分"
+    note: "家庭词汇配对（KUKA ON KUKA?）及阅读理解中家庭段落"
 ---
 
-### 9.1 家庭词汇：从核心到外围
+## 1. 家庭成员、婚姻状态与朋友层级词库
 
-| Suomi | 中文 | 备注 |
-| --- | --- | --- |
-| perhe | 家庭 | 核心词 |
-| äiti | 妈妈 |  |
-| isä | 爸爸 |  |
-| vanhemmat | 父母 | isä + äiti 的复数 |
-| lapsi | 孩子 | 复数 lapset |
-| poika | 儿子；男孩 | 也指“年轻男子” |
-| tyttö | 女儿；女孩 |  |
-| veli | 兄弟 |  |
-| sisko | 姐妹 |  |
-| isovanhemmat | 祖父母 |  |
-| isoisä | 祖父 | 口语 ukki / pappa / vaari |
-| isoäiti | 祖母 | 口语 mummi / mummo |
-| lapsenlapsi | 孙辈 | 复合词：lapsen + lapsi |
-| vauva | 婴儿 |  |
-| isosisko | 姐姐 | iso + sisko |
-| isoveli | 哥哥 |  |
-| pikkusisko | 妹妹 | pikku + sisko |
-| pikkuveli | 弟弟 |  |
-| kaksoset | 双胞胎 | 只有复数形式 |
+### 1.1 家庭核心词与长幼派生
 
-复合词的重音与变格都落在**最后一个成分**上：`lapsenlapsi` 变格时变 `lapsi` 部分（`lapsenlapsella` 在他孙辈身上）。这与第三讲复合词的元音和谐规则一致——看末成分。
+| 芬兰语 | 中文 | 口语或构词说明 | 芬兰语 | 中文 | 口语或构词说明 |
+|---|---|---|---|---|---|
+| `perhe` | 家庭 | `Meillä on iso perhe.` | `isoisä / isoäiti` | 祖父 / 祖母 | 口语 `ukki, pappa, vaari` / `mummi, mummo` |
+| `äiti / isä` | 妈妈 / 爸爸 | 合称复数 `vanhemmat`（父母） | `isovanhemmat` | 祖父母 | 复合词 |
+| `lapsi` | 孩子 | 复数 `lapset`；`vauva`（婴儿） | `lapsenlapsi` | 孙辈 | `lapsen + lapsi`（变格看末词根） |
+| `poika / tyttö` | 儿子(男孩) / 女儿(女孩) | `poika` 亦指年轻男子 | `isosisko / pikkusisko` | 姐姐 / 妹妹 | `iso-`（大）/ `pikku-`（小） |
+| `veli / sisko` | 兄弟 / 姐妹 | `kaksoset`（双胞胎，恒复数） | `isoveli / pikkuveli` | 哥哥 / 弟弟 | 复合词重音与格变化均在末成分 |
 
-英文表述：Finnish kinship terms are transparent compounds: *isosisko* = big sister, *pikkusisko* = little sister, *lapsenlapsi* = grandchild; inflection follows the final component.
+### 1.2 婚姻状态（Siviilisääty）与朋友层级
 
-### 9.2 “有”的句型：adessiivi + on
+| 婚恋/伴侣词汇 | 中文 | 例句与文法提示 | 朋友层级词汇 | 中文 | 语体说明 |
+|---|---|---|---|---|---|
+| `naimisissa` | 已婚 | `Oletko naimisissa?`（固定复数形） | `tuttava / tuttu` | 熟人 | `nettituttu`（网友） |
+| `naimaton / sinkku` | 未婚 / 单身 | `En, olen sinkku.` | `naapuri` | 邻居 | 中性标准词 |
+| `eronnut / leski` | 离婚 / 丧偶 | `En, olen eronnut / leski.` | `kaveri` | 伙伴/朋友 | 派生：`työkaveri`（同事）、`opiskelukaveri`（同学）、`treenikaveri`（健身伙伴） |
+| `seurustella` | 谈恋爱 | `Seurusteletteko te? — Ei. Me olemme vain ystäviä.` | `kämppäkaveri / kämppis` | 室友 | `kämppis` 为高频口语 |
+| `(avio)mies / vaimo` | 丈夫 / 妻子 | 同居伴侣：`avomies / avovaimo`；中性配偶：`puoliso` | `ystävä / bestis` | 挚友 / 死党 | `frendi`、`bestis`（`paras ystävä`）为口语 |
 
-芬兰语没有动词 have。**“某人有某物” = “在某人的身上/身边有某物”**：拥有者用 adessiivi（-lla/-llä），被拥有的东西用 nominative（若带复数或不可数不定指亦可按语法用主格复数/部分格），动词**永远用第三人称单数 `on`**（即便是复数被拥有物，也绝不用 `ovat`）。
+## 2. 「有」结构（Adessiivi + on）与拥有否定式
 
-| 人称 | adessiivi | 例句 | 中文 |
-| --- | --- | --- | --- |
-| minä | minulla | Minulla on koira. | 我有一条狗 |
-| sinä | sinulla | Sinulla on hyvä kämppis. | 你有个好室友 |
-| hän | hänellä | Hänellä on kaksi lasta. | 他/她有两个孩子 |
-| me | meillä | Meillä on iso perhe. | 我们家是个大家庭 |
-| te | teillä | Teillä on kaunis koti. | 你们有个漂亮的家 |
-| he | heillä | Heillä on kaksoset. | 他们有一对双胞胎 |
+芬兰语没有“have”这个动词，表达“某人拥有某物”采用**空间存在隐喻——“在某人身边/身上存在某物”**：**拥有者用在上格（`adessiivi`: `-lla / -llä`）**，**动词固定用第三人称单数 `on`**（**绝对不用 `ovat`**，即使拥有多个物品或双胞胎也只用 `on`！）。
 
-注意这一组与第三讲的 `minulla / sinulla / hänellä` 是同一套形式——当时用于 `Miten sinulla menee`，现在用于“有”。同一个格，两种功能：**表示“在某人的范围内”**。
+| 人称 / 名词 | 上格（`-lla / -llä`） | 肯定例句 | 否定例句（`ei ole` + 部分格） |
+|---|---|---|---|
+| `minä` | `minulla`（口语 `mulla`） | `Minulla on koira.` | `Minulla ei ole koiraa.` |
+| `sinä` | `sinulla`（口语 `sulla`） | `Sinulla on hyvä kämppis.` | `Sinulla ei ole autoa.` |
+| `hän` | **`hänellä`**（注意 `-llä`） | `Hänellä on kaksi lasta.` | `Hänellä ei ole lasta / lapsia.` |
+| `me` | `meillä` | `Meillä on iso perhe.` | `Meillä ei ole lemmikkiä.` |
+| `te` | `teillä` | `Teillä on kaunis koti.` | `Teillä ei ole kiirettä.` |
+| `he` | **`heillä`**（注意 `-llä`） | **`Heillä on kaksoset.`**（绝不用 `ovat`） | `Heillä ei ole lapsia.` |
+| 人名 `Elli / Anna` | `Ellillä / Annalla` | `Ellillä on veli.` | `Ellillä ei ole veljeä.` |
 
-英文表述：Possession is expressed with the adessive of the possessor plus *on/ovat*: *Minulla on koira* literally “at me is a dog”.
+<figure class="diagram">
+<svg viewBox="0 0 640 220" width="640" height="220" role="img" aria-label="芬兰语拥有句型结构与lapsi三态格位切换图">
+  <rect x="8" y="8" width="624" height="204" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+  <rect x="22" y="22" width="190" height="76" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="117" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent)">拥有者（-lla / -llä）</text>
+  <text x="117" y="66" text-anchor="middle" font-size="12" fill="var(--ink)">minulla · sinulla · hänellä</text>
+  <text x="117" y="84" text-anchor="middle" font-size="12" fill="var(--ink)">meillä · teillä · heillä</text>
+  <line x1="212" y1="60" x2="246" y2="60" stroke="var(--line-strong)" stroke-width="1.8"/>
+  <rect x="248" y="22" width="144" height="76" rx="6" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.5"/>
+  <text x="320" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="var(--warn)">动词恒为单数</text>
+  <text x="320" y="67" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">on / ei ole</text>
+  <text x="320" y="85" text-anchor="middle" font-size="11" fill="var(--muted)">绝不写 ovat</text>
+  <line x1="392" y1="60" x2="426" y2="60" stroke="var(--line-strong)" stroke-width="1.8"/>
+  <rect x="428" y="22" width="188" height="76" rx="6" fill="var(--surface-alt)" stroke="var(--line)" stroke-width="1.5"/>
+  <text x="522" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">被拥有物（格位切换）</text>
+  <text x="522" y="66" text-anchor="middle" font-size="12" fill="var(--ink)">肯定单数：koira / kaksoset</text>
+  <text x="522" y="84" text-anchor="middle" font-size="12" fill="var(--warn)">否定：autoa / veljeä</text>
+  <rect x="22" y="112" width="594" height="84" rx="6" fill="var(--surface-alt)" stroke="var(--line)" stroke-width="1.2"/>
+  <text x="320" y="135" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">高频考法：lapsi（孩子）在“有/没有”问答中的三态切换</text>
+  <text x="122" y="164" text-anchor="middle" font-size="12" font-weight="600" fill="var(--accent)">① 问有没有：lapsia（复数部分格）</text>
+  <text x="330" y="164" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">② 答 1 个：yksi lapsi（主格）</text>
+  <text x="524" y="164" text-anchor="middle" font-size="12" font-weight="600" fill="var(--warn)">③ 答 ≥2 个：kaksi lasta</text>
+  <text x="320" y="185" text-anchor="middle" font-size="11" fill="var(--muted)">同理：Onko sinulla siskoja / veljiä? → Minulla on kaksi siskoa / veljeä. · 否定：Ei ole lapsia.</text>
+</svg>
+<figcaption>图 1：adessiivi 拥有句型结构图及问/答/否定下的部分格层级切换</figcaption>
+</figure>
 
-> **不要说 minä on**：Minä on koira✗、Minä olen koira✗（后者意思变成“我是一条狗”）。必须用 adessiivi：Minulla on koira。
+## 3. 问「有没有」与「谁有」：复数部分格 vs 数字后单数部分格
 
-### 9.3 否定与提问：ei ole、Onko sinulla
+| 提问方式 | 问句例句 | 肯定回答 | 否定回答 |
+|---|---|---|---|
+| **问特定单数物品** | `Onko sinulla auto / kynä?` | `On. / Minulla on auto.` | `Ei ole. / Minulla ei ole autoa.` |
+| **问不定复数成员** | `Onko sinulla lapsia / siskoja?` | `On, minulla on kaksi lasta.` | `Ei ole. / Minulla ei ole lapsia.` |
+| **问谁拥有** | `Kenellä on kynä?` | `Minulla on. / Annalla on.` | `Kenellä ei ole autoa? → Minulla ei ole.` |
+| **否定确认问** | `Eikö sinulla ole veljeä?` | `On, minulla on yksi veli.` | `Ei ole. Minulla ei ole veljeä.` |
 
-| 句型 | 形式 | 例句 |
-| --- | --- | --- |
-| 肯定 | X:lla on … | Minulla on auto. |
-| 否定 | X:lla ei ole … | Minulla ei ole autoa. |
-| 一般疑问 | Onko X:lla …? | Onko sinulla auto? |
-| 疑问否定 | Eikö X:lla ole …? | Eikö sinulla ole autoa? |
+<details class="deep-dive" markdown="1">
+<summary>深水推导：为什么问“有没有孩子”用 lapsia，答“两个孩子”却变成 kaksi lasta</summary>
 
-注意否定的两处变化：否定词 `ei` 用第三人称单数形式（因为它跟随的是“有”这个存在，不是拥有者），且宾语变 partitive：`Minulla ei ole autoa.`（我没有车）。这与第七讲“否定句宾语用 partitive”是同一条规则。
+1. **未知存在的多元对象（复数部分格）**：用 `Onko sinulla lapsia?` 提问时，说话人不知道对方是 0 个、1 个还是多个孩子，“孩子”作为一个不确定的复数群组，必须使用复数词干 `lapsi-` 加复数部分格词尾 `-a` → **`lapsia`**（同理 `siskoja, veljiä, ystäviä`）。
+2. **给出具体数词 ≥ 2（回归单数部分格）**：一旦答句出现 `kaksi`（2）、`kolme`（3），数词已经接管了“复数计数”功能，因此芬兰语语法回到第 4 讲规则——数词后用**单数部分格**：`kaksi lasta`、`kaksi siskoa`、`kaksi veljeä`。把两者混拼写成 `*kaksi lapsia` 属于双重标记错误。
 
-`Onko sinulla …?` 的回答：肯定 `On.` 或 `Minulla on …`；否定 `Ei ole.` 或 `Minulla ei ole …`。
-
-> **必考**：口试第 19 题Onko sinulla äiti/isä/veli/sisko/mies/vaimo/lapsia?就是这一组句型，答案必须用Minulla on …或Minulla ei ole …，不能用Olen …。
-
-### 9.4 复数 partitive：问“有没有孩子”
-
-当被问的东西是**不确定数量的复数**时，宾语用复数 partitive：
-
-| 问句 | 为什么用复数 partitive | 答句 |
-| --- | --- | --- |
-| Onko sinulla lapsia? | 孩子可能零个、一个或多个 | Minulla on kaksi lasta. / Ei ole. |
-| Onko sinulla siskoja? | 兄弟姐妹数量不确定 | Minulla on yksi sisko. |
-| Onko sinulla veljiä? | 同上 | Minulla on kaksi veljeä. |
-| Onko sinulla ystäviä Suomessa? | 朋友数量不确定 | Minulla on muutama ystävä. |
-
-注意答句：一旦给出**具体数字**，就回到“数字 + 单数 partitive”（第四讲规则）：`kaksi lasta`、`yksi sisko`。所以“问用复数 partitive、答用数字 + 单数 partitive”是本讲最实用的一条对照。
-
-英文表述：With an indefinite plural (“do you have children?”), the object stands in the plural partitive (*lapsia*); once a number is given, the singular partitive returns (*kaksi lasta*).
-
-> **一个词根三种形式**：lapsi（单数 nominative）→lasta（单数 partitive）→lapsia（复数 partitive）。三个形式都要会，因为三种句型各用一个。
-
-### 9.5 Kenellä on? 与 Kenellä ei ole?
-
-`Kenellä` 是 `kuka` 的 adessiivi（“在谁身上”），用来问“谁有”：
-
-| 问句 | 中文 | 答句 |
-| --- | --- | --- |
-| Kenellä on kynä? | 谁有笔？ | Minulla on. / Annalla on. |
-| Kenellä ei ole autoa? | 谁没有车？ | Minulla ei ole. |
-| Onko sinulla kynä? | 你有笔吗？ | On. / Ei ole. |
-
-课件 Tunti 8 的四张幻灯片就是这四句的轮流练习（Kenellä on? / Kenellä ei ole? / Onko sinulla?）。课堂上配合实物（笔、书、手机）做问答，是把“有”结构练成条件反射的最快办法。
-
-注意 `Kenellä on` 里的 `on` **永远不变**，既不随拥有者人数变，也不随被拥有物的单复数变：无论“他们有”还是被拥有物是复数（如双胞胎 `kaksoset`），一律用单数 **`on`**：`Heillä on kaksoset.`（绝不用 `ovat`）。
-
-### 9.6 婚恋状态：siviilisääty
-
-| Suomi | 中文 | 例句 |
-| --- | --- | --- |
-| naimisissa | 已婚 | Oletko naimisissa? — Kyllä, olen naimisissa. |
-| naimaton | 未婚 | Hän on naimaton. |
-| eronnut | 离婚 | En, olen eronnut. |
-| leski | 丧偶 | En, olen leski. |
-| sinkku | 单身 | En, olen sinkku. |
-
-相关动词与名词：
-
-| Suomi | 中文 | 说明 |
-| --- | --- | --- |
-| seurustella | 谈恋爱 | Seurusteletko? — En, olen sinkku. |
-| poikaystävä | 男朋友 |  |
-| miesystävä | 男朋友（更正式） |  |
-| tyttöystävä | 女朋友 |  |
-| naisystävä | 女朋友（更正式） |  |
-| avomies / avovaimo | 同居伴侣 | avoliitto = 同居 |
-| puoliso | 配偶 | 中性词，不限性别 |
-| (avio)mies | 丈夫 |  |
-| vaimo | 妻子 |  |
-
-课件还给了 `Seurusteletteko te?`（你们在谈恋爱吗）的答法：`Ei. Me olemme vain ystäviä.`（不，我们只是朋友）。注意 `vain`（只是）的位置在 `olemme` 之后。
-
-> **naimisissa 是复数形式**：naimisissa形态上是复数 inessive，但意思是单数的“已婚”。不能写成naimisessa。同理kaksoset只有复数。
-
-### 9.7 其他重要的人：朋友层级
-
-| Suomi | 中文 | 语体 |
-| --- | --- | --- |
-| tuttava / tuttu | 熟人 | 中性 |
-| nettituttu | 网友 | 中性 |
-| naapuri | 邻居 | 中性 |
-| kaveri | 朋友、伙伴 | 口语常用 |
-| työkaveri | 同事 |  |
-| opiskelukaveri | 同学 |  |
-| treenikaveri | 健身伙伴 |  |
-| kämppäkaveri / kämppis | 室友 | kämppis 更口语 |
-| ystävä / frendi | 朋友 | frendi 为口语借词 |
-| paras ystävä / bestis | 最好的朋友 | bestis 为口语 |
-
-这一组词体现了芬兰语构词的能产性：`-kaveri` 可以粘在 `työ`（工作）、`opiskelu`（学习）、`treeni`（训练）后面，表示“一起做某事的伙伴”。
-
-### 9.8 TEKSTI 3：Viljala 一家
-
-第九讲的课文讲 Elli Viljala 一家，课后题要求回答九个问题：
-
-| 问题 | 问的是 |
-| --- | --- |
-| Kuinka vanha Elli on? | Elli 的年龄 |
-| Kuka on Ellin mies? | Elli 的丈夫是谁 |
-| Kuinka vanha Ellin mies on? | 丈夫年龄 |
-| Montako lasta heillä on? | 有几个孩子 |
-| Mikä on lapsen nimi? | 孩子的名字 |
-| Missä Viljalat asuvat? | 一家住在哪里 |
-| Mikä on Ellin äidin nimi? | Elli 母亲的名字 |
-| Kuinka vanha Ellin isä on? | Elli 父亲的年龄 |
-| Onko Ellillä veli? | Elli 有没有兄弟 |
-
-这九个问题用到本讲全部结构：年龄（partitive）、`Ellin mies`（属格，第十讲）、`heillä on`（adessiivi 拥有）、`Ellillä`（人名 + adessive，“Elli 有”）。注意人名加格后缀：`Elli → Ellillä`、`Viljala → Viljalat`（复数，指一家人）。
-
-课文词汇表另外给了 `lähellä`（在附近）、`kohta`（马上、不久），这两个词在描述住址与时间时会用到。
-
-### 9.9 本讲错误清单
-
-- 用 `minä on` / `minä olen` 表示“我有”
-- `hänella` 拼写（应为 `hänellä`）
-- 否定句宾语漏 partitive：`Minulla ei ole auto` ✗
-- 问“有没有孩子”用单数：`Onko sinulla lapsi?`（问特定一个孩子时才这样说）
-- 回答数字后用复数 partitive：`kaksi lapsia` ✗（应为 `kaksi lasta`）
-- `naimisessa` ✗（应为 `naimisissa`）
-
-### 原版 PPT 图片（Perhe ja ystävät PPT）
-
-> **PPT 原图**：以上图片提取自PerheJaYstävät.pptx的内嵌媒体（已过滤主题装饰小图），文字要点在上方知识精讲中。
-
-### 原版 PPT 图片（Kenellä on… PPT）
-
-> **PPT 原图**：以上图片提取自Kenellä on perus.pptx的内嵌媒体（已过滤主题装饰小图），文字要点在上方知识精讲中。
-
-## 典型例题与解析
+</details>
 
 <div class="worked-example" markdown="1">
-<div class="example-label">例 1 把“我有”改遍六个人称</div>
+<div class="example-label">例题 · 拥有句型六种变换与口试第 18–20 题实战</div>
 
-**minä：**`Minulla on koira.`
+**场景**：回答考官关于家庭的三连问（口试第 18–20 题）：
 
-**sinä：**`Sinulla on koira.`
-
-**hän：**`Hänellä on koira.`（注意 -llä）
-
-**me：**`Meillä on koira.`
-
-**te：**`Teillä on koira.`
-
-**he：**`Heillä on koira.`
-
-**要点：**被拥有的东西不变格（`koira` 保持 nominative），变的只有拥有者。
+1. **`Millainen sinun perhe on?`** → `Minun perhe on pieni. Meillä on äiti, isä ja minä.`（使用形容词描述家庭规模，并用 `Meillä on ...` 列举成员）。
+2. **`Onko sinulla siskoja tai veljiä?`** → 若有 1 个姐姐和 2 个弟弟：`Minulla on yksi isosisko ja kaksi pikkuveljeä.`（`1` 用主格 `isosisko`，`2` 用单数部分格 `pikkuveljeä`）。若都没有：`Ei ole. Minulla ei ole siskoja eikä veljiä.`
+3. **`Mikä on hänen/heidän nimi/nimet?`** → 1 人用单数 `Hänen nimi on Maria.`；多人用复数 **`Heidän nimet ovat Pekka ja Matti.`**（注意此句主语是 `nimet`，不是拥有句型，所以系动词用复数 `ovat`）。
 
 </div>
 
+## 4. 课文 TEKSTI 3（Viljalan perhe）九问与语法串联
+
+课文围绕 Elli Viljala 一家的家庭关系、住址与成员情况展开，九个课后问答综合了属格、年龄部分格与人名上格：
+
 <div class="worked-example" markdown="1">
-<div class="example-label">例 2 问“有没有孩子”的完整对话</div>
+<div class="example-label">例题 · TEKSTI 3（Viljalan perhe）九大问句拆解与高频易错点</div>
 
-**问：**`Onko sinulla lapsia?`
-
-**答一（有）：**`Minulla on kaksi lasta.`
-
-**答二（没有）：**`Minulla ei ole lapsia.`
-
-**分析：**问句用复数 partitive `lapsia`；答句给出数字后用“数字 + 单数 partitive” `kaksi lasta`；否定句的宾语也保持复数 partitive `lapsia`。三种形式对应三种语义，不能混。
+| 课后问句 | 核心语法点 | 标准答句框架 |
+|---|---|---|
+| `Kuinka vanha Elli on?` | 数字后部分格 `vuotta` | `Elli on … vuotta.` |
+| `Kuka on Ellin mies?` / `Kuinka vanha Ellin mies on?` | 人名属格 `Ellin` | `Ellin mies on …` |
+| `Montako lasta heillä on?` / `Mikä on lapsen nimi?` | `heillä on` + 属格 `lapsen` | `Heillä on …` / `Lapsen nimi on …` |
+| `Missä Viljalat asuvat?` | 姓氏复数 `Viljalat`（一家人）+ `asuvat` | `He asuvat …-ssa/-lla.`（如 `lähellä` 附近） |
+| `Mikä on Ellin äidin nimi?` / `Kuinka vanha Ellin isä on?` | `äiti → äidin`（`t→d` 属格弱化） | `Ellin äidin nimi on …` |
+| `Onko Ellillä veli?` | 人名上格 `Ellillä`（双写 `l` + `-ä`） | `Kyllä, Ellillä on veli.` / `Ei, Ellillä ei ole veljeä.` |
 
 </div>
 
-<div class="worked-example" markdown="1">
-<div class="example-label">例 3 Kenellä on 的三种问法</div>
+## 5. 本讲错形清零与四步自查
 
-**1.** `Kenellä on kynä?`（谁有笔）→ `Minulla on.`
-
-**2.** `Kenellä ei ole autoa?`（谁没有车）→ `Minulla ei ole.`
-
-**3.** `Onko sinulla kynä?`（你有笔吗）→ `On.` / `Ei ole.`
-
-**分析：**`kenellä` 是“在谁身上”，问的是拥有者；`onko sinulla` 问的是“你身上有没有”。两句的宾语格不同：否定句 `autoa` 用 partitive，肯定问句 `kynä` 用 nominative。
-
-</div>
-
-<div class="worked-example" markdown="1">
-<div class="example-label">例 4 回答 TEKSTI 3 的“Onko Ellillä veli?”</div>
-
-**问题结构：**`Onko Ellillä veli?` = “Elli 有兄弟吗”。这里 `Ellillä` 是人名 + adessiivi（Elli → Ellillä，双写 l + ä）。
-
-**答句（有）：**`Kyllä, Ellillä on veli.`；**（没有）：**`Ei, Ellillä ei ole veljeä.`
-
-**注意：**否定句宾语 `veljeä` 是 partitive（veli → veljeä），因为否定语境。若有两个兄弟则答 `Ellillä on kaksi veljeä.`
-
-**迁移：**凡是“人名 + 有”，都按“人名 + lla/llä + on”处理：`Annalla on`、`Mikolla on`、`Liisalla on`。
-
-</div>
-
-## 说“我有”的三步
-
-1. 选对拥有者的 adessiivi（minulla / sinulla / hänellä / meillä / teillä / heillä）
-2. 加 `on`（无论被拥有物单数还是复数，动词一律用 `on`，不用 `ovat`）
-3. 若是否定或疑问，检查宾语格：否定 → partitive；问不确定复数 → 复数 partitive
-
-### 家庭话题自查清单
-
-- 人名加格后缀时是否双写（Elli → Ellillä、Anna → Annalla）
-- `hänellä` / `heillä` 是否用 -llä
-- 数字后的名词是否回到单数 partitive（kaksi lasta）
-- `naimisissa` 是否写成复数形式
-- 描述家庭时是否用 `Millainen … on?` 开头再答
+1. **用 `olla` 误译“有”**：`*Minä olen koira` 意思是“我是一条狗”，必须改用上格 **`Minulla on koira.`**。
+2. **用 `ovat` 搭配复数拥有物**：`*Heillä ovat kaksoset` ✗ / `*Minulla ovat kaksi lasta` ✗ → 拥有句型动词永远是单数 **`on`**。
+3. **`hänellä` / `heillä` 漏掉前元音 `ä`**：这两个代词末尾都是 **`-llä`**，绝不写 `-lla`。
+4. **“有没有”与“有几个”格位倒挂**：`*Onko sinulla lapsi?`（无特定语境问有没有孩子应写 `lapsia`）；`*Minulla on kaksi lapsia` ✗ → `kaksi lasta`。
+5. **交卷四步自查**：核对 `minulla/sinulla/hänellä/meillä/teillä/heillä` 拼写 → 确认动词永远为 `on / ei ole` → 核查否定宾语部分格（`autoa / veljeä / lapsia`）→ 检查 `naimisissa`（`-issa`）与人名加格规则（`Elli → Ellillä`）。

@@ -1,315 +1,209 @@
 ---
-id: 34583/supp-interview-task
-course_id: '34583'
-slug: supp-interview-task
-chapter: 第 4 章 场景应用、复习与作业
+id: "34583/supp-interview-task"
+course_id: "34583"
+slug: "supp-interview-task"
+chapter: "第 4 章 场景应用、复习与作业"
 order: 13
-archetype: language
-quality: migrated
-title: 补充 · 食物访谈作业（haastattelu ruoka）
-subtitle: Food Interview Assignment
-tldr: 第 9 讲讲「喜好、餐食与餐厅」，这一讲把配套的真实作业 FI2, haastattelu ruoka（食物访谈）拆开：它表面上只是「去问六个人三个问…
+archetype: "language"
+quality: "handcrafted"
+title: "补充 · 食物访谈作业（haastattelu ruoka）"
+subtitle: "Food Interview Assignment"
+tldr: "拆解 FI2 食物访谈作业：开场礼貌请求、syödä/juoda 过去时、餐食 -ksi 与六人汇报。"
 prerequisites:
-- 已掌握「芬兰语 2」前面章节核心内容
+  - "掌握第 8–10 讲食物词汇与部分格 vs 总格宾语规则"
+  - "熟悉第 11 讲餐食转变格（-ksi）与喜好出格（pitää/tykätä + -sta）"
 outcomes:
-- 用芬兰语完整走完一次访谈：开场、提问、追问、致谢
-- 正确说出「我今天早饭吃了……」并解释为什么用部分格
-- 把 aamiainen 变成 aamiaiseksi，说明 -ksi 的作用
-- 把六份回答汇总成一段口头或书面报告
-- 在访谈中听懂并记录人名、食物名与喜好表达
+  - "用标准礼貌开场句完成“问候—提问—记录—致谢”六人访谈全流程"
+  - "正确写出 syödä 与 juoda 的过去时肯定变位及 en + 过去分词否定形式"
+  - "准确运用 aamiaiseksi（-ksi）、部分格食物宾语及 lempiruoka 所有格后缀"
+  - "用 suurin osa 与数词短语（配第三人称单数动词）汇总并汇报访谈结果"
 exam_points:
-- tier: must
-  title: syödä / juoda 的过去时变位 aamiainen → aamiaiseksi（
-  detail: syödä / juoda 的过去时变位 aamiainen → aamiaiseksi（-ksi 变成格） 食物宾语的 partitive（puuroa、kahvia、leipää） 否定过去时 en + 过去分词 lempiruoka 的所有格写法
-- tier: warn
-  title: 现在时与过去时混用（söit vs syöt） 不可数名词误用主格（söin puuro）
-  detail: 现在时与过去时混用（söit vs syöt） 不可数名词误用主格（söin puuro） 否定句仍用 söin（应为 en syönyt） 数词短语配复数动词（应为单数） tykätä / pitää 后误用 partitive（应为 elative）
-- tier: warn
-  title: 进阶
-  detail: 能区分 syön omenan（吃一整个苹果）与 syön omenaa（吃苹果，一部分），并解释「部分格表示动作未完成或不指整个对象」——这是口试拿高分的关键。
+  - tier: "must"
+    title: "syödä / juoda 过去时肯定与否定结构（en + 过去分词）"
+    detail: "肯定：`söin, söit, söi, söimme, söitte, söivät` 与 `join, joit, joi, joimme, joitte, joivat`。否定过去时**绝不用 `en söin`**，必须用 **`en syönyt` / `ei juonut`**（`ei` 变位 + 过去分词 `-nut/-nyt`），宾语仍用部分格。"
+  - tier: "must"
+    title: "开场句语法锁链与餐食转变格 -ksi"
+    detail: "`Anteeksi, saanko kysyä kolme kysymystä? Tehtävä on minun suomen kurssille.`（`kolme` 后接部分格单数 `kysymystä`；`kurssille` 表目的用 `-lle`）。餐食固定用 `-ksi`：`aamiaiseksi, lounaaksi, päivälliseksi`。"
+  - tier: "must"
+    title: "食物宾语格判据：syön omenan（整颗）vs syön omenaa（部分）"
+    detail: "不可数或未吃完的早餐用部分格（`söin puuroa, join kahvia`）；完整吃完单个可数食物用总格 `-n`（`söin omenan`）。报告最喜欢的食物时用 `tykätä/pitää + -sta`（`Tykkään sushista`，勿用部分格）。"
+  - tier: "warn"
+    title: "汇总汇报主谓一致：数词短语与 suurin osa 配单数动词"
+    detail: "标准书面语中，`Suurin osa söi puuroa.` 与 `Kaksi ihmistä ei syönyt aamiaista.` 均使用**第三人称单数动词**（口语偶听复数 `eivät syöneet`，考试书面语一律用单数 `ei syönyt`）。"
 practice:
-- id: q1
-  prompt: 1. 变位：syödä 与 juoda 的过去时六个人称。
-  hint: 结合本讲核心定义与例题步骤逐步作答。
-  answer: '`söin, söit, söi, söimme, söitte, söivät`；`join, joit, joi, joimme, joitte, joivat`。'
-- id: q2
-  prompt: 2. 把 aamiainen、lounas、päivällinen 变成「作为……餐」的形式。
-  hint: 结合本讲核心定义与例题步骤逐步作答。
-  answer: '`aamiaiseksi, lounaaksi, päivälliseksi`；-nen 词尾变 -se-，其余加 -ksi。'
-- id: q3
-  prompt: 3. 翻译：今天早饭我喝了一杯咖啡，吃了一个苹果。
-  hint: 结合本讲核心定义与例题步骤逐步作答。
-  answer: '`Tänään minä join aamiaiseksi kahvia ja söin omenan.`咖啡不可数用 partitive，单个可数苹果用总格（属格型宾格 `-n`：`omenan`）。'
-- id: q4
-  prompt: 4. 否定改写：`Minä söin aamiaista.` → 否定句。
-  hint: 结合本讲核心定义与例题步骤逐步作答。
-  answer: '`Minä en syönyt aamiaista.`（en + 过去分词 syönyt，宾语仍 partitive）。'
-- id: q5
-  prompt: 5. 写一句汇报：三个人喜欢鱼，两个人喜欢肉，一个人喜欢沙拉。
-  hint: 结合本讲核心定义与例题步骤逐步作答。
-  answer: '`Kolme ihmistä pitää kalasta, kaksi lihasta ja yksi salaatista.`注意 pitää 要求 elative -sta/-stä。'
+  - id: "q1"
+    prompt: "写出 `syödä` 与 `juoda` 的过去时（`imperfekti`）肯定六人称变位，并写出两词在 `minä` 与 `he` 下的否定过去时。"
+    hint: "词干中双元音脱落首元音后加 `-i-`（`syö → söi`、`juo → joi`）；否定过去时固定为 `ei 变位 + 主动过去分词`（单数 `-nut/-nyt`，复数 `-neet`）。"
+    answer: "`syödä` 肯定：`söin, söit, söi, söimme, söitte, söivät`；否定：`en syönyt` / `eivät syöneet`。`juoda` 肯定：`join, joit, joi, joimme, joitte, joivat`；否定：`en juonut` / `eivät juoneet`。"
+  - id: "q2"
+    prompt: "将 `aamiainen, lounas, päivällinen` 变成“作为某餐”的 `-ksi` 形式，并翻译：“今天早饭我喝了咖啡，还吃了一个完整的苹果。”"
+    hint: "`-nen` 结尾名词先改 `-se-` 词干再加 `-ksi`；“咖啡”不可数，“一个完整的苹果”是总格宾语 `-n`。"
+    answer: "`aamiaiseksi, lounaaksi, päivälliseksi`。翻译：`Tänään söin aamiaiseksi omenan ja join kahvia.`（或 `Tänään join aamiaiseksi kahvia ja söin omenan.`）。"
+  - id: "q3"
+    prompt: "对比 `Syön omenan.` 与 `Syön omenaa.` 的语义差别，并把 `Minä söin aamiaista.` 改写为否定句。"
+    hint: "总格 `-n` 强调动作完成到终点，部分格 `-a` 表示未完成或仅吃一部分；否定过去时需改用过去分词。"
+    answer: "`Syön omenan` 表示把整颗苹果吃掉（结果完整）；`Syön omenaa` 表示正在吃苹果或只吃了一部分。否定改写：`Minä en syönyt aamiaista.`（宾语保持部分格）。"
+  - id: "q4"
+    prompt: "把六人访谈统计写成两句书面汇报：“大多数人早饭吃了粥或面包；两个人没吃早饭，三人喜欢鱼。”"
+    hint: "`suurin osa` 与 `kaksi / kolme ihmistä` 作主语时动词都用**第三人称单数**；`pitää` 后接出格 `-sta`。"
+    answer: "`Suurin osa söi aamiaiseksi puuroa tai leipää. Kaksi ihmistä ei syönyt aamiaista, ja kolme ihmistä pitää kalasta.`"
+  - id: "q5"
+    prompt: "逐句改错：(a) `Mitä sinä syöt tänään aamiaiseksi?`（问已经吃过的早饭） (b) `Minä söin puuro.` (c) `Minun lempiruoka on sushi.`（补正式后缀）"
+    hint: "检查已发生的早饭时态、不可数食物宾语格以及正式书面语名词所有格后缀。"
+    answer: "(a) `Mitä söit tänään aamiaiseksi?`（用过去时 `söit`）；(b) `Minä söin puuroa.`（`puuro` 不可数部分格）；(c) `Minun lempiruokani on sushi.`（或 `Lempiruokani on sushi.`）。"
 glossary:
-- en: haastattelu / interview
-  zh: 访谈
-  note: Haastattele kuutta ihmistä.
-- en: aamiainen / breakfast
-  zh: 早餐
-  note: aamiaiseksi（作为早饭）
-- en: lounas / lunch
-  zh: 午餐
-  note: lounaaksi
-- en: päivällinen / dinner
-  zh: 晚餐
-  note: päivälliseksi
-- en: lempiruoka / favourite food
-  zh: 最喜欢的食物
-  note: Minun lempiruokani on sushi.
-- en: syödä / to eat
-  zh: 吃
-  note: söin, söit, söi
-- en: juoda / to drink
-  zh: 喝
-  note: join, joit, joi
-- en: partitiivi / partitive
-  zh: 部分格
-  note: söin puuroa
-- en: translatiivi / translative
-  zh: 变成格
-  note: aamiaiseksi
-- en: kielto / negation
-  zh: 否定
-  note: en syönyt
-- en: tykätä / to like
-  zh: 喜欢
-  note: Tykkään sushista.
-- en: harrastus / hobby
-  zh: 爱好
-  note: Mitä sinä harrastat?
-- en: suurin osa / most
-  zh: 大多数
-  note: Suurin osa söi puuroa.
-- en: haastatella / to interview
-  zh: 访谈（动词）
-  note: Minä haastattelin kuusi ihmistä.
-- en: puhekieli / colloquial Finnish
-  zh: 口语
-  note: mun, sä, lemppari
-- en: tehtävä / assignment
-  zh: 作业
-  note: Tehtävä on minun kurssille.
+  - en: "haastattelu / haastatella"
+    zh: "访谈（名词 / 动词）"
+    note: "Haastattele kuutta ihmistä.（命令式 + 数词部分格）"
+  - en: "Anteeksi, saanko kysyä...?"
+    zh: "打扰一下，我可以问……吗？"
+    note: "kolme kysymystä（数字后部分格单数）"
+  - en: "Tehtävä on minun suomen kurssille."
+    zh: "作业是为我的芬兰语课准备的。"
+    note: "-lle 表示目的或受益对象"
+  - en: "syödä → söin / en syönyt"
+    zh: "吃（过去时肯定/否定）"
+    note: "否定过去时用 en + 过去分词 syönyt"
+  - en: "juoda → join / en juonut"
+    zh: "喝（过去时肯定/否定）"
+    note: "söit aamiaiseksi puuroa ja joit kahvia"
+  - en: "aamiainen → aamiaiseksi"
+    zh: "早餐 → 当作早饭"
+    note: "translatiivi -ksi（lounaaksi, päivälliseksi）"
+  - en: "lempiruoka / lempiruokani"
+    zh: "最喜欢的食物 / 我的最爱食物"
+    note: "口语可用 Mun lemppari on sushi."
+  - en: "syön omenan vs syön omenaa"
+    zh: "吃整颗苹果 vs 吃部分苹果"
+    note: "总格（完成）与部分格（未完/部分）经典对立"
+  - en: "suurin osa + 单数动词"
+    zh: "大多数（配单数谓语）"
+    note: "Suurin osa söi puuroa."
+  - en: "kaksi ihmistä ei syönyt"
+    zh: "两个人没吃（标准单数动词）"
+    note: "数词短语作主语在书面语配第三人称单数"
+  - en: "tykätä / pitää + -sta/-stä"
+    zh: "喜欢……（出格）"
+    note: "Tykkään sushista. / Pidän kalasta."
+  - en: "puuro / leipä / juusto / lohikeitto"
+    zh: "粥 / 面包 / 奶酪 / 三文鱼汤"
+    note: "访谈高频率早餐与最爱食物词"
 sources:
-- file: FI2, haastattelu ruoka.docx
-  pages: Tunti 9
-  note: 第 1–7 节：任务要求、三个问题、词汇与记录表
-- file: FI2, haastattelu harrastukset.docx
-  pages: Tunti 6
-  note: 第 9 节：同模板的爱好访谈对照
-- file: Haastattelun tulokset.html
-  pages: Tunti 6
-  note: 第 8 节：汇报结构与句型
-- file: 菜单与食物图片
-  pages: Tunti 9
-  note: 仅用于确认词汇范围，无可抽取文字
-- file: 练习空白表格
-  pages: Tunti 9
-  note: 记录表格式，不构成知识点
+  - file: "10_Tunti 9\\1_FI2, haastattelu ruoka.docx"
+    pages: "全文"
+    note: "食物访谈作业原指令、礼貌开场句、三问与六人记录表"
+  - file: "07_Tunti 6\\3_FI2, haastattelu harrastukset.docx & 4_Haastattelun tulokset.html"
+    pages: "全文"
+    note: "爱好访谈同构模板与结果汇总报告句型"
+  - file: "11_Tunti 10\\3_Ateriat ja allergiat.pdf"
+    pages: "p2"
+    note: "餐次词汇、-ksi 用法与饮食词汇范围"
 ---
 
-### 1. 作业原文与任务结构
+## 1. 作业指令原文与开场句逐词拆解
 
-原文只有四行，但每一行都含语法点：
+真实作业 `FI2, haastattelu ruoka` 要求采访六位同学并汇总结果，看似短短四行，实际一次性串联了**数词部分格、过去时、变成格与所有格**四大考点：
 
-`Haastattele kuutta ihmistä, käytä kysymyksiä alla.`（访谈六个人，使用下面的问题。）
+- **任务指令**：`Haastattele kuutta ihmistä, käytä kysymyksiä alla.`（`kuutta ihmistä` 为数字后部分格单数；`käytä kysymyksiä` 为命令式 + 部分格复数）。
+- **开场脚本**：`Anteeksi, saanko kysyä kolme kysymystä? Tehtävä on minun suomen kurssille.`
+  - `saanko kysyä`：`saada` 第一人称疑问式（我可以……吗？）+ 不定式原形。
+  - `kolme kysymystä`：数词 `3` 后接部分格单数（`kysymys → kysymystä`）。
+  - `minun suomen kurssille`：向格 `-lle` 表示“为这门课程而做”。
 
-`Aloita: ”Anteeksi, saanko kysyä kolme kysymystä? Tehtävä on minun suomen kurssille.”`
+| 三个必问问题 | 语法重心 | 标准答句模板 |
+|---|---|---|
+| 1. `Kuka sinä olet?` | 人称主格表语（不加部分格） | `Minä olen Anna.` / `Minä olen opiskelija.`（问名字：`Mikä sinun nimesi on?`） |
+| 2. `Mitä söit tänään aamiaiseksi?` | 过去时 `söit` + `-ksi` + 部分格 | `Minä söin puuroa ja join kahvia.` / `En syönyt aamiaista.` |
+| 3. `Mikä on sinun lempiruoka?` | `lempi-` 前缀 + 所有格后缀 `-ni` | `Minun lempiruokani on sushi.`（口语：`Mun lemppari on sushi.`） |
 
-`Kuka sinä olet? | Mitä söit tänään aamiaiseksi? | Mikä on sinun lempiruoka?`
+## 2. 问题二核心语法：syödä / juoda 过去时与部分格判据
 
-| 要求 | 含义 | 考察点 |
-| --- | --- | --- |
-| kuutta ihmistä | 六个人（partitive） | 数字后的名词用 partitive |
-| käytä kysymyksiä | 使用这些问题（partitive 复数） | käytä 是 käyttää 的命令式 |
-| kolme kysymystä | 三个问题 | 数字 + partitive 单数 |
-| Tehtävä on … kurssille | 作业是……课程的 | -lle 表示「为……而做」 |
+`Mitä söit tänään aamiaiseksi?` 是整份作业最核心的语法考察点，需要同时拿准三件事：
 
-### 2. 开场句逐词拆解
+1. **`syödä` 与 `juoda` 的过去时变位**：肯定形分别为 **`söin, söit, söi, söimme, söitte, söivät`** 与 **`join, joit, joi, joimme, joitte, joivat`**；**否定过去时**绝不可写 `en söin`，必须用 **`en syönyt` / `en juonut`**（`ei` 变位 + 过去分词 `-nyt/-nut`，复数 `eivät syöneet / juoneet`），且宾语仍保留部分格（`En syönyt aamiaista.`）。
+2. **餐次转变格 `-ksi`**：`aamiainen → aamiaiseksi`（`-nen` 变 `-se-` 加 `-ksi`）、`lounas → lounaaksi`、`päivällinen → päivälliseksi`。
+3. **食物宾语格（总格 vs 部分格）**：不可数或未指定完整数量的食物用部分格（`söin puuroa, leipää, juustoa` / `join kahvia, teetä, maitoa`）；完整吃完单个可数食物则用总格 `-n`（`syön omenan` 吃掉一颗苹果 vs `syön omenaa` 吃着苹果的一部分）。
 
-| 词/短语 | 原形 | 语法说明 |
-| --- | --- | --- |
-| Anteeksi | anteeksi | 对不起 / 打扰一下，固定词 |
-| saanko | saada（得到、可以） | 第一人称疑问式 -nko：saanko = 我可以……吗 |
-| kysyä | kysyä（问） | saada 后接动词原形（不定式） |
-| kolme | kolme（三） | 数词，后面名词用 partitive 单数 |
-| kysymystä | kysymys（问题） | partitive：kysymys → kysymystä |
-| Tehtävä | tehtävä（任务、作业） | 由 tehdä 派生的 -va 名词 |
-| on | olla | 系动词 |
-| minun | minä（属格） | 「我的」 |
-| suomen | suomi（属格） | suomen kurssi = 芬兰语课程 |
-| kurssille | kurssi（向格 -lle） | 为课程而做 → 用 -lle |
+<figure class="diagram">
+<svg viewBox="0 0 640 215" width="640" height="215" role="img" aria-label="食物访谈作业四步闭环与核心语法协同图">
+  <rect x="8" y="8" width="624" height="199" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+  <rect x="22" y="28" width="136" height="158" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="90" y="52" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent)">1. 礼貌开场</text>
+  <text x="90" y="78" text-anchor="middle" font-size="11.5" fill="var(--ink)">Anteeksi, saanko</text>
+  <text x="90" y="96" text-anchor="middle" font-size="11.5" fill="var(--ink)">kysyä 3 kysymystä?</text>
+  <text x="90" y="130" text-anchor="middle" font-size="11" fill="var(--muted)">• kolme kysymystä</text>
+  <text x="90" y="148" text-anchor="middle" font-size="11" fill="var(--muted)">• kurssille (-lle)</text>
+  <line x1="158" y1="107" x2="178" y2="107" stroke="var(--line-strong)" stroke-width="2"/>
+  <rect x="180" y="28" width="142" height="158" rx="6" fill="var(--surface-alt)" stroke="var(--line-strong)"/>
+  <text x="251" y="52" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">2. 三问与速记</text>
+  <text x="251" y="78" text-anchor="middle" font-size="11.5" fill="var(--ink)">• Kuka sinä olet?</text>
+  <text x="251" y="98" text-anchor="middle" font-size="11.5" fill="var(--ink)">• Mitä söit aamiaiseksi?</text>
+  <text x="251" y="118" text-anchor="middle" font-size="11.5" fill="var(--ink)">• Mikä lempiruoka?</text>
+  <text x="251" y="148" text-anchor="middle" font-size="11" fill="var(--muted)">速记关键词：puuroa,</text>
+  <text x="251" y="166" text-anchor="middle" font-size="11" fill="var(--muted)">lohikeitto, en syönyt</text>
+  <line x1="322" y1="107" x2="342" y2="107" stroke="var(--line-strong)" stroke-width="2"/>
+  <rect x="344" y="28" width="134" height="158" rx="6" fill="var(--warn-soft)" stroke="var(--warn)"/>
+  <text x="411" y="52" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--warn)">3. 核心格检查</text>
+  <text x="411" y="78" text-anchor="middle" font-size="11.5" fill="var(--ink)">• söin/join (过去时)</text>
+  <text x="411" y="98" text-anchor="middle" font-size="11.5" fill="var(--ink)">• en syönyt (否定)</text>
+  <text x="411" y="118" text-anchor="middle" font-size="11.5" fill="var(--ink)">• puuroa vs omenan</text>
+  <text x="411" y="148" text-anchor="middle" font-size="11" fill="var(--muted)">• Tykkään sushista</text>
+  <text x="411" y="166" text-anchor="middle" font-size="11" fill="var(--muted)">  (-sta 出格)</text>
+  <line x1="478" y1="107" x2="498" y2="107" stroke="var(--line-strong)" stroke-width="2"/>
+  <rect x="500" y="28" width="118" height="158" rx="6" fill="var(--surface-alt)" stroke="var(--accent)"/>
+  <text x="559" y="52" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent)">4. 结果汇报</text>
+  <text x="559" y="80" text-anchor="middle" font-size="11.5" fill="var(--ink)">Suurin osa söi...</text>
+  <text x="559" y="102" text-anchor="middle" font-size="11.5" fill="var(--ink)">Kaksi ihmistä</text>
+  <text x="559" y="120" text-anchor="middle" font-size="11.5" fill="var(--ink)">ei syönyt...</text>
+  <text x="559" y="152" text-anchor="middle" font-size="11" fill="var(--muted)">数词主语一律配</text>
+  <text x="559" y="168" text-anchor="middle" font-size="11" fill="var(--muted)">单数第三人称动词</text>
+</svg>
+<figcaption>图 1：FI2 食物访谈任务四步闭环——从礼貌开场、三问记录到单数动词统计汇报</figcaption>
+</figure>
 
-> **一句话记住**：「May I ask three questions?」=Saanko kysyä kolme kysymystä?；「for my Finnish course」=minun suomen kurssille，两个格一个都不能省。
+## 3. 从记录表到口头/书面汇报（Haastattelun tulokset）
 
-### 3. 问题一：Kuka sinä olet?（你是谁）
+访谈时在三列表格中只需快速记录关键词（例如 Anna: `puuroa ja kahvia` / `lohikeitto`；Mikko: `leipää ja juustoa` / `pizza`；Liisa: `en syönyt aamiaista` / `sushi`），最后礼貌道谢 `Kiitos paljon!`，若对方反问则回答 `Minä opiskelen suomea.`。
 
-这是身份问句，回答用 `Minä olen + 名字/身份`。注意 `kuka` 问人，`mikä` 问物；问名字也可以说 `Mikä sinun nimesi on?`（你的名字是什么），因为名字被视为「物」。
-
-| 问 | 答 | 说明 |
-| --- | --- | --- |
-| Kuka sinä olet? | Minä olen Zishuo. | 直接给名字 |
-| Kuka sinä olet? | Minä olen opiskelija. | 给身份 |
-| Mikä sinun nimesi on? | Minun nimeni on Zishuo. | 名字用 mikä + 所有格后缀 |
-
-> **易错**：Minä olen opiskelija中 opiskelija 是主格（表语），不要加 partitive；只有在「我正在学某专业」时才用Opiskelen + partitive。
-
-### 4. 问题二：Mitä söit tänään aamiaiseksi?（你今天早饭吃了什么）
-
-这一句是整份作业的语法核心，含三件事：
-
-1. **过去时**：`syödä`（吃）的过去式是 `söin, söit, söi, söimme, söitte, söivät`。问「你吃了」用 `söit`。
-2. **部分格宾语**：`Mitä` 本身就是 `mikä` 的 partitive；回答时食物若是不可数或「吃了一部分」，也要用 partitive：`Minä söin puuroa.`（我吃了（一些）粥）。
-3. **变成格 -ksi**：`aamiainen → aamiaiseksi`，表示「当作早饭」。同理 `lounaaksi`（当作午饭）、`päivälliseksi`（当作晚饭）。
-
-| 问句成分 | 原形 | 作用 |
-| --- | --- | --- |
-| Mitä | mikä | 什么（partitive，因为吃的是「部分」） |
-| söit | syödä | 第二人称单数过去时 |
-| tänään | tänään | 今天（时间副词，不变格） |
-| aamiaiseksi | aamiainen | -ksi：作为早饭 |
-
-典型回答：
-
-- `Minä söin aamiaiseksi puuroa ja join kahvia.`（早饭我吃了粥、喝了咖啡。）
-- `Minä söin vain leipää ja juustoa.`（我只吃了面包和奶酪。）
-- `En syönyt aamiaista.`（我没吃早饭。）——否定句里宾语也用 partitive。
-
-> **易错**：否定句En syönyt用动词过去分词syönyt，不是söin；这是否定过去时的固定搭配（en + 过去分词）。
-
-### 5. 问题三：Mikä on sinun lempiruoka?（你最喜欢的食物是什么）
-
-`lempi-` 是「最喜欢的」前缀，可拼在任何名词前：`lempiruoka`（最喜欢的食物）、`lempielokuva`（最喜欢的电影）、`lempiväri`（最喜欢的颜色）。
-
-回答两种写法：
-
-| 写法 | 例句 | 结构 |
-| --- | --- | --- |
-| 主语式 | Minun lempiruokani on sushi. | 所有格后缀 -ni 加在 lempiruoka 后 |
-| 话题式 | Lempiruokani on sushi. | 省略 minun，更自然 |
-| 口语式 | Mun lemppari on sushi. | puhekieli：minun → mun，lempi → lemppari |
-
-若想说「我喜欢吃……」，用 `Tykkään + elative (-sta/-stä)`：`Tykkään sushista.`（注意 `tykätä` 与 `pitää` 一样要求出格 `-sta/-stä`，不是 partitive）。
-
-### 6. 食物与餐次词汇（访谈必备）
-
-| Suomi | 中文 | English |
-| --- | --- | --- |
-| aamiainen | 早餐 | breakfast |
-| lounas | 午餐 | lunch |
-| päivällinen | 晚餐 | dinner |
-| välipala | 加餐 / 零食 | snack |
-| ruoka | 食物 | food |
-| juoma | 饮料 | drink |
-| puuro | 粥 | porridge |
-| leipä | 面包 | bread |
-| juusto | 奶酪 | cheese |
-| kahvi | 咖啡 | coffee |
-| tee | 茶 | tea |
-| maito | 牛奶 | milk |
-| hedelmä | 水果 | fruit |
-| vihannes | 蔬菜 | vegetable |
-| liha | 肉 | meat |
-| kala | 鱼 | fish |
-| kana | 鸡肉 | chicken |
-| riisi | 米饭 | rice |
-| pasta | 意面 | pasta |
-| keitto | 汤 | soup |
-| salaatti | 沙拉 | salad |
-| vesi | 水 | water |
-
-> **格的变化**：这些食物多是不可数名词，作宾语时用 partitive：syön leipää、juon kahvia、ostan maitoa。完整吃完单个可数食物才用总格（属格型宾格 `-n`）：syön omenan（吃掉一个苹果）。
-
-### 7. 访谈流程与记录表
-
-作业要求访谈六个人，并把回答填进表格。表格三列正好对应三个问题：
-
-| Kuka sinä olet? | Mitä söit tänään aamiaiseksi? | Mikä on sinun lempiruoka? |
-| --- | --- | --- |
-| Anna | puuroa ja kahvia | lohikeitto |
-| Mikko | leipää ja juustoa | pizza |
-| Liisa | en syönyt aamiaista | sushi |
-
-记录时只写关键词即可（puuroa、kahvia），汇报时再补成完整句。这样既快又不会因为拼写卡住而冷场。
-
-访谈礼仪（口语考试也会看）：先眼神接触说 `Anteeksi`，说明来意，问完说 `Kiitos paljon!`，若对方反问，用 `Minä opiskelen suomea.` 回答。
-
-### 8. 从表格到报告：Haastattelun tulokset
-
-访谈后通常要口头汇报或写一段总结。结构是「人数 → 多数/少数 → 有趣发现」：
+汇报时按“**总人数 → 大多数 → 少数/否定 → 最受欢迎项**”四步展开：
 
 - `Minä haastattelin kuusi ihmistä.`（我访谈了六个人。）
-- `Suurin osa söi aamiaiseksi puuroa tai leipää.`（多数人早饭吃粥或面包。）
+- `Suurin osa söi aamiaiseksi puuroa tai leipää.`（多数人早餐吃粥或面包。）
 - `Kaksi ihmistä ei syönyt aamiaista.`（两个人没吃早饭。）
-- `Suosituin lempiruoka oli sushi.`（最受欢迎的喜欢的食物是寿司。）
+- `Suosituin lempiruoka oli sushi, ja kolme ihmistä pitää kalasta.`（最受欢迎食物是寿司；三个人喜欢鱼。）
 
-注意 `suurin osa`（大多数）作主语时动词用第三人称单数；`kaksi ihmistä` 也用单数动词，因为芬兰语数词短语整体视为单数。
+> **标准书面主谓一致铁律**：`suurin osa`（大多数）与 **`kaksi ihmistä`（数词+名词短语）在标准书面语中整体视为单数**，因此谓语动词必须用第三人称单数（`ei syönyt`, `pitää`），切忌写成 `Kaksi ihmistä eivät syöneet`。
 
-> **易错**：「两个人没吃」不能说Kaksi ihmistä eivät syöneet（口语可听到，但标准写法是Kaksi ihmistä ei syönyt）。考试写作用单数。
+## 4. 爱好访谈同构对比与口试交际自检
 
-### 9. 与「爱好访谈」的对照
+<details class="deep-dive" markdown="1">
+<summary>深水推导：食物访谈与爱好访谈（haastattelu harrastukset）同构模板及口语变体</summary>
 
-同一门课还有一份 `FI2, haastattelu harrastukset`（爱好访谈），结构完全一样：开场句相同，问题换成 `Mitä sinä harrastat?`（你有什么爱好）、`Milloin sinä harrastat?`（什么时候做）、`Miksi sinä harrastat sitä?`（为什么做）。
+1. **同一模板举一反三**：第 6 讲《爱好访谈》与本作业共享完全相同的开场白与汇报框架，仅把三个核心问句替换为 `Mitä sinä harrastat?`、`Milloin sinä harrastat?`、`Miksi sinä harrastat sitä?`。熟练掌握“开场 → 三问 → 记录 → 汇报”闭环，即可应对口试全部随机话题。
+2. **最爱词汇的书面 vs 口语切换**：正式汇报写 `Minun lempiruokani on lohikeitto.` 或省略代词 `Lempiruokani on lohikeitto.`；口语访谈常听到 `Mun lemppari on sushi.`；若改用喜好动词表达，务必从部分格切换回出格：`Tykkään sushista.` / `Pidän kalasta.`。
 
-把两份作业放在一起看，会发现模板是固定的：**开场 → 三个疑问词问句 → 记录 → 汇报**。掌握这个模板，口试任何主题都能套。
-
-## 例题 1：完整访谈对话
+</details>
 
 <div class="worked-example" markdown="1">
-<div class="example-label">把三个问题串成一段真实对话，并标出每句的语法点。</div>
+<div class="example-label">例题 · 完整食物访谈对话与逐句语法标注</div>
 
-**A：**`Anteeksi, saanko kysyä kolme kysymystä? Tehtävä on minun suomen kurssille.`（saanko = saada + -nko；kolme kysymystä = 数词 + partitive）
-
-**B：**`Joo, tietenkin.`（当然可以。）
-
-**A：**`Kuka sinä olet?` **B：**`Minä olen Anna.`
-
-**A：**`Mitä söit tänään aamiaiseksi?` **B：**`Minä söin puuroa ja join kahvia.`（söit 过去时；puuroa、kahvia 部分格）
-
-**A：**`Mikä on sinun lempiruoka?` **B：**`Minun lempiruokani on lohikeitto.`（-ni 所有格后缀）
-
-**A：**`Kiitos paljon!`
+1. **礼貌请求**：**A:** `Anteeksi, saanko kysyä kolme kysymystä? Tehtävä on minun suomen kurssille.` → **B:** `Joo, tietenkin!`
+2. **三问对答**：
+   - **A:** `Kuka sinä olet?` → **B:** `Minä olen Anna.`
+   - **A:** `Mitä söit tänään aamiaiseksi?` → **B:** `Minä söin puuroa ja join kahvia.`（`söit` / `join` 过去时，`aamiaiseksi` `-ksi`，`puuroa` / `kahvia` 部分格）。
+   - **A:** `Mikä on sinun lempiruoka?` → **B:** `Lempiruokani on lohikeitto, ja tykkään myös sushista.`（`-ni` 所有格后缀 + `tykätä` 出格 `sushista`）。
+3. **收尾致谢**：**A:** `Kiitos paljon vastauksista!`
 
 </div>
 
-## 例题 2：改正三个错句
-
 <div class="worked-example" markdown="1">
-<div class="example-label">Mitä sinä syöt tänään aamiaiseksi? / Minä söin puuro. / Minun lempiruoka on sushi.</div>
+<div class="example-label">例题 · 访谈造句与统计汇报四类典型错句修正</div>
 
-第一句问的是「今天早饭吃了什么」，已经发生，要用过去时 `söit`，不是现在时 `syöt`。
-
-第二句 `puuro` 是不可数食物，作宾语要用 partitive：`puuroa`。
-
-第三句缺所有格后缀：`Minun lempiruokani on sushi.`（或去掉 minun：`Lempiruokani on sushi.`）
+| 错误写法 | 错误诊断 | 规范修正 |
+|---|---|---|
+| `Mitä sinä syöt tänään aamiaiseksi?`（问已发生早饭） | 时态错用了现在时 | `Mitä söit tänään aamiaiseksi?` |
+| `Minä en söin aamiaista.` | 否定过去时未换成过去分词 | `Minä en syönyt aamiaista.` |
+| `Kaksi ihmistä eivät syöneet puuroa.` | 书面语数词短语主语错配复数动词 | `Kaksi ihmistä ei syönyt puuroa.` |
+| `Kolme ihmistä tykkää sushia.` | `tykätä` 后误用了部分格 | `Kolme ihmistä tykkää sushista.` |
 
 </div>
-
-## 例题 3：汇报六人结果
-
-<div class="worked-example" markdown="1">
-<div class="example-label">六人中四人早饭吃粥，两人没吃；最喜欢的食物是披萨。写两句汇报。</div>
-
-`Suurin osa (neljä ihmistä) söi aamiaiseksi puuroa.`
-
-`Kaksi ihmistä ei syönyt aamiaista, ja suosituin lempiruoka oli pizza.`
-
-要点：`suurin osa` 与数词短语都配单数动词；`suosituin` 是 superlative（最受欢迎的）。
-
-</div>
-
-## 方法清单
-
-1. 开场三件套：Anteeksi + saanko kysyä + 说明来意
-2. 问句用疑问词开头，动词放句末（Kuka sinä olet?）
-3. 时间词 tänään 放动词后，不需变格
-4. 食物宾语先判断可数/不可数，再选主格或 partitive
-5. 报告前先数人数，再写「多数/少数」句，动词用单数
-6. 交作业前核对每个 ä/ö 与格尾（-ksi / -ssa / -sta）

@@ -32,14 +32,14 @@ def test_courseware_index_v2_validate_cli_and_privacy(tmp_path: Path) -> None:
         check=False,
     )
     assert proc.returncode == 0, f"courseware_index_v2 --validate failed:\n{proc.stdout}\n{proc.stderr}"
-    assert "783 files" in proc.stdout
+    assert "802 files" in proc.stdout
     assert "0 private paths" in proc.stdout
 
     errors, data = courseware_index_v2.validate_v2_index()
     assert errors == []
     assert data is not None
     assert data["version"] == 2
-    assert data["totalFiles"] == 783
+    assert data["totalFiles"] == 802
     assert len(data["byCourse"]) == 15
 
     # Ensure validator catches leaked private paths

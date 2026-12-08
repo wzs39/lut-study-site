@@ -1,443 +1,203 @@
 ---
-id: 32632/l5-presentation-data
-course_id: '32632'
-slug: l5-presentation-data
-chapter: 第 2 章 词汇语法与演讲表达
+id: "32632/l5-presentation-data"
+course_id: "32632"
+slug: "l5-presentation-data"
+chapter: "第 2 章 词汇语法与演讲表达"
 order: 5
-archetype: language
-quality: migrated
-title: 第 5 讲 · 工程演讲与图表描述
-subtitle: Technical Presentations and Describing Graphs
-tldr: 第 5 讲对应 Assignment 3：3 至 4 分钟的工程主题演讲，在最后一次网课的 breakout room 里向 3 至 5 人小组交付…
+archetype: "language"
+quality: "handcrafted"
+title: "第 5 讲 · 工程演讲与图表描述"
+subtitle: "Technical Presentations and Describing Graphs"
+tldr: "掌握 Assignment 3 3–4 分钟演讲架构、四类可信来源筛查、七种路标语及图表趋势与比例精确表达。"
 prerequisites:
-- 已掌握「大学英语」前面章节核心内容
+  - "完成第 2 讲 skim/scan 阅读策略与第 4 讲 130–150 词/分钟语速控制训练"
+  - "能正确运用一般过去时、现在完成时与被动语态描述数据变化"
 outcomes:
-- 判断一个来源是否属于课程认可的可信来源，并说明理由
-- 在 3 至 4 分钟里安排 400 至 520 词的内容，分配开场、主体、结尾的时间
-- 用 first、second、finally、moving on 等路标语组织演讲
-- 用趋势动词、副词与四类句式准确描述一张折线图或柱状图
-- 区分 increase by 与 increase to、percent 与 percentage point
+  - "按作业来源白名单区分研究论文/机构报告与商业页面/博客/维基，并在口头与页脚规范引述"
+  - "在 3–4 分钟内规划 400–520 词的五段式工程演讲，搭配路标语引导听众跟进逻辑"
+  - "遵守一页一结论的视觉纪律制作幻灯片，并用桌面端 Zoom 完成分组室本地录制与交付"
+  - "熟练运用趋势动词、幅度副词与四类图表句式描述折线/柱状图，规避 by/to 与百分点混用陷阱"
+  - "采用三档速度绕口令练法为 Assignment 2 朗读测试校准易混音素与句重音"
 exam_points:
-- tier: must
-  title: 可信来源的四类与四类禁用；3 至 4 分钟对应 400 至 520 词；路标语七种功能；图
-  detail: 可信来源的四类与四类禁用；3 至 4 分钟对应 400 至 520 词；路标语七种功能；图表四类句式与四个数字陷阱；五项评分维度；Zoom 桌面端录制限制；朗读测试的时间与范围。
-- tier: warn
-  title: 易错 1
-  detail: increase by 与 increase to 混用；percent 与 percentage point 混用；the number of 后接复数谓语。
-- tier: warn
-  title: 易错 2
-  detail: 把新闻文章或维基当来源；幻灯片堆满文字、无来源标注。
-- tier: warn
-  title: 易错 3
-  detail: 用手机或浏览器版 Zoom 录制，结果没有文件——这是纯技术性丢分，完全可避免。
-- tier: warn
-  title: 进阶
-  detail: 图表解读句加一层限定：which suggests that …、although other factors may also be involved，比直接下因果结论更专业，也更难被质疑。
+  - tier: "must"
+    title: "Assignment 3 规格：3–4 分钟、分组展示与桌面端 Zoom 录制"
+    detail: "DDL 为 Nov 27（最后一次 Zoom 网课，占总评 25%）；在 3–5 人 breakout room 演讲 3–4 分钟（约 400–520 词），必须使用 **Zoom 桌面客户端**录制（手机、平板与网页端均不支持录制）。"
+  - tier: "must"
+    title: "可信来源白名单与四类严禁引用网站"
+    detail: "仅限 `research articles, reports, government/organization websites`；明确禁用商业网站、博客、新闻报道与 wiki（维基仅可用来追溯原始文献）。"
+  - tier: "warn"
+    title: "图表四大数据陷阱：by/to、百分点、the number of 与可数量词"
+    detail: "`increase by 20%` 是幅度，`- to 20%` 是终值；10% 到 13% 是 `three percentage points`（而非 3%）；`the number of + 复数名词` 用单数谓语，`a number of` 用复数；`amount` 配不可数，`number` 配可数。"
+  - tier: "warn"
+    title: "图表解读必须留有余地，禁止把相关写成因果"
+    detail: "用 `which suggests that...` / `this may be because...` 给出谨慎推论，不要写 `this proves that...`。"
+  - tier: "must"
+    title: "Assignment 3 五项评分维度与 AI 复核要求"
+    detail: "按 `overall impression (content, sources, visuals)`、`fluency`、`vocabulary`、`pronunciation`、`grammar` 综合评分；允许 AI 协助检索与制图，但必须亲自 `double check AI sources` 且严禁代写讲稿。"
 practice:
-- id: q1
-  prompt: 把下列句子改成语义准确的图表句：The price increased to 15%. / Production was raised with 200 units. / The amount of factories grew.
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: The price rose by 15%.（若原意是「涨到 15% 这个水平」则用 rose to 15%，但价格通常用幅度）；Production was raised by 200 units.；The number of factories grew.（factory 可数，用 number 不用 amount）。
-- id: q2
-  prompt: 用「引入—描述—解读」三句描述一张你熟悉的图（可用课程作业里的能耗或产量数据），并标注每句的功能。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: 参考：引入 This chart shows electricity consumption per capita in Finland from 2015 to 2023.／描述 It stayed almost flat until 2020 and then fell slightly, from about 15 MWh to 14 MWh.／解读 What stands out is how stable consumption has been, which may reflect efficiency gains offsetting new demand.
-- id: q3
-  prompt: 写一份 3 分钟演讲的开场 30 秒（约 70 词），必须包含钩子、主题与三点路线图。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: '参考（72 词）：Every winter, Finland burns more energy than it can store. I’m going to talk about one technology that changes that: large-scale heat storage. Today I’ll cover three points — first, why storage matters; then, how the technology works; and finally, what it could mean for Finnish industry. 含钩子、主题、三点路线图。'
-- id: q4
-  prompt: 把下面这段路标语补齐：Today I’ll cover three points. ______ , the background. ______ , the technology itself. And ______ , what it means for Finland.
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: First／Second／finally（或 To begin with／Next／And finally）。注意 first 与 second 后接逗号，finally 前用 and 更自然。
-- id: q5
-  prompt: 判断四个来源能否引用并写一句理由：政府统计年鉴、企业产品手册、大学实验室技术报告、个人技术博客。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: 政府统计年鉴：可用（政府网站 + 原始统计）；企业产品手册：不可用（商业网站）；大学实验室技术报告：可用（organization 的技术文档，署名与日期清楚）；个人技术博客：不可用（blog，无审稿）。
-- id: q6
-  prompt: 给 She sells seashells by the seashore 设计三档速度的练习方案，并说明每档要检查什么。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: 慢速：每词清楚，重点查 /s/ 与 /ʃ/ 是否分清（seashells 里两个音相邻）；中速：块内连读，sells seashells 不停；常速：只保证 she / sells / seashells / seashore 四个重读词清楚，块内可含糊。每档录 10 秒对比。
+  - id: "q1"
+    prompt: "诊断并改写下列三句存在口径或主谓错误的图表描述：(1) `Electricity price increased to 15% last winter.`（原意是上涨了 15% 的幅度）；(2) `Production was raised with 200 units.`；(3) `The amount of wind turbines were doubled since 2020.`"
+    hint: "区分幅度介词 `by` 与终值介词 `to`；被动上升不用 `with`；`turbines` 为可数复数名词，且 `since 2020` 要求完成时。"
+    answer: "(1) `Electricity price rose (increased) by 15% last winter.`（表增长幅度用 `by`，`to` 表示涨到 15% 这一水平）。\n(2) `Production was raised by 200 units.`（增减数值幅度固定用 `by`，不用 `with`）。\n(3) `The number of wind turbines has doubled since 2020.`（可数名词用 `the number of` + 单数谓语；`since 2020` 搭配现在完成时）。"
+  - id: "q2"
+    prompt: "用“引入（Introduce）—描述（Describe）—解读（Interpret）”三段式描述某产品月活跃用户的变化（2022 缓升 → 2023 年中 AI 上线后暴涨近翻倍 → 2024 起小幅回落并趋平于 400 万），要求用上至少三个课堂趋势词汇。"
+    hint: "引入句点明图表类型与时间跨度；描述句搭配 `climbed steadily / soared / doubling / declined slightly / levelled off`；解读句用 `which suggests that...` 留出余地。"
+    answer: "引入：`This line graph illustrates monthly active users from 2022 to 2025.`\n描述：`Between 2022 and mid-2023, user numbers climbed steadily before soaring after the AI feature launch, nearly doubling within twelve months. Since 2024, however, figures have declined slightly and levelled off at around 4 million.`\n解读：`What stands out is the sharp acceleration in 2023 followed by stabilization, which suggests that the initial AI novelty drove rapid adoption while core retention has now matured.`"
+  - id: "q3"
+    prompt: "设计一份 3 分 30 秒工程演讲的开场 30 秒讲稿（约 65–75 词）与五页幻灯片结构分配表，必须含钩子、主题与三点路线图。"
+    hint: "3.5 分钟按 140 词/分钟折算并留切换余量约 480 词；开场用 `Today I'll cover three points: first..., then..., and finally...` 建立路标。"
+    answer: "开场讲稿（71 词）：`Every winter, district heating networks burn peak fuel simply because thermal energy cannot be stored cheaply. Today I'm going to explain how large-scale sand battery storage addresses that gap. I'll cover three main points: first, why Finland's grid needs seasonal heat balancing; second, how resistive sand heating works; and finally, what current pilot costs suggest for industrial deployment.`\n五页分配：P1 开场路线图（30s/70词）→ P2 问题背景（50s/115词）→ P3 核心技术与图表（65s/145词）→ P4 成本与局限（45s/105词）→ P5 总结与问答（20s/45词），合计 3 分 30 秒、480 词。"
+  - id: "q4"
+    prompt: "评估下列四个来源能否用于 Assignment 3，并说明若从维基百科看到某个有用数据应如何合规处理：(1) 风电设备商官网产品宣传页；(2) 国际能源署 IEA 2024 年度报告；(3) 期刊论文 *Nordic Wind Integration*；(4) 个人工程博客。"
+    hint: "对照白名单三问：谁署名、数据是否一手、是否有同行评审或机构年份；维基百科本身禁用，但底部参考文献往往指向合规来源。"
+    answer: "(1) 不可用（商业网站，服务于营销）；(2) 可用（国际机构报告，有署名、年份与统计口径）；(3) 可用（同行评审学术论文）；(4) 不可用（个人博客，缺乏审稿）。维基百科虽然不可直接引用，但可查阅其脚注与参考文献栏（References），溯源并亲自核对原文（`double check`）其中的期刊论文或政府统计表后再作引用。"
+  - id: "q5"
+    prompt: "针对绕口令 `She sells seashells by the seashore.`，设计“慢—中—常”三档朗读自测流程，并说明每档重点核对的音素或意群现象。"
+    hint: "注意 `seashells` 词内 `/s/` 向 `/ʃ/` 过渡不要卡顿，常速下保证四个核心内容词重读而介词短语弱读连贯。"
+    answer: "慢速档（60% 语速）：逐音节拆清 `/ʃ/`（`she, -shells, -shore`）与 `/s/`（`sells, sea-`），确认唇形前突与齿龈摩擦切换准确；中速档（85% 语速）：合并为两个意群 `She sells seashells | by the seashore`，重点消除 `sells seashells` 之间的多余停顿；常速档（100% 语速）：保持 `SHE SELLS SEA-shells | by the SEA-shore` 四拍重音节奏，`by the` 弱读带过，每档录 10 秒对照回听。"
 glossary:
-- en: credible source
-  zh: 可信来源
-  note: Research articles, reports and government websites are acceptable.
-- en: commercial website
-  zh: 商业网站
-  note: Product pages cannot be used as sources in this assignment.
-- en: signposting
-  zh: 路标语
-  note: Today I’ll cover three points … helps listeners follow you.
-- en: breakout room
-  zh: 分组讨论室
-  note: You will present in breakout rooms of three to five people.
-- en: trend verb
-  zh: 趋势动词
-  note: rise, fall, level off, peak, fluctuate.
-- en: percentage point
-  zh: 百分点
-  note: A change from 10% to 13% is three percentage points.
-- en: account for
-  zh: 占（比例）
-  note: Wind power accounted for 30% of the total.
-- en: stand at
-  zh: 处于（某数值）
-  note: The figure stood at 12% at the end of the year.
-- en: fluency
-  zh: 流利度
-  note: One of the five criteria in the presentation assessment.
-- en: overall impression
-  zh: 整体印象
-  note: Content, sources and visuals are judged together.
-- en: visual
-  zh: 视觉材料
-  note: A visual can be a slide, a chart or a short clip.
-- en: tongue twister
-  zh: 绕口令
-  note: She sells seashells by the seashore.
-- en: minimal pair
-  zh: 最小对立对
-  note: ship / sheep differ in one vowel sound only.
-- en: recap material
-  zh: 复习材料
-  note: Use the recap material and the Padlet sentences before the test.
-- en: local recording
-  zh: 本地录制
-  note: Zoom recording only works in the desktop application.
-- en: double check
-  zh: 复核
-  note: Double check AI sources before you cite them.
+  - en: "credible source"
+    zh: "可信来源"
+    note: "Research articles, institutional reports, and government/organization sites."
+  - en: "signposting"
+    zh: "演讲路标语"
+    note: "Phrases like Moving on to my second point that orient listeners."
+  - en: "breakout room"
+    zh: "分组讨论室"
+    note: "Assignment 3 is delivered in 3–5 person Zoom breakout rooms."
+  - en: "local recording"
+    zh: "本地录制"
+    note: "Requires desktop Zoom application; unsupported on mobile or browser."
+  - en: "overall impression"
+    zh: "整体印象"
+    note: "Bundles content quality, credible sources, and visual design."
+  - en: "trend verb"
+    zh: "趋势动词"
+    note: "rise, soar, decline, plummet, fluctuate, dip, level off, peak."
+  - en: "percentage point"
+    zh: "百分点"
+    note: "Difference between two percentages (10% to 13% = 3 percentage points)."
+  - en: "account for"
+    zh: "占（……比例）"
+    note: "Wind power accounted for 30% of total electricity generation."
+  - en: "stand at"
+    zh: "处于（某数值水平）"
+    note: "The share stood at 42% at the end of 2024."
+  - en: "level off / plateau"
+    zh: "趋平 / 进入平台期"
+    note: "Used when rapid growth stabilizes."
+  - en: "double check"
+    zh: "交叉核对"
+    note: "Mandatory when verifying statistics or AI-suggested references."
+  - en: "tongue twister"
+    zh: "绕口令"
+    note: "Articulation drills (e.g., She sells seashells) practiced at 3 speeds."
 sources:
-- file: 3_Assignments/4_ASSIGNMENT 3 Presentation [DL Nov 27]/intro/intro.html
-  pages: 全篇
-  note: 五个 AIM、五步任务、来源限制、视觉要求、breakout room 与 Zoom 录制、0–100 评分与五项维度、AI 规则
-- file: 5_UNIT 2/3_Meeting 9 homework.html
-  pages: 全篇
-  note: 图表描述：learningapps 小游戏、British Council B1 describing charts 阅读与三个任务、找一张有意思的图准备介绍
-- file: 5_UNIT 2/8_Meeting 12 homework.html
-  pages: 全篇
-  note: 朗读测试：11 月 18 日、Moodle 10:00–22:00、范围为课上材料、recap material 与 Padlet 句子
-- file: 4_UNIT 1/5_Meeting 5 homework.html
-  pages: 全篇
-  note: 在家练绕口令
-- file: 4_UNIT 1/2_Meeting 2 homework.html
-  pages: 全篇
-  note: Padlet 词表朗读与难读词清单，构成朗读测试的复习范围
-- file: （拓展）
-  pages: —
-  note: 五段时间分配表、路标语七种功能、图表四类句式与四个数字陷阱、三档速度练习法为教学补充
-- file: 3_Assignments_3_ASSIGNMENT 2 Pronunciation Test [DL Nov 18]_Submissions_Zishuo Wang_Online text.html
-  pages: 全篇
-  note: 学生提交的朗读测试视频链接，仅作提交格式示例
-- file: （跳过）
-  pages: —
-  note: H5P 演示材料、learningapps 游戏与 British Council 页面本身不在源文本内，仅按作业描述转述其任务
+  - file: "3_Assignments/4_ASSIGNMENT 3 Presentation [DL Nov 27]/intro/intro.html"
+    pages: "全篇"
+    note: "3–4 分钟要求、五项评分维度、可信来源白/黑名单、Zoom 桌面端录制与 AI 边界"
+  - file: "5_UNIT 2 Expressing Opinions/3_Meeting 9 homework.html"
+    pages: "全篇"
+    note: "图表描述练习、British Council describing charts 任务及课堂展示准备"
+  - file: "moodle-updates/2026-11-21/text/32632/Meeting9_EHUT_3015.pdf.txt"
+    pages: "p16–p20"
+    note: "五种图表类型、上升/下降/波动/平稳趋势动词与幅度副词原版词库"
+  - file: "moodle-updates/2026-11-21/linked/32632/link-10-News_article_2_(Energy&Software)_-_Data_centers_(C1).pdf"
+    pages: "全篇"
+    note: "Business Finland 数据中心阅读材料与 AI 能耗量化例证"
+  - file: "5_UNIT 2 Expressing Opinions/8_Meeting 12 homework.html"
+    pages: "全篇"
+    note: "Nov 18 发音测试复习范围（recap 材料 + Padlet 句子）"
 ---
 
-### 5.1 任务与评分：五项并列
+## 1. Assignment 3 规格、可信来源与桌面端 Zoom 交付
 
-作业要求可以拆成五步：选一个与未来专业相关的工程主题（公司、技术、产品、流程、发明、创新均可）→ 找来源且必须在演讲中提及 → 做 3 至 4 分钟的演讲 → 加视觉材料（PowerPoint 可以，但不必须是；Canva 等自由选择）→ 在最后一次网课（11 月 27 日）的 breakout room 里向 3 至 5 人小组演讲，同时为老师录制。
+**Assignment 3（Presentation，占总评 25%）** 要求在最后一次线上课（Nov 27）的 **3–5 人 Zoom 分组讨论室（breakout room）** 内完成一次 **3–4 分钟工程主题演讲** 并同步录制视频提交 Moodle。评分由五项指标构成：**`overall impression (content, sources, visuals)`**、**`fluency`**、**`vocabulary`**、**`pronunciation`** 与 **`grammar`**。
 
-评分维度有五项，原文列出：*overall impression (content, sources, visuals)*、*fluency*、*vocabulary*、*pronunciation*、*grammar*。注意第一项是**整体印象**，它把内容、来源、视觉三者打包评价——这意味着「资料找得对、幻灯片做得清楚」本身就能拿分。
+选材与交付有两条零容忍红线：
 
-> **计分换算**：与电梯演讲同一套：0 至 49.99 Fail (revise)，50 至 59.99 Passable (1)，60 至 69.99 Satisfactory (2)，70 至 79.99 Good (3)，80 至 89.99 Very Good (4)，90 至 100 Excellent (5)。
+1. **可信来源白名单（必须在演讲中提及并在幻灯片标注）**：仅限**同行评审研究论文（research articles）、机构报告（reports）以及政府/专业组织网站（government/organization websites）**。严禁使用**商业企业产品页（commercial websites）、个人博客、新闻网站或维基百科（wikis）**。可借维基或 AI 寻找线索，但引用前必须回溯并亲自 `double check` 一手文献的作者、年份与统计口径。
+2. **Zoom 桌面端本地录制约束**：手机端、平板端与浏览器版 Zoom 均不支持本地录制（*recording does not work on phone/tablet or in browser version*）。必须提前安装并登录桌面客户端，测试麦克风与屏幕共享，并在结束会议生成 `.mp4` 后上传云盘（开放“任何人可查看”权限）交回 Moodle。
 
-### 5.2 选源：什么样的来源算可信
+在 AI 使用方面，允许用 AI 开展头脑风暴、辅助检索（须复核来源）、总结长文及生成辅助配图；**严禁让 AI 撰写演讲稿或代做配图以外的任何文字材料**。
 
-作业对来源的限制非常具体，这是本讲最容易被忽略却最容易丢分的部分：*Credible sources include research articles, reports, and government/organization websites. Do not use commercial websites, blogs, news articles, or wikis.*
+## 2. 400–520 词五段分配、路标语与幻灯片纪律
 
-| 来源 | 可用？ | 理由 |
-| --- | --- | --- |
-| 研究论文（期刊、会议论文） | 可用 | 有同行评审，方法与数据可追溯 |
-| 机构或政府报告（能源署、统计局、标准组织） | 可用 | 署名机构、有统计口径与年份 |
-| 大学或实验室官网的技术说明 | 可用 | 属 organization website，作者与日期明确 |
-| 企业产品页 / 营销页面 | 不可用 | 商业网站，数据为营销目的服务 |
-| 个人博客、Medium 专栏 | 不可用 | 无审稿，作者资质不明 |
-| 新闻文章（含英文新闻网站） | 不可用 | 二次转述，常缺方法与口径 |
-| 维基百科等 wiki | 不可用 | 多人协作、随时改动，不能作为引用来源 |
+按自然语速 130–150 词/分钟扣除翻页停顿，3–4 分钟演讲的安全总词量为 **400–520 词**（建议每点一页幻灯片，共 5 页左右，每页平均停留 40–45 秒）：
 
-判断一个来源能不能用，问三个问题：**谁写的**（署名机构还是匿名）、**数据从哪来**（原始统计还是转述）、**有没有日期与口径**（年份、样本、单位）。三问有一问答不上来，就换一个来源。
+| 演讲段落 | 3.5 分钟参考预算 | 核心任务 | 常用路标语（Signposting） |
+|---|---|---|---|
+| **开场与路线图** | 30 秒（~70 词） | 钩子 + 主题 + 三点预告 | `Today I'll cover three points: first..., then..., and finally...` |
+| **主体一：背景** | 50 秒（~115 词） | 行业痛点或工程需求 | `Let's start with the background.` |
+| **主体二：核心** | 65 秒（~145 词） | 技术原理、流程或关键图表 | `That brings me to my second point.` / `What matters here is...` |
+| **主体三：影响** | 45 秒（~105 词） | 成本、效益、局限与比较 | `A good example of this is...` / `On the other hand...` |
+| **结尾与问答** | 20 秒（~45 词） | 一句总括 + 开放提问 | `So, to sum up, ...` / `I'm happy to take any questions.` |
 
-> **常见误区**：新闻网站上的「某研究称……」不能当来源——你要引的是那项研究本身。反过来，研究论文里引用的政府统计数据，可以直接去政府网站找原始表格。
+视觉材料不限于 PowerPoint（Canva 等皆可），但需遵守三项极简排版准则：**一页只讲一个结论（标题即论点）**；**单页不超过 6 行、每行不超过 8 词**（讲稿在嘴里不在屏幕上）；**页脚固定写明 `Source: 机构名, 年份`** 且在口头用 `According to a 2024 IEA report...` 同步呼应。
 
-### 5.3 3 至 4 分钟装多少内容
+## 3. 图表类型、趋势词库与四类核心句式
 
-按 130 至 150 词／分钟计算，3 分钟约 390 至 450 词，4 分钟约 520 至 600 词。留出幻灯片切换与两次停顿，安全区间是 **400 至 520 词**。超过 550 词几乎必然超时，因为切换幻灯片时语流会中断。
+Meeting 9 幻灯片系统梳理了五类工程常见图表——**`pie chart`**（饼图，比例分布）、**`line graph`**（折线图，随时间变化）、**`bar / column chart`**（柱状图，类别对比）、**`area chart`**（面积图，累计趋势）与 **`scatter plot`**（散点图，双变量相关性）——并将趋势表达按方向与变化速度精确分层：
 
-| 段落 | 3 分钟版 | 4 分钟版 | 内容 |
-| --- | --- | --- | --- |
-| 开场 | 25 秒 | 35 秒 | 钩子 + 主题 + 路线图（今天讲三点） |
-| 主体一 | 50 秒 | 65 秒 | 背景与问题：为什么这件事值得讲 |
-| 主体二 | 55 秒 | 75 秒 | 技术核心：原理、流程或数据 |
-| 主体三 | 40 秒 | 55 秒 | 影响与限制：成本、风险、前景 |
-| 结尾 | 20 秒 | 30 秒 | 总结一句 + 行动邀请 + 提问 |
+<figure class="diagram">
+<svg viewBox="0 0 640 215" width="640" height="215" role="img" aria-label="折线图五阶段趋势动词与幅度副词映射示意图">
+  <rect x="10" y="10" width="620" height="195" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+  <line x1="48" y1="168" x2="600" y2="168" stroke="var(--line-strong)" stroke-width="1.5"/>
+  <line x1="48" y1="30" x2="48" y2="168" stroke="var(--line-strong)" stroke-width="1.5"/>
+  <polyline points="56,150 155,126 240,46 335,48 415,134 505,108 588,108" fill="none" stroke="var(--accent)" stroke-width="3"/>
+  <circle cx="155" cy="126" r="4.5" fill="var(--accent)"/>
+  <circle cx="240" cy="46" r="4.5" fill="var(--warn)"/>
+  <circle cx="335" cy="48" r="4.5" fill="var(--warn)"/>
+  <circle cx="415" cy="134" r="4.5" fill="var(--bad)"/>
+  <circle cx="505" cy="108" r="4.5" fill="var(--ok)"/>
+  <text x="105" y="114" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">climb steadily</text>
+  <text x="105" y="129" text-anchor="middle" font-size="10.5" fill="var(--muted)">gradually</text>
+  <text x="195" y="74" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent)">soar / double</text>
+  <text x="195" y="89" text-anchor="middle" font-size="10.5" fill="var(--muted)">sharply</text>
+  <text x="288" y="34" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--warn)">reach a peak / plateau</text>
+  <text x="382" y="102" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--bad)">plummet / plunge</text>
+  <text x="462" y="152" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">dip &amp; recover</text>
+  <text x="550" y="94" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ok)">level off</text>
+  <text x="320" y="190" text-anchor="middle" font-size="11" fill="var(--muted)">时间轴（2020 → 2025） · 区分“幅度 by”与“终值 to” · 用 which suggests that... 谨慎解读</text>
+</svg>
+<figcaption>图 1：折线图典型阶段走势对应的英文趋势动词与修饰副词</figcaption>
+</figure>
 
-这个分配有一个纪律：**主体三点、每点一句主张**。三点讲不透，不如两点讲透。作业评分看的是整体印象与流利度，不是信息量。
+工程图表汇报可用四类基础句式覆盖 90% 的表达场景：
 
-### 5.4 路标语：让听众知道你在哪
+- **动词趋势句**：`Energy demand rose steadily from 20 to 35 TWh between 2018 and 2023.`
+- **名词存在句**：`There was a sharp decline in coal generation in the second quarter.`
+- **静态水平句**：`The market share stood at 42% at the end of 2024.`
+- **比例构成句**：`Hydropower accounted for nearly 25% of total output.`
 
-演讲的流利不等于语速快，而是**结构可预测**。路标语（signposting）就是给听众的路牌，每一句都在告诉他「现在到哪了、接下来去哪」：
+<details class="deep-dive" markdown="1">
+<summary>深水推导：图表口语中的四大数值陷阱与谨慎归因句法</summary>
 
-| 功能 | 句型 | 使用时机 |
-| --- | --- | --- |
-| 开场与路线图 | Today I’ll cover three points: first … , then … , and finally … . | 第一页幻灯片 |
-| 开始第一点 | Let’s start with the background. | 进入主体 |
-| 切换 | That brings me to my second point. | 换页时，代替「接下来」 |
-| 举例 | A good example of this is … . | 需要具体化时 |
-| 强调 | What matters here is … . | 核心数据前后 |
-| 收束 | So, to sum up, … . | 最后一张幻灯片 |
-| 邀请提问 | I’m happy to take any questions. | 结尾 |
+1. **`increase by` vs `increase to`**：从 `20` 涨到 `25` 是 `increased by 25%`（幅度）或 `increased to 25`（终值）；切勿将两者混写成 `increased by 25 from 20 to 25` 或自创 `increased with 20%`。
+2. **`percent` vs `percentage point`**：当某指标由 `10%` 升至 `13%` 时，绝对差值是 **`three percentage points`**（而相对增幅才是 `30%`），不可说成 `rose by 3%`。
+3. **`the number of` vs `a number of`**：`The number of electric buses has risen`（“……的数量”作主语，谓语用单数 `has`）；`A number of cities have adopted...`（“许多……”作主语，谓语用复数 `have`）。同样地，不可数名词用 `amount of electricity`，可数名词用 `number of chargers`。
+4. **相关不等于因果**：解释图表成因时用 **`What stands out is..., which suggests that...`** 或 **`This rise may be linked to...`**，避免武断宣称 `This proves that...`。
 
-这些句子还有一个副作用：它们给你**换气的时机**。每切换一次就有一个自然停顿，语速会自动稳定下来。
+</details>
 
-### 5.5 一页幻灯片只讲一件事
+## 4. Data Centers 精读与 Assignment 2 语音热身
 
-作业只要求 *Add some visuals*，没有规定版式，但评分维度里的 visuals 决定了你需要遵守几条基本纪律：
+课程配套阅读 *Cool, calm and connected: Why companies are placing their data centers in Finland*（Business Finland, 2025）提供了一整套用于工程演讲的论证与量化表达样本：例如指出 `ICT industry is heavy on the environment`、`the explosion of generative AI` 以及 `asking GPT-4 to write a 100-word email` 相当于消耗 14 只 LED 灯亮 1 小时的电量加半升以上冷却水，进而用 `cool climate`、`affordable clean energy`、`abundant fresh water` 与 `50 construction-ready sites` 论证芬兰区位优势。对比阅读 B1 简化版与 C1 原文，能直接提炼 `stack it all together`、`staggering`、`prime location` 等高光词块。
 
-- 一页一个信息点：标题就是这一页的结论，不是「结果」这样的空标题
-- 文字不超过六行，每行不超过八个词；讲稿放在你嘴里，不放在屏幕上
-- 图表大于文字：能用一张图说清的，不要用三行 bullet
-- 层级清楚：标题最大，数据次之，来源最小但必须有
-- 来源标注格式统一：机构名 + 年份，写在页面底部
-
-来源标注不是形式主义。作业要求 *Find sources on the topic (must be mentioned)*——「提及」既包括口头说 *according to a 2023 report by …*，也包括幻灯片上的一行小字。两者都做最稳。
-
-### 5.6 图表描述：三类词、四类句式
-
-Meeting 9 的作业给了两条训练：一个 learningapps 上的图表词小游戏，以及 British Council B1 的 *describing charts* 阅读加三个任务。核心是把「趋势」拆成**方向、幅度、时间**三个变量。
-
-| 方向 | 动词 | 名词形式 |
-| --- | --- | --- |
-| 上升 | rise, increase, grow, climb, go up | an increase, a rise, growth |
-| 下降 | fall, decline, decrease, drop, go down | a fall, a decline, a decrease |
-| 平稳 | remain stable, stay steady, level off, plateau | stability, a plateau |
-| 波动 | fluctuate, vary | fluctuation |
-| 峰值与低谷 | peak, reach a peak, hit a low, bottom out | a peak, a low |
-
-| 幅度副词 | 含义 | 例 |
-| --- | --- | --- |
-| sharply / dramatically / steeply | 急剧 | Sales rose sharply from 20 to 45 units. |
-| significantly | 显著（可用于统计语境） | Energy use increased significantly after 2020. |
-| steadily / gradually | 稳定、渐进 | The share grew steadily over five years. |
-| slightly / marginally | 轻微 | Costs fell slightly in the second quarter. |
-
-四类句式覆盖绝大多数图表句：
-
-- **动词句**：*Sales rose from 20 to 45 units between January and March.*（from A to B 表区间）
-- **名词句**：*There was a sharp increase in sales in the first quarter.*（there was + a + 形容词 + 名词 + in）
-- **状态句**：*The figure stood at 12% at the end of the year.*（stood at 表某时点的值）
-- **占比句**：*Wind power accounted for 30% of the total.*（account for 表占比）
-
-> **四个数字陷阱**：①increased by 20%是「增长了 20%」，increased to 20%是「增长到 20%」；②percent与percentage point不能混用：两个百分比之差用percentage points（从 10% 到 13% 是上升 3 个百分点，不是 3%）；③the number of + 复数名词用单数谓语（the number of units was），a number of + 复数名词用复数谓语；④amount配不可数（amount of energy），number配可数（number of units）。
-
-### 5.7 图表描述的三段式
-
-一段好的图表描述不是流水账，而是「引入—描述—解读」三步。以作业要求「找一个有意思的图，准备介绍并讨论」为例：
-
-**引入**：*This chart shows the share of renewable electricity in Finland from 2010 to 2023.*（说明图讲什么、时间范围、单位）。
-
-**描述**：*It rose steadily from about 25% to just over 40%, with a sharp increase after 2019.*（方向 + 幅度 + 转折点）。
-
-**解读**：*What stands out is that most of the growth came after 2019, which suggests that policy changes had an effect.*（一句结论 + 一句谨慎的原因，避免把相关当因果）。
-
-> **解读要留余地**：用which suggests that …、this may be because …，不要用this proves …。图表只能显示相关，不能证明因果。
-
-### 5.8 交付：breakout room 与 Zoom 录制
-
-交付方式有两个技术约束，每年都有人在这里丢分：演讲在 **breakout room（3 至 5 人）**进行，并且必须**为老师录制**；录制要求用 **Zoom 电脑应用程序**加入会议，因为 *recording does not work on phone/tablet or in browser version*。
-
-1. 提前用电脑端 Zoom 加入测试会议，确认本地录制可用
-2. 把幻灯片存成 PDF 备份，避免字体或动画在共享时出错
-3. 在 breakout room 里先报主题与时长，再开始讲
-4. 讲完把录制文件上传云端并生成公开链接，课后提交到返交框
-
-### 5.9 发音与流利度：朗读测试的考前准备
-
-Assignment 2 的朗读测试在 11 月 18 日，Moodle 当天 10:00 至 22:00 开放，范围是**课上练过的材料**，官方建议用 recap material 加 Padlet 上的句子复习。评分表里的 pronunciation 与 fluency 两项，也在此处被直接检验。
-
-Meeting 5 的作业要求在家练绕口令（tongue twisters），这是最省时的发音热身：
-
-- *She sells seashells by the seashore.* 练 /ʃ/ 与 /s/ 的切换，注意 *seashells* 中间不停。
-- *Peter Piper picked a peck of pickled peppers.* 练 /p/ 的送气与连续爆破。
-- *Red lorry, yellow lorry.* 练 /r/ 与 /l/，以及 /e/ 与 /əʊ/ 的区别。
-- *Three thin thieves thought a thousand thoughts.* 练 /θ/ 与 /ð/ 的舌尖位置。
-
-练习方法不是「念快」，而是**三档速度**：慢速（每词清楚）→ 中速（连成块）→ 常速（只保证每块清楚，块内可含糊）。三档都过，才算练成。录音对比时只听一个音，不要一次听全部。
-
-### 5.10 AI 规则与作者身份
-
-本作业允许 AI 做四件事：*brainstorming*、*help in the information search (double check AI sources!)*、*summarizing information*、*creating visuals*；禁止两件事：*writing a script for the presentation* 与 *producing any material (other than visuals)*。
-
-注意 *double check AI sources* 这个括号：AI 给的来源链接经常不存在或与内容不符，而本作业明确要求来源可信。凡是 AI 提供的文献，必须自己打开原文核对作者、年份与数据。
-
-### 5.11 图表词库扩展（Meeting 9 原版词库）
-
-> **来源**：数据中心文章（B1/C1 两版）与 Meeting 9 幻灯片已归档；本块把幻灯片里的图表词库全部落进讲义。
-
-### 5.11a 五种图（Types of Graphs）
-
-| English | 中文 | 说明 / 例句 |
-| --- | --- | --- |
-| pie chart (circle chart) | 饼图 | circular graphic divided into slices → numerical proportion |
-| line graph (line chart) | 折线图 | shows information that changes over time |
-| bar chart (column chart) | 柱状图 | categories represented by rectangles |
-| area chart | 面积图 | lines + filled areas |
-| scatter plot | 散点图 | dots for two numeric variables |
-
-### 5.11b 上升（NUMBER IS GOING UP）
-
-| English | 中文 | 说明 / 例句 |
-| --- | --- | --- |
-| increase (steady) | 稳步上升 |  |
-| rise | 上升 |  |
-| grow | 增长 |  |
-| go up | 上行 |  |
-| soar (rapid) | 暴涨 |  |
-| double | 翻倍 |  |
-| multiply | 成倍增长 |  |
-| climb | 爬升 |  |
-| exceed | 超过 |  |
-
-### 5.11c 下降（NUMBER IS GOING DOWN）
-
-| English | 中文 | 说明 / 例句 |
-| --- | --- | --- |
-| decrease | 下降 |  |
-| drop (rapid) | 骤降 |  |
-| fall | 下跌 |  |
-| decline | 衰退 |  |
-| plummet (rapid) | 断崖式下跌 |  |
-| halve | 减半 |  |
-| depreciate | 贬值 |  |
-| plunge (rapid) | 猛跌 |  |
-
-### 5.11d 波动·峰值·平稳（UP AND DOWN / STAYING THE SAME）
-
-| English | 中文 | 说明 / 例句 |
-| --- | --- | --- |
-| fluctuate / undulate | 波动 |  |
-| dip | 先降后升的小低谷 |  |
-| reach a peak / peaked | 到达峰值 |  |
-| bottom out | 触底 |  |
-| sink to a trough | 跌入谷底 |  |
-| level off | 趋平 |  |
-| remain constant/steady | 保持稳定 |  |
-
-### 5.11e 幅度副词（LEVEL OF CHANGE）
-
-| English | 中文 | 说明 / 例句 |
-| --- | --- | --- |
-| 小幅 | gently · gradually · slightly · steadily · a little |  |
-| 大幅 | suddenly · sharply · dramatically · steeply · abruptly · substantially |  |
-
-**幻灯片原例句（背下来直接用）：***Consumer demand will rise in the following months.*；*The number of complaints has been increasing since June.*（现在完成进行时）；*Our market share is expected to decline this year.*（is expected to 预测句式）；*The number of Windows users has plunged in the past two years.*；*Sales dipped in July but peaked again in December.*；*Customer satisfaction improved gradually for years until it decreased sharply in 2020.*（gradually + sharply 对比）
-
-### 5.12 阅读落地：为什么数据中心落户芬兰（B1/C1 双版精读）
-
-**文章结构（businessfinland.com, 2025-01-20）：**标题 *Cool, calm and connected: Why companies are placing their data centers in Finland*——四个自然优势 + 一组量化数字 + 政策引语。
-
-| English | 中文 | 说明 / 例句 |
-| --- | --- | --- |
-| ICT industry is heavy on the environment | ICT 产业环境负担重 | 总起句：servers consume massive amounts of electricity |
-| water is needed to cool the equipment | 冷却要耗水 | 与耗电并列的第二个环境成本 |
-| the explosion of generative AI | 生成式 AI 的爆发 | 加重大负担的表达 |
-| asking ChatGPT-4 to write a 100-word email | 让 GPT 写一封 100 词邮件 | ≈ 14 只 LED 灯亮 1 小时的电量 + 超过半升水 |
-| if 1 in 10 Americans asked once a week… | 每十个美国人每周一次 | 电量 ≈ 华盛顿特区全部住户 20 天用电；水 > 4.35 亿升 |
-| CO2 targets / accountability | 碳目标 / 问责压力 | 企业选址的两大推力 |
-| cool climate | 凉爽气候 | 天然免费冷源 |
-| affordable clean energy | 廉价清洁能源 | 芬兰电网低碳 |
-| abundant fresh water | 充足淡水 | 冷却资源 |
-| robust / excellent digital infrastructure | 扎实的数字基础设施 | connectivity 连通性 |
-| 50 construction-ready sites | 50 个可开工建设场址 | 小至小型、大到 1000 MW+ |
-| renewable energy · top-notch security | 可再生能源 · 顶级安全 | 投资推介标准三件套 |
-
-**B1 版用法：**同一事实用短句改写（如 *Servers use a lot of electricity. AI makes it worse.*），适合先读 B1 抓结构，再回 C1 采集高级表达（*stack it all together* 把数字加总、*staggering* 惊人的、*prime location* 优选地、*paywall* 付费墙）。
-
-### 5.13 Meeting 9 幻灯片原图（图表类型与描述变化）
-
-下面 4 页是 Meeting 9 幻灯片里「图表」部分的**原版画面**，与 5.11 的词库一一对应——描述变化时脑中过一遍这张图，用词就不会跑偏。
-
-## 典型例题与解析
+同时，临近 **Assignment 2（Nov 18，Moodle 10:00–22:00 开放）** 朗读测试时，可用 Meeting 5 的绕口令进行三档变速热身（`She sells seashells by the seashore` 练 `/ʃ/–/s/`、`Peter Piper picked...` 练 `/p/` 送气、`Red lorry, yellow lorry` 练 `/r/–/l/`、`Three thin thieves...` 练 `/θ/`），结合 recap 材料与 Padlet 句库逐句排查词重音与意群停顿。
 
 <div class="worked-example" markdown="1">
-<div class="example-label">例 1 改错并说明规则：Sales increased with 20% from 20 to 45 units. The number of customers were higher in March.</div>
+<div class="example-label">例题 · 工程图表描述错句精修与三段式口头示范</div>
 
-**解：**第一处 *increased with 20%* 介词错：幅度用 by，*increased by 20%*。若要表达区间用 from … to …：*Sales increased from 20 to 45 units.*
+**待修原句**：`As we can see, the amount of renewable plants increased with 10% from 30% to 40% in 2023. This proves that the government policy worked perfectly.`
 
-第二处 *The number of customers were* 主谓不一致：*the number of* 的中心词是 number，单数，改为 *was*。若写 *A number of customers were*（许多顾客）才用复数。
+**逐项修正与解析**：
 
-第三处隐含问题：*increased by 20%* 与 *from 20 to 45* 同时出现会自相矛盾（从 20 到 45 是增长 125%）。二者只能选一个口径。
+1. **可数性与量词**：`plants`（发电厂）为可数复数名词，不可用 `amount of`，应改为 `the number of renewable plants`。
+2. **百分比与百分点口径**：“从 30% 升至 40%”在百分比之间的绝对增量是 **`10 percentage points`**（若按相对增幅则是 `33.3%`），且“增长幅度”介词用 `by` 而非 `with`。
+3. **谨慎推论**：图表本身仅显示数值增长，将 `This proves that...` 改为 `which suggests that policy incentives may have accelerated deployment`。
 
-**通用思路：**先定口径（幅度／区间／终值）→ 选对应介词（by／from…to／to）→ 再查 the number of 的主谓一致。
-
-</div>
-
-<div class="worked-example" markdown="1">
-<div class="example-label">例 2 用三句话描述这张图（2010 至 2023 年芬兰可再生能源电力占比：25% → 40%，2019 年后急升），并按「引入—描述—解读」标注。</div>
-
-**解：**引入：*This chart shows the share of renewable electricity in Finland between 2010 and 2023.*
-
-描述：*The share rose steadily from about 25% to just over 40%, with a sharp increase after 2019.*（from … to … 表区间，steadily 表幅度，after 2019 标转折点）。
-
-解读：*What stands out is that most of the growth came after 2019, which suggests that policy changes played a role.*（what stands out 引出结论，which suggests 留余地）。
-
-**通用思路：**一句说明图是什么 → 一句说方向、幅度、转折 → 一句给谨慎的解读；三句之内不要出现两个以上数字口径。
+**规范口头示范（引入—描述—解读）**：
+*This bar chart compares renewable power share across Finland from 2019 to 2023. The share rose steadily from 30% to 40%—an increase of ten percentage points—while the number of grid-connected wind projects climbed sharply after 2021. What stands out is this post-2021 acceleration, which suggests that faster permitting and clean-grid demand worked together.*
 
 </div>
-
-<div class="worked-example" markdown="1">
-<div class="example-label">例 3 你要做 3 分 30 秒的演讲，写稿时该定多少词？给出分段字数与页数建议。</div>
-
-**解：**3.5 分钟 × 140 词／分钟 ≈ 490 词，取整 480 词（留切换与停顿余量）。
-
-分段：开场 30 秒 70 词；主体一 55 秒 128 词；主体二 60 秒 140 词；主体三 50 秒 116 词；结尾 25 秒 58 词。合计 3 分 40 秒、512 词，略超，可把主体二压到 130 词。
-
-页数：开场 1 页、主体 3 页（每点一页）、结尾 1 页，共 5 页；每页平均停留 40 秒，正好够讲清楚一个信息点。
-
-**通用思路：**先定总时长 → 乘 140 得词数 → 按段落比例分配 → 页数等于段落数（一点一页），最后按实际朗读复测一次。
-
-</div>
-
-<div class="worked-example" markdown="1">
-<div class="example-label">例 4 判断下列来源可否用于本作业，并说明理由：① 某风电企业官网的技术页面；② 国际能源署（IEA）2024 年报告；③ 维基百科「Wind power」条目；④ 期刊论文《Nordic wind power integration》。</div>
-
-**解：**① 不可用：商业网站（commercial website），数据服务于营销。② 可用：机构报告（organization report），有署名、年份与统计口径。③ 不可用：wiki，多人协作且随时改动，只能用来找线索，不能作引用来源。④ 可用：研究论文（research article），有同行评审与方法说明。
-
-补充做法：从③找到它引用的①与④，再回到原始来源核对数据——这正是 *double check* 的实际操作。
-
-**通用思路：**三问定生死——谁写的、数据从哪来、有没有年份与口径；三问全过才引用。
-
-</div>
-
-<div class="worked-example" markdown="1">
-<div class="example-label">例 · 用词库描述一张三阶段折线图</div>
-
-图：某 App 月活跃用户 2022-2025——2022 缓升，2023 中段暴涨，2024 后回落趋平。
-
-**解（三段式 + 词库替换）：**① 开头点题：*This line graph shows our monthly active users from 2022 to 2025.*② 分段描述：From 2022 to mid-2023, the number **climbed steadily**. Then it **soared** after the AI feature launch, nearly **doubling** within a year. Since 2024, however, it has **declined slightly** and **levelled off** around 4 million.③ 收尾：Overall, growth was **gradual** at first but turned **dramatic** in 2023.——每段动词都标注了「速度」（steady/rapid/unsteady），这正是 5.6 的三类词。
-
-</div>
-
-## 本讲方法清单
-
-### 演讲准备五步
-
-1. 选主题并写一句主张（这次演讲要让人记住哪一件事）
-2. 找 3 个可信来源，每个来源记下机构、年份、关键数字
-3. 按五段分配秒数与词数，总词数控制在 400 至 520
-4. 每段配一页幻灯片，页面只放结论与数据，讲稿留在嘴里
-5. 按 130 至 150 词／分钟朗读复测，超时按「例子→背景→细节」顺序删
-
-### 图表句四查
-
-- 口径对不对：幅度用 by，区间用 from … to，终值用 to
-- 主谓一致：the number of 单数，a number of 复数
-- 单位与百分比：percent 与 percentage point 不混用
-- 解读留余地：suggests／may，而不是 proves
-
-### 发音考前热身
-
-- 四个绕口令各三档速度，每档录 10 秒
-- Padlet 上的句子逐句朗读，标出难词并单独练
-- 只查一个音（如 /θ/ 或 /ʃ/），不要一次改全部
-- 测试当天提前 10 分钟测试麦克风，10:00 至 22:00 窗口内提交

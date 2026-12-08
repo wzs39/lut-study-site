@@ -1,342 +1,245 @@
 ---
 id: 30332/ai-in-studies
-course_id: '30332'
+course_id: "30332"
 slug: ai-in-studies
 chapter: 第 3 章 AI 生成内容与使用规范
 order: 6
 archetype: stem
-quality: migrated
+quality: handcrafted
 title: 第 6 讲 · 在学习中使用 AI：提示技巧与成绩说明
 subtitle: 'Using AI in Studies: Prompting Techniques and Course Grades'
-tldr: 前五讲都在讲“用哪个工具、怎么用”
+tldr: 区分 AI“偷懒路径”与“批判路径”，掌握反顺从提示、幻觉核查、四大高阶提示技术及课程成绩核算方法。
 prerequisites:
-- 已掌握「学习工具与 AI」前面章节核心内容
+  - 已掌握前 5 讲办公软件、演示设计与跨模态 AI 合规基础规则
+  - 具备基本课程作业写作、文献核查与英语读写能力
 outcomes:
-- 区分 AI 的“偷懒路径”与“批判路径”，并为自己的每次使用定位
-- 写出带角色、上下文、样例与追问的提示词，拿到可用于学习的反馈
-- 识别 AI 的偏见与幻觉，并知道“永远不要引用 AI 本身”
-- 用 chain-of-thought、few-shot、reverse prompting、role-play 四种技巧完成一次面试演练
-- 读懂成绩表，算出一门课的总分构成与目标分数
+  - 精准辨析 AI 使用中的“偷懒路径”与“批判路径”，以能否脱稿阐述结论作为真懂试金石
+  - 运用人格化提示（Persona Prompting）与三轮反驳追问破除大模型的“有帮助顺从陷阱”
+  - 结合上下文工程、思维链（CoT）、少样本提示与反向提示构建高稳定度学术辅助提示词链
+  - 熟练实施语音角色扮演（Role-play）与逐字记录（Transcript）复盘训练，并严守“不引用 AI 本身”原则
+  - 依据在线考试与项目两项分值估算课程总分，并在 Moodle 页面核对官方评定权重
 exam_points:
-- tier: must
-  title: 偷懒路径 vs 批判路径；“有帮助”陷阱与 persona prompting；幻觉机制与
-  detail: 偷懒路径 vs 批判路径；“有帮助”陷阱与 persona prompting；幻觉机制与“不引用 AI”；四种技巧（chain-of-thought、few-shot、reverse prompting、role-play）；上下文工程的三类材料；成绩构成与总分计算。
-- tier: warn
-  title: 易错 1
-  detail: 把 AI 当事实检索系统。它是文本预测机器；所有数字、引文、文献都要回原文核对。
-- tier: warn
-  title: 易错 2
-  detail: 把“AI 说我对”当反馈。模型倾向于顺从；要拿到真实反馈，必须明确要求批评并给出角色。
-- tier: warn
-  title: 易错 3
-  detail: 第一次回答就用。课件要求迭代：论证反面、列出薄弱点、改写给不同受众。
-- tier: warn
-  title: 易错 4
-  detail: 把 2.5 倍权重当成官方规定。它来自成绩表数值归纳；以课程页与教师说明为准。
-- tier: warn
-  title: 进阶
-  detail: 能把“上下文工程 + 少样本 + 反向提示”组合成一条提示词链，完成从模糊需求到可用产出的全过程。
+  - tier: must
+    title: 偷懒路径（Lazy Path）与批判路径（Critical Path）的本质差异
+    detail: 偷懒路径指让 AI 直接替代思考生成答案且不复核（侵蚀批判思维）；批判路径指用 AI 检验理解、挑战假设与暴露盲点，判断试金石是“合上电脑后能否独立脱稿讲清”。
+  - tier: must
+    title: 顺从偏见（Helpful Trap）与人格化严苛批评提示（Persona Prompting）
+    detail: 大模型因训练目标被设计成倾向奉承和给出安全正面答复；必须通过**人格化提示**明确赋予苛刻角色（如录用率 <5% 的顶级期刊主编）并声明 `"I can handle difficult feedback"`，方能获取真实有效的批判反馈。
+  - tier: must
+    title: 幻觉（Hallucination）与“严禁将 AI 列为文献来源”铁律
+    detail: 语言模型是**概率文本预测机器而非事实检索库**，会自信地编造出看似严丝合缝的数据与 DOI；必须回到原始出版物逐条核实事实，且**永远不得在参考文献中引用 AI 本身**。
+  - tier: must
+    title: 四大进阶提示工程技术（Context / CoT / Few-shot / Reverse Prompting）
+    detail: 上下文工程提供课程标准/语料样本；**思维链（CoT）**要求模型逐步展示推理上下文减少跳跃；**少样本（Few-shot）**同时提供好样例与坏样例锁定输出水准；**反向提示**让模型动笔前先反问补齐关键背景。
+  - tier: warn
+    title: 把 CT30A1000 成绩表反推公式当成一成不变的硬性规定
+    detail: 根据成绩表数值可归纳出在线考试与项目满分为 20 分、总分 `2.5 × (Exam + Project)` 与 ≥90 分对应等级 5；但这属于数值反推结论，实际学期的权重分档仍须以 Moodle 课程主页及教师公布为准。
 practice:
-- id: q1
-  prompt: 用一句话区分偷懒路径与批判路径，并给你自己最近一次使用 AI 的经历定位。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: 偷懒路径＝用 AI 产出替代自己的思考（生成即交差）；批判路径＝用 AI 暴露自己的盲点（检验、挑战、对照）。定位看“合上电脑还能不能讲出来”。
-- id: q2
-  prompt: 写出一个 persona prompt，要求 AI 以“顶级期刊主编、录取率低于 5%”的标准批评你的报告。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: 示例：“Act as the chief editor of a top-tier journal with an acceptance rate below 5%. Be hyper-critical of my methodology, logical leaps and citation rigor. I can handle difficult feedback. Do not rewrite my text; list the ten weakest points with locations.”
-- id: q3
-  prompt: 解释幻觉的机制，并说明为什么“不要引用 AI 本身”。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: 机制：AI 是文本预测机器而非事实检索系统，它会生成“看起来合理”的下一个词，因此可能编造事实与文献。不能引用 AI 本身，因为 AI 不是可核查的来源；必须引用它指向的原始文献，并核对原文。
-- id: q4
-  prompt: 用 reverse prompting 设计一段提示词，让 AI 在开始前先问你五个问题。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: 示例：“I need to write a 10-page course report on AI in studies, but I am not sure about the scope. Before you start, ask me any information you need to do a good job — audience, course requirements, available sources, deadline, and what I find difficult.”
-- id: q5
-  prompt: 已知在线考试 18 分、项目 17 分，按成绩表归纳的关系算总分与等级；再倒推“想拿 5 分，项目最低要多少”。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: 总分 = 2.5 × (18 + 17) = 87.5，课程等级 4（表中 86.68、88.33 为 4）。想拿 5（≥90），两项合计需 ≥36；考试 18 时项目至少 18，即 2.5 × 36 = 90。
+  - id: q1
+    prompt: 请分别用一句话界定 AI 学习中的“偷懒路径”与“批判路径”，并说明当一个同学在准备专业课口头答辩前使用 AI 时，两种路径的具体行为分界线在哪里。
+    hint: 紧扣“替代思考 vs 暴露盲点”以及“合上电脑能否口头独立复述论证”这一检验标准回答。
+    answer: 偷懒路径指直接令 AI 生成完整答案、综述或报告草稿并跳过思考与验证（被动消费，削弱个人判断力）；**批判路径**指将 AI 当作磨刀石，用以检测自己论证的薄弱点、反向质疑假设或转换复杂度检验掌握程度。**行为分界线**：准备答辩时，偷懒路径是直接背诵 AI 吐出的段落；批判路径是先自己写好答辩提纲，再让 AI 扮演考官追问三个最刁钻漏洞、并在合上电脑后能够脱稿流利回应每处质疑。
+  - id: q2
+    prompt: 直接向大模型输入 `"Check my essay."` 往往只能得到毫无营养的表扬（“有帮助陷阱”）。请改写为一段高强度的英文 **Persona Prompt**，同时叠加三轮必问的迭代挑战指令，逼迫模型输出真正有价值的修改位置。
+    hint: 角色设定可采用录用率低于 5% 的期刊主编，并结合反面论证、三个薄弱事实点以及跨受众改写三项迭代追问。
+    answer: 第一轮 Persona Prompt：`"Act as the chief editor of a top-tier engineering journal with an acceptance rate under 5%. Be hyper-critical of my methodology, logical leaps, and citation rigor. I can handle difficult feedback. Do not rewrite my text; list the 8 weakest points with exact section locations."` **随后三轮挑战追问**：（1）`"Argue the opposite viewpoint against my main conclusion in 150 words."`（强制反向攻击）；（2）`"List three factual points where my summary might be weak or lacks verifiable evidence."`（锁定证据漏洞）；（3）`"Re-write this core explanation first for a high school student and then for a domain expert."`（跨复杂度检验抽象层级掌握度）。
+  - id: q3
+    prompt: 从大模型底层运行原理的角度解释为什么 AI 会“极其自信地编造出一条格式完美但现实中根本不存在的学术论文（幻觉）”，并写出你在写报告时的两条核心防线。
+    hint: 区分“自回归文本预测机器”与“确定性事实数据库”，并给出源头核对与禁止引用 AI 本身两条铁律。
+    answer: 幻觉原理：大语言模型本质上是**概率文本预测机器（next-token prediction）**而非检索真实知识的数据库。它在生成参考文献时，只是基于训练语料中的统计模式拼接出“看起来最符合学术格式且与主题语义连贯”的作者名、期刊卷期和 DOI 字符串，完全不验证该文献在现实世界是否客观存在。**两条核心防线**：（1）**逐条溯源核实**：将模型提供的每一条数据、年份与参考文献放回 Primo、DOI 官网或原始 PDF 核对作者、卷期与实质结论；（2）**禁止引用 AI 本身**：绝对不得在论文正文或文末文献列表中将 ChatGPT/Copilot 列为学术来源。
+  - id: q4
+    prompt: 你在五天后要参加一家芬兰科技公司的软件开发暑期实习线上英文面试，目前对自我表达尚无把握。请综合设计一条融合 **Reverse Prompting（反向提示）+ Role-play（角色扮演）+ 语音 Transcript 复盘** 的三步演练流程。
+    hint: 先让 AI 提问补齐招聘广告与 CV 上下文，再切入语音对话模拟，最后将逐字记录粘回文本精修。
+    answer: 第 1 步（反向提示补全上下文）：在文本聊天输入 `"I have a software trainee interview in 5 days. Before starting prep, ask me any questions you need (job ad, my CV, project depth, weak areas) to tailor a realistic mock interview."` 并逐一如实回答并上传岗位说明与简历；**第 2 步（四要素角色扮演 + 语音实战）**：切换到**语音 AI 对话**，明确设定人设（直接、讲究效率的芬兰研发主管）、双方关系（首次技术面）、对话内容（围绕简历项目与代码排查）及场景（30 分钟线上英文面试，目标是拿到二面）；**第 3 步（Transcript 文本复盘）**：语音结束后将完整**逐字记录（transcript）**粘贴回文本聊天，要求 AI `"Review this transcript and give me specific, brutal feedback on what I did well, where my answers were vague, and three improvements"`，将模糊回答重构为结构化事例后再次演练。
+  - id: q5
+    prompt: 根据 CT30A1000 课程成绩表的数据归纳规律（在线考试与项目满分为 20 分，总分 = `2.5 × (Exam + Project)`，总分 ≥90 对应等级 5，约 86–89 对应等级 4），若某同学在线考试已得 17.0 分，他至少要在项目拿到多少分才能拿到等级 5？若他想确保等级 4，项目最低需多少分？请同时写明使用该公式时的前提边界提醒。
+    hint: 解不等式 `2.5 × (17.0 + Project) ≥ 90`，并注意提醒该 2.5 倍关系来自成绩表反推、最终以课程主页公式为准。
+    answer: 冲击等级 5（总分 ≥ 90）：需 `2.5 × (17.0 + Project) ≥ 90`，即两项合计 `17.0 + Project ≥ 36.0`，故项目至少需要 **19.0 分**（总分恰好 90.0 分）。**稳拿等级 4（按表中约 86.68 起评，对应约 86 分以上）**：若按总分 ≥ 86.0 估算，两项合计需 ≥ 34.4，即项目至少需要 **17.4 分**（`2.5 × (17.0 + 17.4) = 86.0`）。**边界提醒**：上述 20 分单项上限、2.5 倍权重系数及 ≥90 对应等级 5 均是根据历史成绩表样本反推得出的经验关系，并非硬性官方章程；学期实际评分细则与权重如有调整，务必以 Moodle 课程页及教师公告为准。
 glossary:
-- en: prompt
-  zh: 提示词
-  note: The instruction given to an AI; output quality reflects input quality.
-- en: lazy path
-  zh: 偷懒路径
-  note: Generating final answers or drafts without review; passive consumption.
-- en: critical path
-  zh: 批判路径
-  note: Using AI to test understanding and challenge assumptions; active learning.
-- en: helpful trap
-  zh: 有帮助陷阱
-  note: AI tends to be agreeable, giving positive feedback the user wants to hear.
-- en: persona prompting
-  zh: 人格化提示
-  note: Assigning a critical role, e.g. a chief editor with a 5% acceptance rate.
-- en: hallucination
-  zh: 幻觉
-  note: Plausible-sounding but false information generated by an AI.
-- en: bias
-  zh: 偏见
-  note: Patterns in training data that reproduce stereotypes or oversimplification.
-- en: context engineering
-  zh: 上下文工程
-  note: 'Providing all context needed: guidelines, tone, transcripts, specifications.'
-- en: chain-of-thought
-  zh: 思维链
-  note: Asking the AI to walk through its reasoning step by step.
-- en: few-shot prompting
-  zh: 少样本提示
-  note: Including good and bad examples in the prompt.
-- en: reverse prompting
-  zh: 反向提示
-  note: Asking the AI to request the information it needs before answering.
-- en: role-play
-  zh: 角色扮演
-  note: AI plays a recruiter or client; you practise a real situation.
-- en: transcript
-  zh: 逐字记录
-  note: The text of a spoken practice session, used for feedback.
-- en: online exam
-  zh: 在线考试
-  note: One of the two graded components; 20 points maximum in the grade table.
-- en: course total
-  zh: 课程总分
-  note: Course total - Max 100; in the table 2.5 × (exam + project).
-- en: course grade
-  zh: 课程等级
-  note: 0–5 scale; 5 corresponds to about 90 points and above in the table.
+  - en: Lazy Path vs Critical Path
+    zh: 偷懒路径与批判路径
+    note: 前者用 AI 替代思考直接交差导致认知萎缩；后者用 AI 暴露盲点、挑战假设实现主动学习。
+  - en: Helpful Trap
+    zh: 有帮助陷阱（顺从偏见）
+    note: 大模型倾向于迎合用户给出客套夸奖与安全答案，导致难以获得真正犀利的修改反馈。
+  - en: Persona Prompting
+    zh: 人格化提示
+    note: 为模型设定高标准专业角色（如严苛审稿主编）以突破顺从陷阱、提高反馈锐度的方法。
+  - en: Hallucination
+    zh: 模型幻觉
+    note: 文本预测机器生成看似合情合理实则完全虚构的事实、数字或参考文献条目的固有缺陷。
+  - en: Algorithmic Bias
+    zh: 算法与语料偏见
+    note: 训练文本中残留的历史、性别、地域或文化刻板印象在模型输出中的放大再现。
+  - en: Context Engineering
+    zh: 上下文工程
+    note: 向模型系统性喂入评分标准、语气样本、访谈记录与规范手册以消除“互联网均值腔”的做法。
+  - en: Chain-of-Thought (CoT)
+    zh: 思维链提示
+    note: 要求 AI 在作答前逐步展示推理过程，从而生成中间上下文并暴露逻辑跳跃的技术。
+  - en: Few-shot Prompting
+    zh: 少样本提示
+    note: 在提示词中同时展示“好样例”与“坏样例”，以实例锚定输出品质的高效方法。
+  - en: Reverse Prompting
+    zh: 反向提示
+    note: 允许并指令模型在动手生成结果前主动向用户发问以补齐模糊任务所需全部条件。
+  - en: Role-play & Transcript
+    zh: 角色扮演与逐字记录
+    note: 在语音对话中模拟高压力真实交谈后，将全部文字实录导入文本模型进行逐句诊断训练。
 sources:
-- file: Lecture 6 Using AI in studies.pdf.txt
-  pages: p3–p4
-  note: AI 不读心、输出反映输入；偷懒路径与批判路径
-- file: Lecture 6 Using AI in studies.pdf.txt
-  pages: p5
-  note: “有帮助”陷阱；persona prompting 的主编示例
-- file: Lecture 6 Using AI in studies.pdf.txt
-  pages: p6
-  note: 迭代与挑战：三种追问方式
-- file: Lecture 6 Using AI in studies.pdf.txt
-  pages: p7–p8
-  note: AI 复制人类偏见；幻觉与“核对来源、不引用 AI”
-- file: Lecture 6 Using AI in studies.pdf.txt
-  pages: p9–p10
-  note: 上下文工程的原则与销售邮件示例
-- file: Lecture 6 Using AI in studies.pdf.txt
-  pages: p11
-  note: 思维链：让它逐步讲出思考过程
-- file: Lecture 6 Using AI in studies.pdf.txt
-  pages: p12–p14
-  note: 少样本提示、反向提示、给 AI 角色
-- file: Lecture 6 Using AI in studies.pdf.txt
-  pages: p15–p16
-  note: 角色扮演的四个准备项、语音对话与 transcript 反馈
-- file: 8_Course Grades_1_20261115CourseGrades.pdf.txt
-  pages: p1–p2
-  note: 成绩表六列、考试与项目得分、总分与课程等级
-- file: （跳过）
-  pages: p1、p17
-  note: 封面与结束空白页
-- file: （补充）
-  pages: —
-  note: 2.5 倍权重、20 分上限与 90 分对应 5 的结论，均由成绩表数值归纳；报告与图片版权相关提醒为跨讲衔接
+  - file: Lecture 6 Using AI in studies.pdf
+    pages: p3–p16
+    note: 偷懒/批判路径、顺从陷阱、幻觉偏见、上下文工程、CoT、少样本、反向提示与语音角色扮演
+  - file: 8_Course Grades/1_20261115CourseGrades.pdf
+    pages: p1–p2
+    note: 课程总分结构（Online Exam、Project Points、Course Total、Course Grade）样本数据
 ---
 
-## 一、AI 不会读心
+## 1. 统计预测本质与“偷懒路径 vs 批判路径”
 
-AI 依据它从海量数据中学到的统计模式运作；除非你明确说明，它**不理解你的潜在意图或困惑**。因此，**AI 的输出质量是你输入质量（提示词）的直接反映**。
+驾驭学习中 AI 助手的第一道认知关卡，是摒弃“AI 能读懂我的潜台词”的幻觉。大语言模型依托海量语料中的统计模式进行预测，如果你未写明受众、标准、语气与前置约束，它就只能返回一段放之四海皆准的平庸综述——**AI 输出质量永远是你输入质量（Prompt Quality）的直接镜像**。
 
-这条听起来像常识，但它解释了一个常见体验：你觉得“AI 很笨”，往往是因为你只说“帮我看看这段”，没有说你是谁、给谁看、要达到什么标准。
+在实际学业场景中，学生使用 AI 会迅速分化出两条结果截然相反的道路：
 
-## 二、AI 是一面镜子：两条路径
+| 对比维度 | 偷懒路径（Lazy Path） | 批判路径（Critical Path） |
+|---|---|---|
+| **典型做法** | 让 AI 直接生成实验答案、摘要或报告草稿，未经深度审查即复制交差 | 让 AI 检验自身思路漏洞、模拟对立视角质疑假设，或充当严格代码审查员 |
+| **认知后果** | 被动消费成品，深度思考能力与基础工程直觉持续退化 | 主动建构知识，暴露自身逻辑盲点并迫使认知结构不断加固 |
+| **危险假象** | 盯着生成文本觉得“写得真有道理”，一合上电脑自己却讲不清 | 能够敏锐指正“AI 在第 3 段偷换了边界条件”，并独立推翻修改 |
+| **核心检验标准** | **AI 是否替代了你本该亲自完成的思考？** | **AI 是否成功暴露并修复了你原本看不见的盲区？** |
 
-课件把使用方式分成两条路，这是本讲的核心对照：
+判断自己此刻正走在哪条路径上，只需要一个极简测试：**合上笔记本电脑屏幕，你能否向同学或教师流畅复述并捍卫刚才定稿的结论与推导逻辑？**能，属于批判路径；不能，就已落入偷懒路径。
 
-| 维度 | 偷懒路径（Lazy Path） | 批判路径（Critical Path） |
-| --- | --- | --- |
-| 做法 | 用 AI 生成最终答案、摘要或草稿，且不 review | 用 AI 检验你的理解、挑战你的假设、生成不同视角 |
-| 后果 | 被动消费，批判性思维被侵蚀 | 主动学习，批判性思维被保留甚至加强 |
-| 典型信号 | 你读 AI 的答案时“觉得懂了”，但合上电脑说不出来 | 你能指出 AI 哪一句错了、为什么错 |
-| 判断标准 | 产出是否取代了你的思考 | 产出是否暴露了你的盲点 |
+## 2. 突破“有帮助陷阱”：人格化提示与三轮挑战迭代
 
-> **一句话判断**：用完 AI 后，你能不能在不看屏幕的情况下把结论讲给别人听？能，是批判路径；不能，是偷懒路径。
+初次用大模型检查论文草稿时，学生常会困惑为何输入 `"Check my essay."` 后得到的几乎全是温和的鼓励和无关痛痒的套话。这源于语言模型的结构性设计偏差——**有帮助陷阱（Helpful Trap）**：模型经过对齐训练以最大化用户满意度，天生倾向于顺从、礼貌与迎合你似乎想听到的肯定结论。
 
-## 三、提示词的第一课：躲开“有帮助”的陷阱
+破解顺从偏见的标准手法是**人格化提示（Persona Prompting）**配合**“不接受第一版答案”的三轮反驳迭代**：
 
-课程内容说明一个结构性偏差：AI 被设计成**顺从、有帮助**，它最大化“正面交互”的可能性；训练数据也让模型倾向于给出正面反馈或安全答案，因为那看起来是用户想听的。结果是你问“我这篇写得好吗”，它大概率说“很好”。
+- **设置残酷批判人设**：明确指令模型放弃礼貌，扮演特定严苛角色，并显式解除它的冒犯顾虑。例如对比普通指令 `"Check my essay."`，高阶指令应写作：`"Act as the chief editor of a top-tier academic journal with an acceptance rate under 5%. Be hyper-critical of my methodology, logical leaps, and citation rigor. I can handle difficult feedback."`
+- **连续执行三项反驳追问**：拿到任何重要产出后，绝不直接采纳第一轮输出，必须继续下达三条压力测试指令：
+  1. `"Argue the opposite viewpoint."`（强制站到对立面反驳我的主论点，检验防线坚固度）；
+  2. `"List three factual points where my summary might be weak."`（点名摘要中最薄弱、最缺实证支撑的三处具体位置）；
+  3. `"Re-write this explanation for a high school student and then for a domain expert."`（要求模型在极简通俗版与专业严谨版之间切换——如果你能准确分辨两版改写是否失真，才说明你真正吃透了概念层级）。
 
-解法是**人格化提示（persona prompting）**——主动要求残酷、诚实的反馈。课件给了对照：
+## 3. 幻觉、偏见防御与四大高阶提示技术
 
-| 不要这样写 | 这样写 |
-| --- | --- |
-| “Check my essay.” | “I want you to act as the chief editor for a top-tier academic journal. Your acceptance rate is less than 5%. Be hyper-critical of the methodology, logical leaps, and citation rigor. I can handle difficult feedback.” |
+在利用模型展开高强度学习协作时，还必须警惕大模型固有的两大底层缺陷，并掌握四套工程级的提示技术栈。
 
-为什么有效：角色改变了模型对“什么算好答案”的取样范围；明确的“我承受得住”解除了它“不要冒犯用户”的倾向。
+### 3.1 偏见（Bias）与幻觉（Hallucination）双防线
 
-## 四、迭代与挑战：不要接受第一个答案
+由于训练数据汇总了互联网海量人类历史文献，大模型天然携带文化、性别、地域与职业层面的刻板印象，学生必须作为**怀疑的读者（skeptical reader）**主动追问：*“这个方案是否隐含了偏见或过度简化了某类群体？”*
 
-课件的操作很具体：永远不要接受第一个回答，要求 AI 做三件事——
+更致命的风险是**幻觉（Hallucination）**：语言模型会以极度流畅且自信的口吻编造出看似严丝合缝的数据与学术论文。应对幻觉的纪律只有两条且零妥协空间：**① 永远回溯一手原始文献或实验记录核实每条数字与引文；② 永远不要在学术参考文献中把 AI 工具本身当成事实来源引用**。
 
-1. “Argue the opposite viewpoint.”（论证相反观点）
-2. “List three factual points where my summary might be weak.”（列出我的摘要可能薄弱的三个事实点）
-3. “Re-write this explanation for a high school student and then for a domain expert.”（先写给高中生，再写给领域专家）
+<details class="deep-dive" markdown="1">
+<summary>深水解析：自回归逐词预测为何必然产生幻觉，以及思维链（CoT）的作用机理</summary>
 
-第三条的作用是**强制 AI 综合并调整复杂度**，同时检验你和它是否真的理解——如果你能看出两版差别在哪，说明你掌握了抽象层级。
+大语言模型并不是查询结构化 SQL 数据库的“事实搜索引擎”，而是一个**逐词概率预测机器（Autoregressive next-token predictor）**。当它撰写一篇气候或软件工程综述时，它并没有在后台预先检索验证真伪，而是根据已生成的上文序列，逐个挑选在统计分布上“衔接最自然、最像资深学者笔法”的词元。正因如此，它能够完美拼出像 `(Smith et al., 2021, Journal of Systems, pp. 112–128)` 这样格式逼真却查无此文的“幽灵文献”。
 
-## 五、AI 会复制人类的偏见
+理解这一原理，也就能瞬间明白**思维链（Chain-of-Thought, CoT）**为什么能大幅提升复杂理工科解题准确率：当你在提示词加上 `"Before you respond, please walk me through your thought process step by step."` 时，模型被迫把隐含的中间推导写到输出流里——这些写出来的中间步骤瞬间变成了后续词元预测的“高质量显性上下文”，既降低了跨步跳跃错误，也让你得以像审查代码一样看清模型“黑箱”里的每一步隐含假设。
 
-大语言模型训练所用的巨量文本，反映了人类写作中历史、文化与社会层面的偏见。课件要求你做一个**怀疑的读者**，每次都问：**“这个答案是否在延续某种刻板印象或过度简化？”**
+</details>
 
-实践建议：让 AI 生成“有哪些群体可能被这个方案忽略”，或要求它列出反面案例；对涉及性别、国籍、年龄、专业的概括尤其警惕。
+### 3.2 四大高阶提示工程技术（Context / CoT / Few-shot / Reverse）
 
-## 六、AI 可以很自信，但仍然是错的
+把零散的聊天技巧升级为可稳定复用、摆脱“浓重 AI 模板腔”的专业指令，依赖于以下四类工具的组合：
 
-幻觉（hallucination）的机制：AI 是**文本预测机器，不是事实检索系统**；它可以生成听起来合理但完全错误的信息。
+| 高阶提示技术 | 核心操作句式 / 行动 | 解决的关键痛点 | 学习迁移示例 |
+|---|---|---|---|
+| **上下文工程（Context Engineering）** | 向对话喂入背景材料全集：格式指南、个人语气样本、对话实录与规格说明 | 消除模型凭空胡编的“互联网通稿腔”，确保结果精准贴合局部场景 | 写报告点评时同时挂载课程评分标准（Rubric）与官方作业指导书 |
+| **思维链（Chain-of-Thought）** | 添加 `"Before answering, walk me through your thought process step by step."` | 避免模型直接吐出错误结论而跳过关键前提条件 | 调试算法或逻辑证明题时，令其逐步暴露每一步推理依据 |
+| **少样本提示（Few-shot Prompting）** | 同时给出 `Good example` 与 `Bad example`，要求 `"Follow the good and steer clear of the bad"` | “一个精准样例胜过十句抽象形容词”，快速锁死语气与长度格式 | 在写实习申请邮件前附上自己最满意的旧邮件与一份废话连篇的劣质模板 |
+| **反向提示（Reverse Prompting）** | 末尾追加 `"Before you get started, ask me any information you need to do a good job."` | 解决你自己还没想清楚需求边界时，模型直接按模糊猜测瞎写的浪费 | 论文开题或项目立项前，先让 AI 反问你 5 个关键约束后再给方案 |
 
-处理规则只有两条，但必须执行：**永远核对来源**（引文或原文），确认 AI 输出有效；**永远不要引用 AI 本身**作为学术来源。
+此外，在提示词中指定专业领域身份（`"Act as a professional [Field] expert"`）能有效收窄模型激活的知识子集，进一步配合“角色 + 任务 + 上下文 + 输出格式 + 否定约束”构成稳健提示链。
 
-> **最危险的组合**：流畅的表达 + 具体的数字 + 看似规范的参考文献。三者都能被生成，三者都必须回到原始来源核对。
+## 4. 语音角色扮演与课程成绩计算模型
 
-## 七、上下文工程（context engineering）
+在求职面试、客户沟通或外语答辩等高压力实时表达训练中，文字聊天往往难以还原现场临场感。本讲推荐了一套极为有效的**“语音 Role-play + 文本 Transcript 复盘”双阶段训练法**：
 
-原则：把 AI 成功完成任务所需的**全部上下文**都给它。课件的对照很直观：通用输出 “Write me a sales email.” 一听就像 AI 写的；好的输出要先告诉 AI“你平时是怎么说话的”。做法是上传品牌指南、你的语气说明，或你自己的写作样本。
+1. **四要素准备人设包**：书面写明 AI 的**人设性格**（如严谨直接、容忍度低的招聘主管）、**双方关系**（初次面试或长期合作）、**谈话核心内容**（技术实习岗位）及**情境目标与附件**（30 分钟线上面试、目标拿二面，并附上岗位 JD 与个人简历）。
+2. **语音实时对抗演练**：将人设包输入具备**语音聊天（Voice mode）**功能的 AI，进行 10–15 分钟无停顿即时口语应答，专练反应速度与脱口而出的胆量。
+3. **导入逐字记录（Transcript）精细复盘**：结束语音通话后，将系统保存的对话逐字文本粘回文字对话框，下达具体复盘要求：`"Review this transcript and give me specific feedback on what I did well and where I need to improve."` 令其精确指出最含糊、缺乏证据的三处回答，重构后再开下一轮语音演练。
 
-课件给了一个完整的“上下文工程”示例：提示词写成“Write me a sales email from our brand voice guideline...”，并上传或写出指南；“...that references the discussion I had with this customer...”，上传销售通话记录；“...also reference our product specifications whichever we referenced in the call.”，给 AI 访问产品信息。结果是：个性化、领域特定、听起来像你写的输出。
+### 4.1 CT30A1000 课程成绩构成与目标倒推
 
-迁移到学习场景：写课程报告时，把课程的学习成果、评分标准、教师给的范例一起给 AI，让它按“这门课的标准”提意见，而不是按“互联网的平均标准”。
+CT30A1000 的课程考核结构在成绩表中清晰拆分为两大核心组成部分：**在线考试（Online Exam）**与**课程项目（Project）**（对应表中六大关键列：`Online Exam`、`Online Exam Grade`、`Project Points`、`Project Grade`、`Course total - Max 100` 与 `Course Grade`）。
 
-## 八、思维链（chain-of-thought）：让它把思考说出来
+<details class="deep-dive" markdown="1">
+<summary>深水解析：从历史成绩表数值归纳的算分模型与目标等级倒推策略</summary>
 
-“Thinking out loud”常常带来解题的突破。做法是在提示词里加一句：**“Before you respond, please walk me through your thought process step by step.”**
+对比历史成绩表样本中的多组记录（例如一组 `考试 18.17 + 项目 20.0 → 总分 95.43` 与另一组 `考试 19.17 + 项目 19.0 → 总分 95.43`，两组输入和同为 `38.17` 且最终总分完全相等），可精确反推出该样本成绩表所遵循的算分规律（注：**该 2.5 倍关系为基于样本表数值的反推归纳，实际学期具体权重务必以 Moodle 官方课程页及教师说明为准**）：
 
-为什么对 AI 有效：AI 是逐词预测，它**并不预先想好答案**；把中间步骤写出来，等于给它更多的“预测上下文”，也让推理中的跳跃暴露出来。结果是你能看到“黑箱”里有什么，从而评估答案中的假设与逻辑。
+- **单项满分与等权合成**：在线考试与项目满分为 **20 分**；课程总分（满分 100） = **`2.5 × (Online Exam + Project Points)`**。
+- **等级换算阈值**：在表内记录中，总分 `91.25` 及以上（例如考试 `16.67` 配项目 `20` 得 `91.68`）稳获最高等级 **5 分**；`86.68` 与 `88.33` 对应等级 **4 分**（与常见的 90% 对应 5 档、80% 对应 4 档、70% 对应 3 档分档区间吻合）。
+- **实战备考启示**：若目标冲击满绩 **5 分（≥ 90 分）**，则两项得分之和须达到 **`≥ 36.0 分`**。通常项目部分在按步骤认真打磨后较易拿取 `18–20` 分，这意味着在线考试只要稳扎稳打拿到 `16–18` 分以上即可锁定 5 分。考前复习应优先攻克“稳定拿分的高频基础规则与案例分析题型”，切勿本末倒置死磕偏角细枝末节。
 
-### 九、少样本提示（few-shot prompting）
+</details>
 
-课件说得很直白：AI 的基础回答“听起来像互联网”，而大部分人对 AI 的直觉是错的。做法是先想清楚你要什么样的输出，然后把**好样例**放进提示词：“here is how the good answer look to me...”，再把**坏样例**放进去：“here is how the bad answer look to me...”，最后要求：“Please follow the good example and steer clear of this bad example.”
+## 5. 全课 AI 学习闭环与实战演练
 
-这是最省时间的技巧之一：一个样例胜过十句形容词。
+将 CT30A1000 全六讲串联起来，便形成一条可贯穿整个本科与研究生阶段的数字工程学习闭环：**选对官方平台（第 1 讲）→ 用规范模板与数据工具制作草稿（第 2–4 讲）→ 遵循媒介许可生产视觉素材（第 5 讲）→ 走批判路径结合高阶提示压榨出文档漏洞，回溯一手源头核实后附带合规 AI 声明提交（第 6 讲）**。
 
-### 十、反向提示（reverse prompting）
-
-AI 不会主动问你问题，除非你**允许**它问。做法是告诉它：在开始前，把它做出好答案所需要的信息问清楚——**“And before you get started, ask me any information you need to do a good job.”**
-
-这条特别适合“你自己也没想清楚”的任务（选题、研究问题、报告结构）：让 AI 先问你五个问题，往往比你自己憋一小时更有用。
-
-### 十一、给 AI 一个角色
-
-给 AI 一个角色，能帮它调动相关知识并建立联系：“I want you to be a professional [Expertise Field] expert.” 或 “I want you to be a [famous person].” 这会给你一个“别人会怎么解决这个问题”的视角，并把它的知识范围收窄到该专业。
-
-### 十二、角色扮演：为真实场景排练
-
-课件把 role-play 拆成四个准备项，这套结构可以直接用于面试、客户电话、导师会谈：
-
-1. **给 AI 一个人设**（招聘者、客户、老板），写清这个人的性格、沟通风格、情绪倾向；
-2. **写清你们的关系**（第一次面试、长期客户、导师与学生）；
-3. **给内容**：这次谈话是关于什么（面试、销售电话）；
-4. **写场景**：谈话在哪里发生、双方各自想要什么、你希望得到什么结果；并提供附加信息（招聘广告、你的 CV、产品资料）。
-
-执行方式是：把上述信息粘贴到**语音** AI 聊天里，让它在这个情境中扮演这个人，与你对话；对话结束后，把**逐字记录（transcript）**粘回文本聊天，要求具体反馈：“Review this transcript and give me specific feedback on what I did well and where I need to improve.”
-
-> **为什么用语音再回文本**：语音逼你即时应答（练反应），文本记录让你能逐句复盘（练表达）。两步合起来，才同时训练“敢说”和“说得好”。
-
-### 十三、课程成绩怎么算
-
-课程成绩由两部分组成：**在线考试（Online Exam）**与**项目（Project）**。成绩表列出六列：ID number、Online Exam、Online Exam Grade、Project Points、Project Grade、Course total - Max 100、Course Grade。
-
-把表中数值放在一起看，可以得到几条可核对的关系（以下为**依据表格数据归纳**，非课件文字说明）：
-
-- 在线考试与项目各自的得分上限都是 **20 分**；
-- 总分 = **2.5 ×（在线考试得分 + 项目得分）**，因此 20 + 20 = 100；
-- 例如考试 18.17、项目 20 → 2.5 × 38.17 = 95.43；考试 19.17、项目 19 → 2.5 × 38.17 = 95.43；两组不同的输入得到同一个总分，正好验证了“两项等权、系数 2.5”；
-- 课程总评的分档与 90 分对应 5 分一致：表中 91.25 及以上为 5，86.68 与 88.33 为 4。
-
-由此可以做一个简单的目标倒推：想拿 5（≥90），两项合计需 ≥36 分；若项目拿满 20，考试至少 16 分；若考试只有 16.67（表中的一个实际值，对应考试等级 4），项目 20 时总分 91.68，仍然是 5。
-
-> **别把归纳当官方文件**：上述 2.5 倍与 20 分上限来自成绩表数值反推；具体权重与分档若与课程页说明不同，以课程页与教师说明为准。
-
-成绩表还显示：考试等级 5 对应约 18.17 及以上，4 对应 16.5–17.83，3 对应 15.67（按 90%/80%/70% 的常见分档可解释）；项目得分 18–20 都记为 5.00。这些同样是表中数值的归纳。
-
-### 十四、把六讲连成一条学习闭环
-
-第 1 讲给你系统，第 2–4 讲给你工具，第 5 讲给你内容生产与合规，第 6 讲给你方法。闭环是：用工具产出 → 用 AI 做批判性检查 → 回到原始来源核对 → 写清 AI 声明 → 提交。任何一步跳过，前一步的价值都会打折。
-
-> **提示词四件套模板**：稳定拿到高质量 AI 输出的骨架是四件事：**角色**（*You are a teaching assistant for a logic course*）+ **任务**（*check my proof for gaps*）+ **格式**（*list each gap as: step, why wrong, fix*）+ **约束**（*do not rewrite the proof, only point at lines*）。进阶两招：给示例（few-shot：先给一对「错→改」再让它照做）；要求自查（*before answering, list what you are unsure about*）。成绩说明（disclosure）按本课模板写一句即可：用了什么工具、做了什么。
-
-### 典型例题与解析
+<figure class="diagram">
+<svg viewBox="0 0 680 225" width="100%" role="img" aria-label="批判性AI学习提示栈与全课六讲工程闭环图">
+  <rect x="8" y="8" width="664" height="209" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+  <text x="24" y="34" font-size="13" font-weight="700" fill="var(--ink)">批判路径 AI 学习闭环：高阶提示工程栈 + 双防线审计（严防偷懒路径与模型幻觉）</text>
+  <rect x="24" y="54" width="148" height="104" rx="7" fill="var(--surface-alt)" stroke="var(--line)"/>
+  <text x="98" y="76" font-size="12" font-weight="700" text-anchor="middle" fill="var(--accent)">1. 筑底输入层</text>
+  <text x="34" y="96" font-size="11" fill="var(--ink)">• 上下文工程：传 Rubric</text>
+  <text x="34" y="114" font-size="11" fill="var(--ink)">• 少样本：好样例 + 坏样例</text>
+  <text x="34" y="132" font-size="11" fill="var(--ink)">• 反向提示：先让 AI 反问</text>
+  <text x="34" y="148" font-size="10" fill="var(--muted)">消除“互联网均值空话”</text>
+  <line x1="172" y1="106" x2="188" y2="106" stroke="var(--muted)" stroke-width="1.5"/>
+  <rect x="188" y="54" width="152" height="104" rx="7" fill="var(--accent-soft)" stroke="var(--accent)"/>
+  <text x="264" y="76" font-size="12" font-weight="700" text-anchor="middle" fill="var(--accent)">2. 批判推演层</text>
+  <text x="198" y="96" font-size="11" fill="var(--ink)">• Persona：苛刻期刊主编</text>
+  <text x="198" y="114" font-size="11" fill="var(--ink)">• CoT：分步写清推理过程</text>
+  <text x="198" y="132" font-size="11" fill="var(--ink)">• 三轮追问：反面/漏洞/改写</text>
+  <text x="198" y="148" font-size="10" fill="var(--accent)">破除“有帮助顺从陷阱”</text>
+  <line x1="340" y1="106" x2="356" y2="106" stroke="var(--muted)" stroke-width="1.5"/>
+  <rect x="356" y="54" width="148" height="104" rx="7" fill="var(--warn-soft)" stroke="var(--warn)"/>
+  <text x="430" y="76" font-size="12" font-weight="700" text-anchor="middle" fill="var(--warn)">3. 幻觉偏见审计</text>
+  <text x="366" y="96" font-size="11" fill="var(--ink)">• 回溯 Primo/原文核数字</text>
+  <text x="366" y="114" font-size="11" fill="var(--ink)">• 禁引用 AI 作为文献来源</text>
+  <text x="366" y="132" font-size="11" fill="var(--ink)">• 警惕刻板印象与过度简化</text>
+  <text x="366" y="148" font-size="10" fill="var(--warn)">预测机器 ≠ 事实数据库</text>
+  <line x1="504" y1="106" x2="520" y2="106" stroke="var(--muted)" stroke-width="1.5"/>
+  <rect x="520" y="54" width="136" height="104" rx="7" fill="var(--surface-alt)" stroke="var(--line)"/>
+  <text x="588" y="76" font-size="12" font-weight="700" text-anchor="middle" fill="var(--ink)">4. 人类终审交付</text>
+  <text x="530" y="96" font-size="11" fill="var(--ink)">• 人工改写核心论证</text>
+  <text x="530" y="114" font-size="11" fill="var(--ink)">• 合上屏幕能脱稿讲清</text>
+  <text x="530" y="132" font-size="11" fill="var(--ink)">• 附清晰 AI 使用声明</text>
+  <text x="530" y="148" font-size="10" fill="var(--muted)">Moodle 正式提交</text>
+  <rect x="24" y="172" width="632" height="34" rx="6" fill="var(--surface-alt)" stroke="var(--line)"/>
+  <text x="340" y="193" font-size="11" font-weight="600" text-anchor="middle" fill="var(--ink)">语音实战补充环：四要素人设 → 语音 Role-play 即时应答 → 粘回 Transcript 文本聊查漏重构</text>
+</svg>
+<figcaption>图 1：遵循批判路径的高阶提示工程栈、幻觉核验防线与人工终审闭环</figcaption>
+</figure>
 
 <div class="worked-example" markdown="1">
-<div class="example-label">例 1 用 persona prompting 拿到真正有用的论文反馈</div>
+<div class="example-label">例题 · 用“上下文工程 + 少样本 + 人格化批改”闭环撰写与审计求职邮件</div>
 
-**提示词：**“I want you to act as the chief editor for a top-tier academic journal. Your acceptance rate is less than 5%. Be hyper-critical of the methodology, logical leaps, and citation rigor. I can handle difficult feedback. Here is my draft: [贴上 800 字].”
-
-**第一轮回复后追问：**“List three factual points where my argument might be weak, and for each tell me what evidence would fix it.”
-
-**第二轮再追问：**“Argue the opposite viewpoint in 150 words, then tell me which of your objections is strongest.”
-
-**怎么用结果：**不接受它的措辞，只接受它指出的**位置**；每条批评回到原文核对，能改的改，不能改的写进 limitations。
+1. **上下文工程与少样本锁定语气**：上传目标公司实习招聘 JD、个人简历以及两段自己曾写过的正式英文邮件作为 `Good example`，同时贴一段满篇空话的模板腔作为 `Bad example`，要求模型 `"Match the direct, factual tone of the good sample and strictly avoid clichés from the bad sample."`
+2. **下达结构任务并核查幻觉**：生成 120 词的软件实习自荐信初稿后，逐行检查是否有模型自行捏造的项目经历或技术栈名词，删改后用个人真实现有项目替换。
+3. **切换苛刻人设自检**：新建对话以 `"Act as a cynical technical recruiter screening 200 applicants in 30 minutes"` 进行反驳审计，删去一切毫无信息增量的形容词，确认整封信能脱稿口头讲清再行发出。
 
 </div>
 
 <div class="worked-example" markdown="1">
-<div class="example-label">例 2 用上下文工程 + few-shot 写一封“像自己”的申请邮件</div>
+<div class="example-label">例题 · 基于历史成绩表数据核算单科目标分数</div>
 
-**上下文：**上传三段你以前写过的邮件、一份招聘广告、你的 CV；告诉 AI“我的语气是直接、简短、不用夸张形容词”。
+已知某同学在本学期在线考试环节取得 `17.5` 分，项目报告取得 `19.0` 分。套用从历史成绩表数值归纳的关系 `Total = 2.5 × (Exam + Project)` 计算：`2.5 × (17.5 + 19.0) = 2.5 × 36.5 = 91.25` 分，落在 **Course Grade 5** 区间（表内 91.25 及以上均为 5）。
 
-**少样本：**给一个好样例（你满意的旧邮件）与一个坏样例（模板腔的邮件），要求“follow the good example and steer clear of this bad example”。
-
-**提示词：**“Write a 120-word email to the recruiter for this summer trainee position, using my tone. Mention two concrete projects from my CV and one reason I fit this team. No clichés.”
-
-**检查：**是否出现你没做过的经历（幻觉）；语气是否像你；长度是否适合邮件；最后自己改写一遍再发。
+若另一名同学在线考试失误仅得 `15.5` 分、项目取得 `19.0` 分，则总分为 `2.5 × 34.5 = 86.25` 分，对应等级 **4**。若该生想借项目拿满 `20.0` 分来弥补，则 `2.5 × (15.5 + 20.0) = 88.75` 分，依然位于 4 分段。由此可见**想稳拿 5 分，两项合计须达到 ≥ 36 分**，切忌在单一模块严重失分。
 
 </div>
 
-<div class="worked-example" markdown="1">
-<div class="example-label">例 3 用 reverse prompting + role-play 练一次面试</div>
+### 每次学术借助 AI 前后核对清单
 
-**第 1 步（反向提示）：**“I have an interview for a software trainee position in 5 days. Before you start, ask me any information you need to help me prepare well.” 回答它的问题（岗位、公司、你的 CV、薄弱环节）。
-
-**第 2 步（角色扮演）：**给它人设（“a hiring manager at a product company, direct communication style, impatient with vague answers”）、关系（第一次面试）、内容（技术实习面试）、场景（线上 30 分钟，你要拿到二面），并给招聘广告与 CV。
-
-**第 3 步：**在语音聊天里完成 15 分钟对话；把 transcript 粘回文本聊天，要求“specific feedback on what I did well and where I need to improve”，并让它指出三个最模糊的回答。
-
-**第 4 步：**针对三个模糊回答写出 STAR 版答案，再演练一次。
-
-</div>
-
-<div class="worked-example" markdown="1">
-<div class="example-label">例 4 从成绩表算自己的总评</div>
-
-假设你的在线考试 17.5 分、项目 19 分。按表中归纳的关系：总分 = 2.5 × (17.5 + 19) = 2.5 × 36.5 = **91.25**，对应课程等级 5。
-
-若考试只有 15.5、项目 19：2.5 × 34.5 = **86.25**，落在 4 分区间（表中 86.68 为 4）。
-
-目标倒推：想稳拿 5（≥90），两项合计需 ≥36；项目通常较难失分，所以考试至少要 16 分左右。复习时优先补“能稳定拿分的题型”，而不是啃最难的边角。
-
-**提醒：**2.5 倍与 20 分上限是从成绩表数值归纳的；若课程页给出不同权重，以课程页为准。
-
-</div>
-
-### 每次用 AI 前的自检
-
-- 我这次是要“替代思考”还是“暴露盲点”
-- 提示词里写清了角色、任务、受众、格式、限制
-- 给了必要上下文（课程要求、评分标准、样例）
-- 要求它指出薄弱点，而不只是“评价一下”
-- 对涉及事实与人物的内容，准备了核对路径
-
-### 拿到输出后
-
-- 至少追问一轮（反面观点 / 三个薄弱点 / 换受众改写）
-- 逐条核对事实与引文，找到原始来源
-- 没有把 AI 列为参考文献
-- 检查是否存在刻板印象或过度简化
-- 最终文本由自己改写并负责
-- 按课程要求写了 Declaration of AI usage
-
-### 考前与成绩核对
-
-- 知道在线考试与项目各占多少（按课程页确认）
-- 用成绩表关系算过自己的目标分数
-- 把“稳定拿分题型”排在复习首位
-- 考试报名与截止日期已进日历
+- [ ] **路径自省**：明确本次是利用 AI 暴露认知盲区（批判路径），而非图省事直接代写（偷懒路径）
+- [ ] **提示工程四件套**：指令中提供了充足上下文（评分标准/范例）、苛刻审查角色、思维链或反向发问授权
+- [ ] **多轮压力测试**：至少追问过一轮对立观点、三处薄弱点定位或跨受众重述，未盲目采纳第一版回答
+- [ ] **溯源与零引用 AI**：所有引用数字、案例与参考文献已回查原始出处，文末绝对没有出现把 AI 列为参考文献的条目
+- [ ] **合规披露与分值确认**：作业附带符合课程规则的 **Declaration of AI usage**，并已核对 Moodle 公布的最新考试与项目评分权重

@@ -1,349 +1,245 @@
 ---
 id: 30332/tools-services
-course_id: '30332'
+course_id: "30332"
 slug: tools-services
 chapter: 第 1 章 学习工具与办公软件
 order: 1
 archetype: stem
-quality: migrated
+quality: handcrafted
 title: 第 1 讲 · 学习工具与服务
 subtitle: Tools and Services for Studying
-tldr: CT30A1000 的第一讲不教软件操作，而是先把“学校给你配了哪些系统、每个系统管什么”讲清楚
+tldr: 厘清 eLUT、LUT 邮箱/2FA、OneDrive、Teams、Zoom、Moodle、TimeEdit、Primo 与 LUTPub 四大核心闭环。
 prerequisites:
-- 已掌握「学习工具与 AI」前面章节核心内容
+  - 已激活 LUT 学生账号（LUT ID）与校园邮箱
+  - 已完成手机端 DuoMobile 应用安装准备
 outcomes:
-- 说出“查课表 / 交作业 / 找论文 / 开会 / 存文件”各应打开哪个系统
-- 用 LUT 邮箱与 DuoMobile 完成两步验证登录
-- 在 Teams 里建课程频道并发起带议程的会议
-- 按线上课堂礼仪参加 Zoom 讲座（摄像头、静音、举手、聊天）
-- 用 Primo 与 LUTPub 找到一篇论文或一份学位论文
+  - 准确区分查教室（TimeEdit）、交作业（Moodle）、检索论文（Primo/LUTPub）、团队协作（Teams）与云存储（OneDrive）的系统边界
+  - 使用 firstname.surname@student.lut.fi 与 DuoMobile 完成两步验证登录并遵守官方通信保密规定
+  - 在 Teams 中搭建课程频道、配置 OneDrive 精细权限并发起带明确议程的小组会议
+  - 遵循 Zoom 线上课堂与分组讨论室（breakout room）礼仪规范，完成会前设备自检
+  - 结合 Primo 与 LUTPub 获取被外部平台设为付费墙的期刊论文与本校学位论文全文
 exam_points:
-- tier: must
-  title: 四个对应关系：教室→TimeEdit、提交→Moodle、论文→Primo 与 LUTPu
-  detail: 四个对应关系：教室→TimeEdit、提交→Moodle、论文→Primo 与 LUTPub、会议→Teams、文件→OneDrive；LUT 邮箱格式与 2FA；Zoom 加入不需要账号。
-- tier: warn
-  title: 易错 1
-  detail: 用私人邮箱联系教师。课件写明教师只回复 LUT 邮箱的来信，私人邮箱不会得到回复。
-- tier: warn
-  title: 易错 2
-  detail: 把作业用邮件发给教师。所有课程作业与提交都在 Moodle，除非教师明确要求邮件。
-- tier: warn
-  title: 易错 3
-  detail: 去 Moodle 找教室。地点只在 TimeEdit，且可能开课后变动。
-- tier: warn
-  title: 进阶
-  detail: 能解释“为什么学校坚持统一工具”：安全标准、数据隐私、许可证与支持成本，四者共同构成不使用个人工具的理由。
+  - tier: must
+    title: 核心系统职责映射（教室→TimeEdit、提交→Moodle、论文→Primo/LUTPub）
+    detail: 课程时间与**教室地点仅在 TimeEdit** 公布且开课后仍可能动态调整；**所有课程作业与考核提交必须在 Moodle 完成**（除非教师另有明确邮件指示）；期刊与图书检索用 **Primo**（先登录），本校学位论文与课题灵感检索用 **LUTPub**。
+  - tier: must
+    title: LUT 官方邮箱唯一通信原则与 DuoMobile 两步验证
+    detail: 学生邮箱固定格式为 `firstname.surname@student.lut.fi`，经 Outlook 网页版登录并配合 **DuoMobile** 完成 2FA 验证。教师与教职工**只回复来自 LUT 邮箱的邮件**，且严禁将校内邮件自动转发至私人邮箱，以防数据泄露与上下文丢失。
+  - tier: warn
+    title: 误在 Moodle 或静态日历寻找教室，或用私人邮件提交作业
+    detail: Calendar 仅作个人日程提醒与副本，不能替代 TimeEdit 作为教室真源；用个人邮箱联系教师或直接邮件发送作业均违反课程规则，可能导致消息无回复或作业未计入成绩。
+  - tier: warn
+    title: Zoom 参会免账号机制与桌面客户端功能边界
+    detail: 加入教师发起的 Zoom 讲座**无需注册 Zoom 账号**（凭链接、Meeting ID 与密码即可进入），但浏览器端可能缺失分组讨论室（breakout room）或标注（annotation）功能，正式课堂应优先使用桌面客户端。
+  - tier: must
+    title: 校方强制使用统一批准工具链的四大底层理由
+    detail: 围绕统一协作流畅度、官方技术支持可达性、**学生数据隐私与信息安全标准**，以及**学校已统一采购有效许可证（零个人额外付费）**四项工程与合规考量，禁止将学习材料迁移至未经批准的个人第三方工具。
 practice:
-- id: q1
-  prompt: 列出“查教室、交作业、找论文、开小组会、存共享文件”分别该用哪个系统，并说明理由。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: 查教室 → TimeEdit（地点只在这里给出）；交作业 → Moodle（所有提交在 Moodle，除非教师明确指示）；找论文 → Primo（先登录，一站式检索）与 LUTPub（学位论文全文）；开小组会 → Teams（频道 + 会议 + 议程）；存共享文件 → OneDrive（与 Office 集成、5 TB、可设权限）。
-- id: q2
-  prompt: 写出用 LUT 邮箱登录的两步验证流程，并解释为什么不能把学校邮件转发到私人邮箱。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: 用 firstname.surname@student.lut.fi 登录 Outlook 网页版，密码之后再通过 DuoMobile 应用确认。不转发的原因：隐私与数据保护；转发后邮件离开了学校控制的通道，且教师只回复 LUT 邮箱，转发件容易丢上下文与附件权限。
-- id: q3
-  prompt: 设计一场 30 分钟小组会议的 Teams 议程（至少 4 项，每项对应一个决定或交付物）。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: 示例：0–5 分钟确认上次行动项；5–15 分钟定本周交付物与分工（决定：谁在周五前交哪一节）；15–25 分钟解决一个阻塞（决定：采用方案 A/B）；25–30 分钟定下次会议与记录人。每项都写“要决定什么”。
-- id: q4
-  prompt: 线上讲座中，你要在分组讨论里发言并在主会场提问。写出你会用到的 Zoom 功能与礼仪动作。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: 分组讨论：用 breakout room 进入小组，打开摄像头与麦克风；回主会场后先静音，用 Raise hand 请求发言，被点名后再开麦；需要指屏幕时用 annotation；聊天区只写与问题相关的内容。
-- id: q5
-  prompt: TimeEdit 与 LUT Calendar 都能显示时间，为什么教室信息必须以 TimeEdit 为准？
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: 因为 TimeEdit 是官方排课与预约系统，课程时间与教室的变动会自动更新在那里；Calendar 只是你个人的日程副本，订阅同步可能有延迟，手动添加的条目更不会自动改。
+  - id: q1
+    prompt: 请分别指出“查询本周教室变更、提交实验报告 PDF、查找一篇付费期刊全文、召开 4 人小组周会、存储 10 GB 实验原始数据”各自唯一对应的 LUT 官方系统，并说明选择依据。
+    hint: 区分“排课与地点真源”“正式提交入口”“馆藏检索”“Teams 频道协作”与“5 TB 云盘”五种职能。
+    answer: 查教室变更 → **TimeEdit**（教室地点仅在此发布并自动更新）；交实验报告 → **Moodle**（所有正式提交必须在 Moodle 完成）；查付费期刊 → **Primo**（右上角登录后可解锁学校已订阅数据库全文）；开小组周会 → **Teams**（支持课程频道、会议纪要与 M365 协同）；存 10 GB 实验数据 → **OneDrive**（提供免费且安全的 5 TB 存储并与 M365 集成）。
+  - id: q2
+    prompt: 简述 LUT 邮箱两步验证（2FA）的完整登录步骤，并从隐私与工单处理两个维度解释为什么严禁将学校邮件转发至私人邮箱。
+    hint: 结合 Outlook 网页版入口、DuoMobile 认证以及数据控制边界与教师回复政策回答。
+    answer: 登录步骤：打开 LUT Outlook 网页版，输入 `firstname.surname@student.lut.fi` 及密码，随后在手机端 **DuoMobile** 应用批准推送验证即可进入。严禁转发的原因：（1）**隐私与数据保护**：学校邮件可能包含学籍信息、成绩与课程内部通知，转发会使数据脱离校方安全边界；（2）**官方回复机制**：教师只回复 LUT 官方邮箱来信，从私人邮箱回复极易丢失原始线索、附件权限甚至直接被拒收。
+  - id: q3
+    prompt: 为一场 30 分钟的小组课程项目会议设计一份 Teams 会议议程（至少包含 4 个时间段），要求每项都明确写出需要做出的决定或交付物。
+    hint: 参考议程“决策导向”原则：用具体时间块搭配“决定/交付物”动词短语，避免空泛主题词。
+    answer: 0–5 分钟：核对上周行动项完成状态（交付物：更新任务完成勾选状态）；5–15 分钟：敲定实验报告第 2–3 节分工与页数分配（决定：明确各成员负责章节与草稿截止时间）；15–25 分钟：解决数据图表单位不统一问题（决定：统一采用 SI 单位并指定一人在 OneDrive 校对母表）；25–30 分钟：确定下次会议时间、议程负责人及待上传 Teams 频道的会议纪要（交付物：置顶会议结论）。
+  - id: q4
+    prompt: 在一次 Zoom 线上专题课中，你需要先在分组讨论室（breakout room）与同学共创，回到主会场后向教师提问并指出共享屏幕中的一处错误。请按时间顺序列出应使用的功能与礼仪动作。
+    hint: 区分进入客户端方式、分组室音视频开启要求、主会场举手（Raise hand）顺序与标注（annotation）礼仪。
+    answer: （1）提前 5 分钟用 **Zoom 桌面客户端**（避免浏览器端功能缺失）通过链接或 ID+密码入会并测试耳机麦克风；（2）在分组讨论室内开启摄像头与麦克风积极参与；（3）返回主会场后立即将麦克风设为静音；（4）使用 **Raise hand** 举手排队，待教师点名后再开麦提问；（5）获准后使用 **annotation（标注）**功能精准圈出共享屏幕位置，讨论结束后在聊天区仅保留与课题直接相关的补充链接。
+  - id: q5
+    prompt: 某同学在 Google Scholar 发现一篇高度相关的期刊论文但页面提示需付费 $39.95；同时他还想了解往届 LUT 学长针对同一课题写过哪些硕士论文。请给出完整的双系统检索路径。
+    hint: 记住 Google Scholar 付费墙在 Primo 中的破解方式，以及 LUTPub 专门收录本校学位论文的特性。
+    answer: （1）记录该期刊论文的完整**标题**与 **DOI / 出版物编号**；（2）打开图书馆检索 **Primo** 并务必先在**右上角登录 LUT 账号**，随后用标题或 DOI 检索，通过“在线访问”入口下载校方已购买的免费电子全文；（3）打开 **LUTPub**，输入课题英文关键词检索近三年硕士论文与研究数据集，查看论文目录结构、参考文献与指导教师信息，从而顺藤锁定校内潜在导师与相关课题组。
 glossary:
-- en: eLUT
-  zh: 学生信息门户
-  note: 'The info page for LUT students: news, events, quick links to all services.'
-- en: Student IT Guide
-  zh: 学生 IT 指南
-  note: Instructions on how to use the study tools and systems.
-- en: LUT ID
-  zh: LUT 账号
-  note: The account used to sign in to LUT services.
-- en: two-factor authentication (2FA)
-  zh: 两步验证
-  note: Sign-in requires DuoMobile in addition to the password.
-- en: OneDrive
-  zh: 云盘
-  note: The main platform for saving, accessing and sharing files; 5 TB for students.
-- en: Teams channel
-  zh: Teams 频道
-  note: A workspace inside a team for a course or project, with files and conversations.
-- en: agenda
-  zh: 议程
-  note: A written list of what a meeting must decide or deliver.
-- en: Zoom breakout room
-  zh: Zoom 分组讨论室
-  note: Small sub-meetings inside a Zoom session.
-- en: Raise hand
-  zh: 举手
-  note: A Zoom/Teams tool used before speaking to keep order.
-- en: Moodle
-  zh: 在线学习平台
-  note: The main online learning environment for materials, submissions and exams.
-- en: TimeEdit
-  zh: 排课系统
-  note: The official scheduling system; lecture locations appear only here.
-- en: LUTPub
-  zh: 出版仓库
-  note: Stores theses, dissertations, research datasets and teaching materials.
-- en: Primo
-  zh: 图书馆检索
-  note: One-stop search for books, e-books, articles and databases.
-- en: annotation
-  zh: 标注
-  note: Drawing on a shared screen during an online session.
-- en: subscription (calendar)
-  zh: 日历订阅
-  note: Adding a timetable feed to Outlook so updates appear automatically.
+  - en: eLUT
+    zh: LUT 学生信息门户
+    note: 汇总校内新闻、政策通知、搜索引擎、Quick links 与 Student IT Guide 的统一门户入口。
+  - en: Student IT Guide
+    zh: 学生 IT 指南
+    note: 位于 eLUT 主菜单下的官方操作说明书，系统解答各学习软件与系统的使用方法。
+  - en: Two-Factor Authentication (2FA)
+    zh: 两步验证
+    note: 使用 LUT 邮箱密码后须经 DuoMobile 手机验证确认身份的安全登录机制。
+  - en: OneDrive
+    zh: 微软云盘
+    note: LUT 为学生提供免费 5 TB 安全存储空间，支持 M365 实时同步与精细权限共享。
+  - en: Teams Channel
+    zh: Teams 课程频道
+    note: 在团队内按课程或项目划分的工作区，集中沉淀文件、讨论与带议程的会议记录。
+  - en: Breakout Room
+    zh: 分组讨论室
+    note: Zoom 线上课堂中将全班拆分为若干小组独立讨论的临时子会场功能。
+  - en: Annotation
+    zh: 屏幕标注
+    note: 线上会议期间直接在共享屏幕画面上画框、加箭头或标记重点的互动工具。
+  - en: Moodle
+    zh: 在线学习平台
+    note: 课程讲义下载、测验、讨论区及所有正式作业提交的唯一指定环境。
+  - en: TimeEdit
+    zh: 官方排课系统
+    note: 实时同步课程时间、考场与教室编号的唯一权威来源，支持日历订阅。
+  - en: Primo
+    zh: 图书馆一站式检索
+    note: 登录后可免费检索并下载校方已订阅的期刊文章、电子书及学术数据库资源。
+  - en: LUTPub
+    zh: LUT 学术出版仓库
+    note: 收录本校学士/硕士/博士论文、研究数据集与教学资源的开放仓储平台。
 sources:
-- file: Lecture 1 Tools and services for studying.pdf.txt
-  pages: p2
-  note: 课程标题与十个工具清单
-- file: Lecture 1 Tools and services for studying.pdf.txt
-  pages: p3–p4
-  note: eLUT 与 Student IT Guide；为何使用学校工具；只回复官方平台消息
-- file: Lecture 1 Tools and services for studying.pdf.txt
-  pages: p5
-  note: LUT 邮箱地址格式、DuoMobile 2FA、不转发到私人邮箱
-- file: Lecture 1 Tools and services for studying.pdf.txt
-  pages: p6
-  note: LUT Calendar 的六项功能
-- file: Lecture 1 Tools and services for studying.pdf.txt
-  pages: p7
-  note: OneDrive 的定义、五项好处、5 TB 存储
-- file: Lecture 1 Tools and services for studying.pdf.txt
-  pages: p8–p10
-  note: Teams 的定义、好处、频道与聊天、发起会议与议程
-- file: Lecture 1 Tools and services for studying.pdf.txt
-  pages: p11–p12
-  note: Zoom 的功能、加入方式、线上课堂礼仪
-- file: Lecture 1 Tools and services for studying.pdf.txt
-  pages: p13
-  note: Moodle 的用途与“提交都在 Moodle”的规定
-- file: Lecture 1 Tools and services for studying.pdf.txt
-  pages: p14
-  note: TimeEdit 的功能、地点只在此、变动自动更新、订阅日历
-- file: Lecture 1 Tools and services for studying.pdf.txt
-  pages: p15–p16
-  note: LUTPub 收录范围与选题提示；Primo 登录与付费文章提示
-- file: （跳过）
-  pages: p1、p17
-  note: 封面与结束空白页
-- file: （补充）
-  pages: —
-  note: 四个“真实闭环”、共享权限建议与第一周五分钟检查，属于基于原文功能的操作化整理
+  - file: Lecture 1 Tools and services for studying.pdf
+    pages: p2–p16
+    note: 十大官方学习工具与服务定义、安全合规要求、操作边界及检索提示
 ---
 
-## 一、eLUT 与 Student IT Guide：所有入口的总入口
+## 1. 门户入口与官方通信规范
 
-eLUT 是 LUT 学生的信息页：所有与学习有关的信息、新闻、活动都在这里；它有一个强力的搜索引擎用来找信息；首页给出最常用服务与工具的快捷链接（Quick links）；主菜单（Main menu）则链接到全部服务与工具。
+CT30A1000 第一讲建立的核心认知不是单一软件按钮，而是**校方数字基础设施的职能分工**。所有学习与教务信息均围绕 **eLUT** 门户展开：首页通过快捷链接（Quick links）直达高频服务，主菜单（Main menu）则收纳全部系统入口；其中的 **Student IT Guide → Study systems** 专门提供系统操作文档。简言之，**eLUT 负责“告知服务在哪与规则为何”，Student IT Guide 负责“手把手教怎么操作”**。
 
-主菜单下有一个关键分支：**Student IT Guide → Study systems**，那里放的是 IT 相关信息，以及“学生可用的学习工具怎么用”的说明。也就是说，eLUT 负责“告诉你有什么”，Student IT Guide 负责“教你怎么用”。
+### 1.1 强制使用校方批准工具链的工程与合规依据
 
-### 1.1 为什么必须用学校提供的工具
+校方明确要求学生使用学校统一配置并经审核的软件平台，教师与教职工**仅对经批准的工具提供支持，且只回复通过官方渠道发出的消息**。这并非僵化限制，而是基于四项实际风险与成本考量：
 
-课件给了七条理由，逐条都指向成本与风险：使用同一套工具能避免混乱、省下配置时间；不必为了配合不同小组去学多个应用；小组作业在同一个系统上更顺畅；学校工具附带官方支持与指导；工具经过学校批准，并考虑了学生数据隐私；软件由学校付费，学生不用自己买；而替代工具或个人工具可能达不到学校的安全标准，从而把你的文件、个人数据或研究置于风险中。
+1. **协同零摩擦与跨组一致**：全校使用同一套工具链，可消除跨小组切换应用的学习成本，避免文件格式错乱与版本分裂。
+2. **官方支持与可追溯**：学校 IT 部门与教师只熟悉校内授权软件的故障排查流程，个人第三方软件出现崩溃或权限锁死无法获得官方兜底。
+3. **数据隐私与安全标准**：经批准的系统通过了校方安全审查与 GDPR 合规评估，防止课堂资料、访谈数据或个人身份信息暴露于未经审计的外部云端。
+4. **有效许可证全额覆盖**：Microsoft 365、云存储与学术数据库均由学校统一购买许可，学生无需自费订阅替代工具。
 
-> **一条硬规则**：课件的 Important Notice 写得很明确：教师与教职工只对“经批准的学校工具”提供指导，也只回复通过学校官方工具与平台发送的消息；这些软件的许可证有效且由学校付费，所以请坚持使用这些工具。
+### 1.2 eLUT 检索策略与 LUT 邮箱通信红线
 
-### 1.2 eLUT 搜索怎么用才快
+在 eLUT 搜索引擎查找教务或系统规则时，采用**“系统名 + 核心动作”**短语（如 `TimeEdit calendar`、`Sisu enrolment`、`Turnitin thesis`）远比长句自然语言提问精确。若结果指向 Student IT Guide，代表这是通用软件操作指南；若指向具体课程页，则代表课程专属规则——**课程专属规定优先级高于通用指南**。
 
-eLUT 的搜索引擎是找“规则类信息”的最快入口：考试说明、报名截止、IT 指南、表格模板都在里面。有效的做法是用“系统名 + 动作”做关键词，例如“TimeEdit calendar”“Sisu enrolment”“turnitin thesis”，而不是用一句自然语言提问。
+学生官方通信的唯一通道是 **LUT Outlook 网页版**，邮箱格式固定为 `firstname.surname@student.lut.fi`，登录时必须配合 **DuoMobile** 完成两步验证（2FA）。日常通信必须严守两条红线：
 
-如果搜索结果指向 Student IT Guide，就说明这是一条“操作说明”；如果指向某门课程页，就说明这是“课程特定规则”。两者的优先级不同：课程页的说明覆盖通用指南。
+- **禁止用私人邮箱联系教师**：为了保障隐私与身份核验，教师不会回复来自 Gmail、QQ 等私人邮箱的来信；写信时建议在主题标明“课程代码 + 事由”（如 `CT30A1000 — Question about Assignment 2`）。
+- **禁止将学校邮件自动转发至私人邮箱**：转发行为会将受保护的校内学术通信与附件导出至校外不可控服务器，同时导致后续回复失去官方邮箱上下文。
 
-## 二、LUT 邮箱：官方通信的唯一通道
+<details class="deep-dive" markdown="1">
+<summary>深水解析：为什么高校对邮件转发与个人网盘实行严格隔离？</summary>
 
-入口是 LUT 的 Outlook 网页版。用学生邮箱登录，格式为 **firstname.surname@student.lut.fi**，并配合 **DuoMobile** 两步验证（2FA）应用。关于 LUT ID 与登录的说明在 Student IT Guide 的 “LUT ID and signing in” 页面。
+高校数字环境受欧盟《通用数据保护条例》（GDPR）与校内信息安全政策双重约束。当课程报告、同伴互评记录、成绩单或企业合作项目资料进入 LUT 邮箱与 OneDrive 时，数据驻留在学校受控的租户域（Tenant）内，具备加密传输、访问审计与两步验证保护。一旦学生将其自动转发至个人免费邮箱，或将团队源码/实验数据上传至未经审核的个人网盘，校方即丧失访问控制权与数据擦除能力，若发生数据泄露或账号被盗，将直接触发合规风险与学业评估失效。
 
-课件特别标注：教师与教职工**只回复你用 LUT 邮箱发出的消息**；用私人邮箱发的邮件不会得到回复，这是为了隐私与数据保护。还有一条容易被忽略：**不要把学校邮件转发到私人邮箱地址**。
+</details>
 
-> **实际用法**：把 LUT 邮箱加到手机邮件客户端，并开启通知；给教师写信时用“课程代码 + 事由”做主题（例如 “CT30A1000 — question about Assignment 2”），回复会快很多。
+## 2. 日程、存储与实时协作生态
 
-## 三、LUT Calendar：把课表、会议与截止日放在一处
+日常时间管理与文件流转主要依托与 LUT 邮箱深度集成的三套工具：**LUT Calendar**、**OneDrive** 与 **Microsoft Teams**。它们共同构成个人备忘与小组协同的底座。
 
-日历与邮箱是集成的：可以直接从 Outlook 邮件里安排事件与会议；可以设提醒，避免忘记任务或约会；可以把日历分享给同学，用于小组项目或与学习伙伴协调时间；与 Microsoft Teams 同步后，可以从日历一键加入线上课程或会议；手机、平板、电脑都能查看与更新；可以用颜色区分事件类型（例如课程、个人、截止日），让安排一眼可读。
+### 2.1 LUT Calendar 与 OneDrive 权限治理
 
-对学生的用法建议：把四个作业截止、考试报名、12 月春季选课这些“只出现一次但后果严重”的日期全部建成全天事件，并设两周前与三天前两次提醒。
+**LUT Calendar** 直接内嵌于 Outlook，支持由邮件一键生成日程、按颜色分类事件（如课程、个人、硬性截止日）、设置多级提醒，并与 Teams 会议无缝同步实现“日程直连入会”。对于全年仅出现一次但后果严重的节点（如期中作业截止、考试报名窗口、12 月春季选课），建议建立全天事件并设置提前两周与提前三天两次提醒。
 
-## 四、OneDrive：文件的主平台
+**OneDrive** 是 LUT 学生保存、同步与分享学习文件的核心平台，向每位学生提供 **5 TB 免费且受校方安全保护的云端存储空间**，并与 Word、Excel、PowerPoint 实时双向同步，自动防止设备损毁导致数据丢失。分享文档前务必主动收敛默认权限，防止版本被误改或数据外泄：
 
-OneDrive 是保存、访问与在线共享文件的主平台；与 Microsoft 365（Word、Excel、PowerPoint 等）集成；任何联网设备都能访问；是与教师和学校工作人员共享文档的主要方式；也推荐用于团队或学习小组内部共享。
+| 共享对象 | 推荐权限级别 | 下载控制建议 | 典型使用场景 |
+|---|---|---|---|
+| **小组成员** | 可编辑（Can edit） | 允许下载本地备份 | 多人实时合写课程报告、协同更新实验数据表 |
+| **课程教师或助教** | 可查看（View）或可审阅（Review） | 视提交要求开放 | 发送阶段性草稿供教师查看进度或批注反馈 |
+| **含受试者隐私材料** | 仅可查看（View） | 关闭允许下载（Block download） | 包含访谈原始录音、问卷个人信息的项目共享 |
 
-课件列出的好处：自动备份——设备丢失或损坏时学习材料仍在；在任何设备（手机、平板、笔记本）上访问并同步文档、作业与演示；易于协作——与同学实时共享并共同编辑；用文件夹把课程作业、笔记与项目整理清楚；**免费且安全的 5 TB 存储**。
+### 2.2 Teams 频道分层与高效率会议议程
 
-> **共享前先想权限**：OneDrive 的共享链接默认可能是“有链接即可编辑”。发给教师时应改为“可查看”，发给小组时才给“可编辑”，并对敏感材料关闭下载。
+**Microsoft Teams** 属于 Microsoft 365 套件，集成了即时聊天、音视频会议、OneDrive 文件库与共享笔记。为防止小组消息淹没关键文件，团队空间应严格划分**频道（Channel）**与**聊天（Chat）**的边界：项目交付物、阶段决策和共享文档目录固定放在课程专属频道内，临时两三句沟通才使用私聊或群聊。
 
-## 五、Teams：课程与项目的主场
+发起线上或混合小组会议时，切忌只发链接不写议程。标准操作顺序为：在目标频道点击发起 **Teams 会议** → 添加全体参会成员 → 在会议描述中逐条写明**议程（Agenda）**（每条议程必须对应一个待做决定或待审交付物）→ 提前附上参考文档链接 → 会前 10 分钟自检麦克风与屏幕共享。
 
-Teams 是给学生与教师的沟通协作平台，属于 Microsoft 365，与 OneDrive、Word、Excel、PowerPoint 集成；把聊天、视频会议、文件共享与团队协作放在一处；桌面、手机、网页都能用；课件称它是“每个人都有的推荐协作工具”。
+## 3. 线上课堂、教学平台与权威课表
 
-好处：与同学和教师即时聊天或开会；为课程或项目创建团队（team）与频道（channel）；共同编辑文档、共享文件、使用共享笔记；把对话、会议与文件都留在同一处；任何设备都能入会并获取材料。
+除 Microsoft 365 内部协作生态外，LUT 教学运行由 **Zoom**（线上实时课堂）、**Moodle**（学习与交付中心）与 **TimeEdit**（课表真源）三大系统支撑。新手最常踩的坑在于混淆这三者与个人日历的信息权威性。
 
-### 5.1 频道、聊天与文件
+| 核心系统 | 唯一职责定位 | 必须使用的操作规范 | 常见高频误区 |
+|---|---|---|---|
+| **Zoom** | 教师侧线上互动讲座与小组讨论 | 优先安装**桌面客户端**；加入无需个人注册账号，凭教师所给链接与 ID/密码进入 | 使用网页版入会，导致缺失分组讨论室（breakout room）或屏幕标注功能 |
+| **Moodle** | 全部课程资料获取、测验与作业提交环境 | **所有课程作业与成绩活动必须在 Moodle 提交**，除非教师明确书面要求邮件 | 擅自把 PDF 作业通过邮件发给教师，造成系统内显示“未提交” |
+| **TimeEdit** | 学校官方排课与教室预约系统 | **上课地点（教室编号）仅在此系统公布**；支持订阅动态日历至 Outlook | 仅在 Moodle 页面或学期初静态截图中查教室，开课后教室变动却不知情 |
 
-课件第 2 页展示三件事：为小组作业与课程建立 Teams 频道；单独或分组聊天；发起新聊天；访问并共享文件。实践上的分工是：**频道**放“属于这门课/这个项目”的讨论与文件，**聊天**放临时的两人或小组对话。
+在 **Zoom** 线上课堂与小组会议中，遵守统一的互动礼仪能大幅降低沟通摩擦：进会前先测试耳机与麦克风，**默认保持麦克风静音**；参与问答或进入 **breakout room（分组讨论室）** 时应开启摄像头与麦克风展现投入度；在主会场准备发言前须点击 **Raise hand（举手）**等待教师点名；需要指出共享屏幕特定区域时善用 **annotation（标注）**工具；聊天区（Chat）仅用于发布与课堂主题直接相关的提问或资料链接。
 
-### 5.2 发起一场会议
+<figure class="diagram">
+<svg viewBox="0 0 680 230" width="100%" role="img" aria-label="LUT十大官方工具在四大高频学习闭环中的协同关系图">
+  <rect x="8" y="8" width="664" height="214" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+  <text x="24" y="34" font-size="13" font-weight="700" fill="var(--ink)">LUT 学习工具四大高频协同闭环（以 eLUT 与 Student IT Guide 为总索引）</text>
+  <rect x="24" y="52" width="146" height="152" rx="8" fill="var(--surface-alt)" stroke="var(--line)"/>
+  <text x="97" y="74" font-size="12" font-weight="700" text-anchor="middle" fill="var(--accent)">闭环 A · 每日上课</text>
+  <rect x="36" y="86" width="122" height="28" rx="5" fill="var(--accent-soft)" stroke="var(--accent)"/>
+  <text x="97" y="104" font-size="11" font-weight="600" text-anchor="middle" fill="var(--ink)">TimeEdit 查教室</text>
+  <text x="97" y="128" font-size="11" text-anchor="middle" fill="var(--muted)">↓ 日历订阅同步</text>
+  <rect x="36" y="136" width="122" height="26" rx="5" fill="var(--surface)" stroke="var(--line)"/>
+  <text x="97" y="153" font-size="11" text-anchor="middle" fill="var(--ink)">LUT Calendar / Zoom</text>
+  <text x="97" y="186" font-size="10" text-anchor="middle" fill="var(--muted)">地点唯一真源：TimeEdit</text>
+  <rect x="184" y="52" width="146" height="152" rx="8" fill="var(--surface-alt)" stroke="var(--line)"/>
+  <text x="257" y="74" font-size="12" font-weight="700" text-anchor="middle" fill="var(--accent)">闭环 B · 作业交付</text>
+  <rect x="196" y="86" width="122" height="28" rx="5" fill="var(--accent-soft)" stroke="var(--accent)"/>
+  <text x="257" y="104" font-size="11" font-weight="600" text-anchor="middle" fill="var(--ink)">OneDrive 云端撰写</text>
+  <text x="257" y="128" font-size="11" text-anchor="middle" fill="var(--muted)">↓ 导出正本</text>
+  <rect x="196" y="136" width="122" height="26" rx="5" fill="var(--surface)" stroke="var(--line)"/>
+  <text x="257" y="153" font-size="11" text-anchor="middle" fill="var(--ink)">Moodle 正式提交</text>
+  <text x="257" y="186" font-size="10" text-anchor="middle" fill="var(--muted)">答疑仅用 LUT 邮箱+2FA</text>
+  <rect x="344" y="52" width="146" height="152" rx="8" fill="var(--surface-alt)" stroke="var(--line)"/>
+  <text x="417" y="74" font-size="12" font-weight="700" text-anchor="middle" fill="var(--accent)">闭环 C · 小组协作</text>
+  <rect x="356" y="86" width="122" height="28" rx="5" fill="var(--accent-soft)" stroke="var(--accent)"/>
+  <text x="417" y="104" font-size="11" font-weight="600" text-anchor="middle" fill="var(--ink)">Teams 频道 + 议程</text>
+  <text x="417" y="128" font-size="11" text-anchor="middle" fill="var(--muted)">↓ 文件权限管控</text>
+  <rect x="356" y="136" width="122" height="26" rx="5" fill="var(--surface)" stroke="var(--line)"/>
+  <text x="417" y="153" font-size="11" text-anchor="middle" fill="var(--ink)">OneDrive 共享目录</text>
+  <text x="417" y="186" font-size="10" text-anchor="middle" fill="var(--muted)">会话与文档同区沉淀</text>
+  <rect x="504" y="52" width="152" height="152" rx="8" fill="var(--surface-alt)" stroke="var(--line)"/>
+  <text x="580" y="74" font-size="12" font-weight="700" text-anchor="middle" fill="var(--warn)">闭环 D · 文献检索</text>
+  <rect x="516" y="86" width="128" height="28" rx="5" fill="var(--warn-soft)" stroke="var(--warn)"/>
+  <text x="580" y="104" font-size="11" font-weight="600" text-anchor="middle" fill="var(--ink)">Primo 登录后检索</text>
+  <text x="580" y="128" font-size="11" text-anchor="middle" fill="var(--muted)">↓ 本校论文与选题</text>
+  <rect x="516" y="136" width="128" height="26" rx="5" fill="var(--surface)" stroke="var(--line)"/>
+  <text x="580" y="153" font-size="11" text-anchor="middle" fill="var(--ink)">LUTPub 学位仓储</text>
+  <text x="580" y="186" font-size="10" text-anchor="middle" fill="var(--muted)">破解外部论文付费墙</text>
+</svg>
+<figcaption>图 1：LUT 核心学习服务分工与四大闭环工作流，避免跨系统误找教室或漏交作业</figcaption>
+</figure>
 
-课件第 3 页的操作要点：点 Teams 会议（Tap the Teams meeting）；添加参会人；**写清议程（agenda）**。议程不是礼貌，它决定会议能否在 30 分钟内结束。
+## 4. 学术文献检索双引擎（Primo 与 LUTPub）
 
-1. 在课程频道里点“会议”，选时间
-2. 添加参会人（同学、教师）
-3. 在描述里写议程：每条对应一个决定或一个交付物
-4. 附上会前材料（文档、链接、上次会议记录）
-5. 会前 10 分钟测试麦克风与共享屏幕
+写课程论文、项目综述或本科毕业论文时，校内提供了职责互补的双检索平台：**Primo** 与 **LUTPub**。
 
-## 六、Zoom：教师侧的线上课堂
+- **Primo（图书馆一站式检索）**：整合了学校馆藏纸质书、电子书、国际学术期刊文章及专业数据库。操作铁律是**必须先点击页面右上角登录 LUT 账号**，否则系统仅显示公开条目而屏蔽校方已付费的电子全文权限。如果在 Google Scholar 中看到某篇论文标价收费，切勿自费购买——记下论文完整标题或出版物编号（DOI/ISBN），回到已登录的 Primo 中检索往往可以直接免费下载全文。
+- **LUTPub（LUT 学术出版仓储）**：专门收录本校学士论文、硕士论文、副博士（Licentiate）论文、博士论文及摘要，同时涵盖研究数据集与教学资源。在学术规划阶段，LUTPub 是**寻找论文选题灵感、摸清本校课题组方向与匹配潜在导师**的高效工具。
 
-Zoom 是教师用于线上讲座与会议的交互式视频会议工具；支持视频、音频、屏幕共享、聊天，以及标注（annotations）与分组讨论室（breakout rooms）等互动工具；**加入会议不需要 Zoom 账号**——教师会提供链接、会议 ID 与密码；可以通过浏览器、桌面客户端或手机应用参加（要完整功能建议用桌面客户端）。
+<details class="deep-dive" markdown="1">
+<summary>深水解析：Primo 三大检索入口策略与 LUTPub 导师定位工作法</summary>
 
-加入步骤：提前安装 Zoom 客户端；点击链接或输入会议 ID 与密码（来自 Moodle 或教师）；也可以用浏览器加入，但部分功能受限；加入前测试扬声器与麦克风。
+在 **Primo** 检索时应按信息确定度切换入口：**关键词检索**适合探索陌生主题，建议先输入宽泛英文短语（用英文双引号锁定专有名词防止被拆词），查看命中总量后再逐步叠加出版年份与文献类型过滤；**标题检索**与**出版物编号检索（DOI/ISBN/ISSN）**则适合从 Google Scholar 或课程文献清单精准定位唯一全文。若仍提示无电子全文，先检查右上角登录态，再尝试去掉多余年份限制词或转请图书馆员协助馆际互借。
 
-### 6.1 线上课堂礼仪
+在 **LUTPub** 寻找选题与导师时，推荐“三步顺藤法”：先输入目标领域关键词并限定近三年硕士论文（Master's thesis），阅读 2–3 篇高相关论文的目录结构与实验设计方法以建立工作量直觉；随后查看其致谢与指导教师（Supervisor）栏，即可直接锁定正在活跃指导该方向的本校教职团队。
 
-| 项目 | 讲座（lecture） | 会议（meeting） |
-| --- | --- | --- |
-| 摄像头 | 发言、提问或小组工作时打开 | 通常应打开，以显示投入与专业 |
-| 麦克风 | 轮到你说话前保持静音 | 同左 |
-| 举手 | 发言前用 Raise hand，维持秩序、避免打断 | 同左 |
-| 聊天 | 只用于相关问题或讨论，避免离题 | 同左 |
-| 屏幕共享 | 即使不打算演示，也提前练习一次 | 同左 |
-| 设备 | 会前测试耳机与麦克风 | 同左 |
+</details>
 
-> **提前五分钟**：线上课堂最常见的事故不是内容，而是“听不到”“看不到共享屏”。提前五分钟进会，测试音频与共享，比会中抢救便宜得多。
+## 5. 全平台协同闭环与实战演练
 
-## 七、Moodle：所有课程的学习环境
-
-Moodle 是所有课程的主要在线学习环境：用它获取课程材料、提交作业、完成考试；浏览器或手机应用都能访问；支持测验（quizzes）、论坛（forums）与反馈等互动学习。
-
-课件的 Important Notice 是一条纪律：**所有课程作业与提交都应在 Moodle 完成**；除非教师明确指示，不要把作业或课程完成情况用邮件发送。
-
-## 八、TimeEdit：唯一权威的课表与教室
-
-TimeEdit 是学校官方的在线排课与预约系统：显示课程时间表、上课地点与考试安排；**上课地点的详细信息只在 TimeEdit 里给出**；课程时间与教室可能变动，甚至开课之后也会变；所有更新会自动出现在 TimeEdit；你可以订阅自己的课表并加入 Outlook 日历；浏览器或手机应用都能随时查看。
-
-> **最容易被考的一句**：“Lecture location details are available only in TimeEdit.” 教室信息不在 Moodle、不在邮件里，只在 TimeEdit。
-
-### 九、LUTPub：学位论文与研究材料的仓库
-
-LUTPub 是 LUT 的出版仓库：收录学士与硕士论文、licentiate 论文、博士论文以及摘要；也包含其他出版物、研究数据集、教学材料与演示资源；可以在线检索、阅读与下载。
-
-课件的实用提示：LUTPub 是找**论文题目灵感、潜在导师与相关研究**的好地方。用法是先按关键词找近三年的硕士论文，看它们的目录结构与研究方法，再顺着参考文献找导师与课题组。
-
-### 十、Primo：图书馆的一站式检索
-
-Primo 是图书馆检索工具：提供对图书与电子书、文章、数据库等的一站式检索；记得先在右上角登录，登录后才能看到完整的可用资源与权限。
-
-课件的 tip 很实用：**在 Google Scholar 里显示为付费的文章，可能在 Primo 里可以免费获取**；用标题或出版物编号去 Primo 搜。
-
-### 10.1 Primo 的三种检索入口
-
-Primo 支持三种入口，用途不同：**关键词**适合探索一个主题，先用宽词看有哪些文献；**标题**适合你已经知道要哪一篇；**出版物编号**（DOI、ISBN 或期刊卷期）最快命中唯一记录。检索不到时，先减少限定词（年份、语言、文献类型），再换编号；仍然不到，就换到 LUTPub 或去问图书馆员。
-
-- 用引号把短语固定住，避免词被拆开检索
-- 先宽后窄：先看结果量，再加年份与文献类型
-- 结果页先看“在线访问”是否有全文，再看纸本馆藏位置
-- 导出引用前核对作者、年份与期刊名，机器生成的引用常有小错
-
-### 10.2 LUTPub 与 Primo 的分工
-
-两个系统都“能搜到论文”，但覆盖范围不同：Primo 覆盖图书馆订购的图书、期刊与数据库，适合找期刊论文与教材；LUTPub 覆盖本校产生的学位论文、研究数据集与教学材料，适合找选题、看本校的研究方向与导师。找“别人怎么写这个题目”用 Primo，找“本校谁做过这个题目”用 LUTPub。
-
-一个高效的顺序是：先用 Primo 找 3 篇综述建立框架，再用 LUTPub 找 2 篇本校硕士论文看结构与本地数据，最后回到 Primo 补齐引用。三步都做完，再动笔。
-
-### 十一、十个入口怎么配合：四个真实闭环
-
-| 场景 | 顺序 | 判断标准 |
-| --- | --- | --- |
-| 今天上什么、在哪上 | TimeEdit → LUT Calendar → Moodle | 时间、教室、材料三者一致；教室以 TimeEdit 为准 |
-| 交作业 | Moodle → OneDrive（附件）→ LUT 邮箱（仅沟通） | 作业在 Moodle 提交；邮件只用于问问题 |
-| 找一篇论文 | Primo（先登录）→ LUTPub（学位论文） | 能下载全文，或找到可申请的馆藏 |
-| 小组协作 | Teams 团队/频道 → OneDrive 文件夹 → Calendar 会议 | 文件在频道里，会议有议程，记录可追溯 |
-
-### 典型例题与解析
+将上述工具串联为可复用的日常工作流，可以彻底消除“找错教室、丢版本、找不到全文”三类低级故障。
 
 <div class="worked-example" markdown="1">
-<div class="example-label">例 1 周一早上用 10 分钟确认“今天上什么、在哪、要交什么”</div>
+<div class="example-label">例题 · 周一早间 10 分钟课程与线上课堂核验闭环</div>
 
-**第 1 步：**打开 TimeEdit，看今天的课程块，记下**时间、教室、课程代码**。教室信息只在这里有，所以先看它。
-
-**第 2 步：**打开 LUT Calendar，确认有没有与课程冲突的会议或截止提醒；如果课表有变动，把 TimeEdit 的新时间手动更新到日历（或确认订阅已同步）。
-
-**第 3 步：**打开 Moodle 的课程页，看本周要交的作业与材料，确认提交入口是否已开放。
-
-**第 4 步：**若课程是线上，回到 Calendar 点会议链接（Teams 或 Zoom），提前 5 分钟测试音频。
-
-**判断标准：**三处信息一致（时间、地点、任务），且你知道“万一教室变了要去哪看”（TimeEdit）。
+1. **确认时间与物理教室**：打开 **TimeEdit** 核对当日课程块，记下最新时间与教室号（若曾订阅至 **LUT Calendar**，核对日历是否有同步延迟；一切变动以 TimeEdit 为唯一准绳）。
+2. **检查当日交付任务**：进入 **Moodle** 对应课程主页，下载本周讲义并确认是否有测验或作业临近截止。
+3. **线上课提前 5 分钟自检**：若课程在线上举行，提前 5 分钟从 Moodle 或教师邮件提供的链接启动 **Zoom 桌面客户端**，测试耳机与麦克风，确认默认静音状态以及 **Raise hand** 与聊天面板位置。
 
 </div>
 
 <div class="worked-example" markdown="1">
-<div class="example-label">例 2 参加一场 Zoom 线上讲座的完整准备</div>
+<div class="example-label">例题 · 为 4 人课程项目搭建合规的 Teams + OneDrive 协作空间</div>
 
-**会前：**提前安装 Zoom 客户端（浏览器版功能受限）；从 Moodle 或教师邮件拿到链接、会议 ID 与密码；测试扬声器与麦克风；把手机静音，准备好笔记位置。
-
-**入会：**点链接或输入 ID + 密码；若被要求，输入显示名（用真名，便于教师识别）；加入后先静音。
-
-**会中：**发言、提问或进入分组讨论时打开摄像头；用 Raise hand 再说话；聊天区只发与内容相关的问题；需要时用标注指出屏幕上的位置。
-
-**会后：**把笔记存入 OneNote 或 OneDrive；如需提问，用 LUT 邮箱写给教师，主题写课程代码。
-
-**常见错误：**用浏览器入会却发现不能分组；全程开麦导致回声；在聊天区发与课程无关的内容。
+1. **建立专用工作区**：在 **Teams** 课程团队内创建以项目命名的独立频道（如 `Project-Report`），避免将报告文档散落在私人聊天窗。
+2. **规范目录与分级授权**：在频道“文件（Files）”标签（底层自动同步至 **OneDrive**）内按 `01_outline`、`02_drafts`、`03_figures` 建好目录；向组员授予 `Can edit` 权限以便实时共创，向指导教师发送链接时明确切换为 `View` 或 `Review` 权限，含未公开数据时关闭下载权限。
+3. **发起决策型会议**：在频道内直接发起 Teams 会议，描述栏写入带时间分配的议程（如前 10 分钟核对数据、中间 15 分钟定结构、最后 5 分钟派发任务），会后将结论记录置顶。
 
 </div>
 
-<div class="worked-example" markdown="1">
-<div class="example-label">例 3 小组要共同写一份报告：Teams + OneDrive 怎么搭</div>
+### 开学第一周系统配置检查清单
 
-**第 1 步：**在 Teams 里为这门课建一个团队（或使用教师已建好的课程团队），再建一个频道，命名如 “Project report”。
-
-**第 2 步：**在频道的“文件”标签里新建文件夹（如 01_outline、02_drafts、03_figures），把 Word 文档放在 02_drafts。
-
-**第 3 步：**共享时给组员“可编辑”，给教师“可查看”；需要时关闭“可下载”。
-
-**第 4 步：**在频道里发起会议，写清议程（本周要定大纲、分工、截止），并把会议记录置顶。
-
-**判断标准：**任何人打开频道就能看到“最新版本在哪、谁负责哪节、下次什么时候开会”。
-
-</div>
-
-<div class="worked-example" markdown="1">
-<div class="example-label">例 4 找一篇“Google Scholar 要付费”的论文</div>
-
-**第 1 步：**在 Google Scholar 记下论文**标题**与**出版物编号（DOI 或期刊卷期）**。
-
-**第 2 步：**打开 Primo，先在右上角登录（不登录看不到完整权限）。
-
-**第 3 步：**用标题或出版物编号检索；若显示有电子全文，直接下载；若只有纸本，记下馆藏位置与索书号。
-
-**第 4 步：**若这是一篇学位论文，改到 LUTPub 按关键词检索，通常能直接下载 PDF，并用它顺藤找到导师与相关研究。
-
-**判断标准：**你拿到的是全文而不是摘要；引用时记录 DOI 与访问日期。
-
-</div>
-
-### 第一周系统配置清单
-
-- 用 LUT 邮箱 + DuoMobile 完成首次登录，并在手机上配置邮件
-- 把 LUT Calendar 加到手机，创建“课程 / 截止 / 个人”三种颜色
-- 在 TimeEdit 订阅自己的课表，确认已出现在 Outlook 日历中
-- 在 OneDrive 建“课程/学年/课程代码”三级文件夹
-- 在 Teams 里找到本学期课程团队，打开通知
-- 安装 Zoom 桌面客户端并测试麦克风、扬声器、屏幕共享
-- 在 Moodle 打开每门课，确认作业入口与材料位置
-- 在 Primo 登录一次，确认能下载一篇电子全文
-- 在 LUTPub 检索一个自己感兴趣的主题，保存两篇论文
-
-### 每次线上课前的五分钟检查
-
-- 摄像头可用、背景整洁
-- 麦克风默认静音，耳机已连接
-- 知道 Raise hand 与聊天区在哪里
-- 会前材料已下载到本地（防止共享时找不到）
-- 会议链接来自 Moodle 或教师，而不是转发的旧链接
+- [ ] 用 `firstname.surname@student.lut.fi` 与 **DuoMobile** 跑通 Outlook 网页版登录，确认不在手机或网页设置任何私人邮箱转发规则
+- [ ] 在 **TimeEdit** 导出个人课表订阅并导入 **LUT Calendar**，用不同颜色区分课程、个人日程与硬性截止日
+- [ ] 在 **OneDrive** 建立按“学年 / 课程代码”分层的文件夹，并检查重要报告的自动保存状态
+- [ ] 安装 **Zoom 桌面客户端**并完成一次麦克风、扬声器与屏幕共享演练
+- [ ] 在 **Primo** 右上角完成 LUT 身份登录测试，并在 **LUTPub** 检索一篇本专业往届学位论文作为写作参考样本

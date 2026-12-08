@@ -1,278 +1,162 @@
 ---
 id: 29911/c2-written-compilation
-course_id: '29911'
+course_id: "29911"
 slug: c2-written-compilation
 chapter: 第 1 章 课程结构与写作任务
 order: 2
 archetype: guide
-quality: migrated
+quality: handcrafted
 title: 第 2 讲 · 写作汇编任务与学术写作要求
 subtitle: 'The Written Compilation: Task and Academic Writing Rules'
-tldr: 第 1 讲让你进得去，这一讲让你交得上
+tldr: 掌握 BH60A7201 两页汇总论文的两大必答问题、零外部来源与绝对禁止 AI/翻译红线，以及 Turnitin 可读 PDF 导出法。
 prerequisites:
-- 已掌握「循环经济」前面章节核心内容
+  - 已完成第 1 讲入课登记并通读 DigiCampus MOOC 全部主题材料
+  - 具备 Word 文档编辑与英文或芬兰语独立书面表达能力
 outcomes:
-- 复述题面要求的两问、篇幅、语言与覆盖范围
-- 把「每个主题的重点」落成一份逐主题写作提纲
-- 说明为什么本课不需要给 MOOC 材料加引用，而用外部材料必须引用
-- 划清本课对 AI 与翻译工具的禁止范围（含润色、改写）
-- 说清违规的完整后果链：任务 fail、不可重交、课程 fail、下一轮在 2027–2028 学年
+  - 精准拆解《我从循环经济课上学到了什么》两道必答问题，实现两页篇幅内全主题覆盖与概念咬合
+  - 严格执行“聚焦课程材料、MOOC 不必引用、外部材料须引用”的来源纪律
+  - 严守本课对 AI 与翻译工具的 100% 全面禁令（含改写润色），规避不可重交直至 2027–2028 学年重修的严重后果
+  - 使用 Word“另存为 PDF”保留完整可选文本层，避开 Print to PDF 与扫描件导致 Turnitin 拒收清零
 exam_points:
-- tier: must
-  title: 两问的内容与分工；约两页 + 覆盖所有主题；语言二选一；零引用为默认、用外部材料才引用；A
-  detail: 两问的内容与分工；约两页 + 覆盖所有主题；语言二选一；零引用为默认、用外部材料才引用；AI 与翻译工具全面禁止（含润色）；违规后果链（不可重交、下一轮 2027–2028 学年）；Word 转 PDF 且文件必须可读。
-- tier: warn
-  title: ① 用 Print to PDF 或手机扫描，交出图像型 PDF；② 只写概念不写「每个主
-  detail: ① 用 Print to PDF 或手机扫描，交出图像型 PDF；② 只写概念不写「每个主题的重点」，或只挑两个主题写深；③ 第二问写成行为清单，与概念脱钩；④ 认为「AI 只改语法」不算违规；⑤ 引用 MOOC 材料反而写错格式，制造多余的失分点。
-- tier: warn
-  title: 进阶
-  detail: 真正的进阶不是写得漂亮，而是「合规且可核查」：能说清每一段的概念来自哪个主题、每个生活场景对应哪个概念、文件是怎么生成并可被选中。这种可追溯性既是自查工具，也是被质疑时最好的自证。
+  - tier: must
+    title: 两问任务结构、约两页全主题覆盖与语言二选一
+    detail: 期末论文约 **两页（about two pages）**，用芬兰语或英语撰写，必须覆盖 **MOOC 材料中的全部主题**：第一问阐述学到的核心概念及各主题重点；第二问分析循环经济思维如何体现在个人日常生活。
+  - tier: must
+    title: 100% 禁止 AI（含改写润色）与翻译工具及违规后果链
+    detail: 本课明令 **Do not use AI for text generation (not even for improving the text or translation)** 且禁止使用任何翻译工具。一旦检测到 AI 或抄袭，**论文直接判 Fail、不可重交（cannot be resubmitted）、整门课程 Fail，下一次通过机会要等到 2027–2028 学年**。
+  - tier: must
+    title: Turnitin 拒绝文件清单与“另存为 PDF”文本层要求
+    detail: Turnitin 不接收 PDF 图像文件、forms、portfolios、扫描件等无**可高亮文本（highlightable text）**的文件或多文件文档。不可读直接不予接收、成绩清零；务必使用 **Save As > PDF**，慎用易将文字转图像的 **Print to PDF**。
+  - tier: warn
+    title: 误把“无需引用 MOOC”当成可原文抄袭，或把他课“允许 AI 润色”规则套用到本课
+    detail: MOOC 材料虽不要求加文内引用，但整段照抄仍构成抄袭，必须读懂后用自己的话转述；且本课与同目录 Climate.Now 完全相反——**BH60A7201 绝不允许以披露代替禁令**。
 practice:
-- id: q1
-  prompt: 写出本课 essay 的两个必答问题，并说明它们之间如何咬合。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: 第一问：你学到的核心概念是什么，并包含每个主题最重要的内容（以 MOOC 材料为准）。第二问：循环经济思维如何体现在你的日常生活中。咬合方式：第一问提供概念，第二问用这些概念解释自己的具体选择；第二问里应出现第一问的术语。
-- id: q2
-  prompt: 本课什么时候需要引用？什么时候不需要？各举一例。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: 用课程材料写作时不需要引用（给 MOOC 加引用是不必要的）；一旦使用课程材料以外的来源，就必须引用。例：复述 MOOC 里的循环经济定义不需引用；引用一篇课外报告的数据则必须标注。
-- id: q3
-  prompt: 列出本课禁止的四类 AI／翻译行为。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: ① 用 AI 生成文本；② 用 AI 改善已有文本（润色、改写、纠语法）；③ 使用 AI 或任何工具翻译；④ 把上述结果作为自己的文字提交。
-- id: q4
-  prompt: Turnitin 不接受哪几类文件？为什么「打印为 PDF」有风险？
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: 不接受：PDF 图像文件、forms、portfolios、不含可高亮文本的文件（如扫描件）、包含多个文件的文档、用 Adobe Acrobat 以外软件创建的 PDF。打印为 PDF 的风险在于它常把文字变成图像，文件读不到文本层，从而被判为 PDF 图像文件而不被接受。
-- id: q5
-  prompt: 违规被检测到的完整后果链是什么？按顺序写出来。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: 检测到 AI 使用或抄袭 → essay 判 fail → 不能重交 → 课程成绩 fail → 下一次通过机会在 2027–2028 学年。另有一条独立后果：文件不可读 → 不接受 → 课程成绩为零。
+  - id: q1
+    prompt: 本课期末 Essay 必须回答哪两个核心问题？请说明在“约两页却需覆盖 MOOC 全部主题”的篇幅张力下，应如何合理规划两问的段落结构与逻辑咬合。
+    hint: 紧扣第一问（概念 + 各主题要点）向第二问（日常思考体现）的因果衔接，避免第二问沦为空洞环保清单。
+    answer: 第一问要求阐述学到的核心概念，并包含 MOOC 材料中每个主题的最重要内容；**第二问**要求阐述循环经济思维如何在你的日常生活中体现。**结构与咬合策略**：第一问按 MOOC 主题逐段提炼（每主题 3–4 句：核心概念、自身转述定义、重要性），避免偏重某两章而遗漏其余主题；第二问切忌写成“我用布袋、做垃圾分类”的行为清单，而应选取 2–3 个日常场景，直接点名引用第一问的核心概念来剖析自己如何改变了消费或维修决策假设，实现两问概念闭环。
+  - id: q2
+    prompt: 请判断以下四种辅助操作在本课（BH60A7201）是否合规，并引用任务书原文逻辑说明理由：① 让 AI 把自己写的中式英语润色得更地道；② 用 DeepL 把芬兰语资料整段翻译成英文再重写；③ 论文仅复述 MOOC 内容因此未列参考文献表；④ 使用 Word 的“Print to PDF”功能生成提交文件。
+    hint: 核查 `"not even for improving the text or translation"`、`"Use of any translation tool is forbidden"`、默认零引用原则与 Turnitin 文本层限制。
+    answer: ① **严重违规**——原文明确包含 `not even for improving the text`，任何 AI 润色、改写或语法美化均在全面禁止之列；② **严重违规**——原文规定 `Use of any translation tool is forbidden`；③ **完全合规**——原文鼓励仅基于课程材料作答，给 MOOC 材料加引用是不必要的（仅在使用课外来源时才须引用）；④ **高风险技术隐患**——`Print to PDF` 常将文字栅格化为图像，导致 Turnitin 读不到可选文本层而被判拒收清零，务必改用 Word 的 **Save As > PDF** 并在提交前用鼠标测试拖选文字。
+  - id: q3
+    prompt: 简述本课检测出违规使用 AI（或抄袭）的完整四步后果链，并对比说明“文件因无法被 Turnitin 读取而零分”在性质与处理上的不同。
+    hint: 重点对比 `cannot be resubmitted` / `2027–2028` 学年红字条款与技术性不可读拒收。
+    answer: 学术不端后果链：检测到 AI 使用或抄袭 → **论文判 Fail** → **禁止重交（cannot be resubmitted）** → **整门课程总评 Fail** → **下一次通过本课的机会须顺延至 2027–2028 学年**。**对比技术性零分**：提交图像型扫描件或损坏 PDF 时，因 Turnitin 无法读取文字，系统直接**不予接收并记零分**；虽非恶意作弊却同样导致整门课挂科。因此提交前在 PDF 中拖选文字自测与联系 `sanni.vaisanen@lut.fi` 确认极关键。
 glossary:
-- en: essay
-  zh: 论文／短文
-  note: 'The only written output of this course: about two pages on what you learned.'
-- en: written compilation
-  zh: 写作汇编
-  note: The task name used in the course task section.
-- en: central concept
-  zh: 核心概念
-  note: A key term of the course, explained in your own words, not merely named.
-- en: topic coverage
-  zh: 主题覆盖
-  note: The essay must cover all the topics in the course materials.
-- en: original ideas
-  zh: 原创想法
-  note: Only your own ideas, based on the course material given in this course.
-- en: plagiarism
-  zh: 抄袭
-  note: Presenting someone else text or ideas as your own; leads to a failed essay.
-- en: academic misconduct
-  zh: 学术不端
-  note: Plagiarism and forbidden AI use are both misconduct here.
-- en: AI-generated text
-  zh: AI 生成文本
-  note: Forbidden entirely, including polishing and rewriting existing text.
-- en: translation tool
-  zh: 翻译工具
-  note: Use of any translation tool is forbidden in this assignment.
-- en: Turnitin
-  zh: Turnitin 检测系统
-  note: Reads the submitted file; if it cannot read the text, the essay is not accepted.
-- en: text layer
-  zh: 文本层
-  note: Selectable characters inside a PDF; a scanned PDF has none.
-- en: highlightable text
-  zh: 可高亮文本
-  note: Files without highlightable text (e.g. a scanned file) are rejected.
-- en: Save As PDF
-  zh: 另存为 PDF
-  note: The recommended way to produce a PDF that keeps the text layer.
-- en: Print to PDF
-  zh: 打印为 PDF
-  note: May rasterise text into an image and break detection; avoid it here.
-- en: resubmission
-  zh: 重新提交
-  note: Not possible if AI use or plagiarism is detected.
-- en: page length
-  zh: 篇幅
-  note: About two pages; the lower bound is driven by covering all topics.
+  - en: Written Compilation
+    zh: 期末写作汇编
+    note: 校内 Moodle 版块 3 下的唯一书面考核任务，题为 What did I learn about the circular economy?。
+  - en: Focus on the MOOC Material
+    zh: 聚焦课程原生材料
+    note: 论文内容应优先基于本课 DigiCampus MOOC 材料，不鼓励额外搜罗外部资料。
+  - en: Unnecessary Citation (for MOOC)
+    zh: MOOC 免引用原则
+    note: 默认不需为 MOOC 材料加文内引用，但不可整段照抄原文；若引入外部来源则必须规范引用。
+  - en: Total Ban on AI & Translation
+    zh: AI 与翻译工具全面禁令
+    note: 严禁一切文本生成、改进润色及任何机器翻译，检测依据为提交文本本身而非个人动机。
+  - en: Academic Year 2027–2028
+    zh: 2027–2028 重修学年
+    note: 一旦因 AI 或抄袭被判 Fail，本学年丧失重交资格，须等到 2027–2028 学年才能再次尝试通过。
+  - en: Highlightable Text Layer
+    zh: 可高亮可选文本层
+    note: Turnitin 检测的先决技术条件；纯图片 PDF 或扫描件因缺少文本层会被直接拒收。
+  - en: Save As > PDF
+    zh: 另存为 PDF
+    note: Word 中能安全保留矢量字体与可选字符层的推荐导出方式，应优先取代 Print to PDF。
+  - en: Print to PDF
+    zh: 打印为 PDF（高风险）
+    note: 虚拟打印驱动程序常把文字渲染成图像像素，容易导致 Turnitin 读取失败。
 sources:
-- file: 3_Tasks/2_Written compilation/intro/intro.html
-  pages: p1 第 1–3 段
-  note: 标题、三学分课程、期末写作、约两页、覆盖所有主题、芬兰语或英语
-- file: 3_Tasks/2_Written compilation/intro/intro.html
-  pages: p1「Answer to the following questions」两段
-  note: 第一问（核心概念 + 每主题重点 + 以 MOOC 材料为准）、第二问（日常生活中的循环经济思维）
-- file: 3_Tasks/2_Written compilation/intro/intro.html
-  pages: p1「Additional instructions」
-  note: 原创与来源纪律、MOOC 引用不必要、外部材料需引用、禁止 AI（含润色与翻译）、违规后果与 2027–2028 学年
-- file: 3_Tasks/2_Written compilation/intro/intro.html
-  pages: p1「Technical submission instructions」
-  note: Word 写、转 PDF、Turnitin 可读性、不接受的文件类型、Print to PDF 风险、Save As 建议
-- file: 3_Tasks/2_Written compilation/intro/intro.html
-  pages: p1 最后一句
-  note: 提交问题联系人 sanni.vaisanen@lut.fi
-- file: （拓展）Turnitin 与文本层
-  pages: —
-  note: 检测工具为何需要可选字符，属背景解释，已在正文用拓展标注
-- file: （跳过）课程主题内容
-  pages: —
-  note: 源文本未提供任何循环经济主题材料，本讲不编造主题清单，只在提纲方法中说明如何按 MOOC 版块自行填写
+  - file: 3_Tasks/2_Written compilation/intro/intro.html
+    pages: p1
+    note: 论文体量要求、两大核心问题、原创来源纪律、AI/翻译全面禁令及后果、Turnitin 文件可读性规定与联系邮箱
 ---
 
-### 2.1 任务的基本形状
+## 1. 任务规格与两问结构咬合策略
 
-任务页给出的标题是 What did I learn about the circular economy? – Essay，即「我从循环经济课上学到了什么」。它把整门课的产出压缩成一篇反思性学术短文：不是研究报告，也不是读书笔记，而是「以课程材料为依据、以你自己的话组织」的学习总结。
+校内 Moodle 版块 3 发布的《我从循环经济课上学到了什么》（*What did I learn about the circular economy? – Essay*）是整门三学分课程的**唯一书面交付考核**。写作前须严格锁定五项硬规格：
 
-| 要素 | 原文要求 | 含义 |
-| --- | --- | --- |
-| 体量 | 约两页（about two pages） | 下限由「覆盖所有主题」决定，上限由两页约束 |
-| 覆盖 | 必须覆盖课程材料中的所有主题 | 主题清单来自 MOOC 材料的版块划分 |
-| 语言 | 芬兰语或英语 | 二选一，不要混写 |
-| 时点 | 课程结束时（At the end of the three credit course） | 先读完材料再动笔 |
-| 形态 | Word 写、转 PDF、交 Turnitin | 必须是可读文本，不能是图像 |
+| 任务要素 | 任务书原文硬规定 | 执行边界与操作策略 |
+|---|---|---|
+| **目标篇幅** | 约两页（about two pages） | 字数压缩靠删套话，绝不靠缩小字号行距硬塞，也不要写成长篇综述 |
+| **主题覆盖** | 必须覆盖 MOOC 材料中的**全部主题** | 每个 MOOC 单元至少写 3–4 句提炼，防止只挑两章深挖而漏掉其余模块 |
+| **写作语言** | 芬兰语或英语二选一 | 全文保持单一语种与固定术语体系，切忌英芬混杂或借助工具翻译 |
+| **来源纪律** | 基于本课程材料，**避免使用外部来源** | **不必给 Circular.Now MOOC 加引用**；仅在确需引用课外文献时才标注出处 |
+| **交付形式** | Word 撰写并转为 **PDF** 交 Turnitin | 必须包含可高亮选中字符，提交异常时联系 **`sanni.vaisanen@lut.fi`** |
 
-「约两页」是一个软约束，但它与「覆盖所有主题」构成一对张力：主题越多，每段能分到的字数越少。这意味着写法必须是「每主题一小段、段内给概念与要点」，而不是挑两个主题写深、其余不提。
+论文必须紧扣两道必答问题并形成前后呼应：**第一问**要求阐述学到的核心概念，并逐一交代**每个主题最重要的收获**（紧扣 MOOC 材料）；**第二问**要求分析**循环经济思维（circular economy thinking）如何体现在日常生活中**。高分与及格的分水岭在于“咬合”：第二问不能写成脱离课程概念的环保打卡清单（如“我用布袋、做好回收”），而必须直接调用第一问确立的术语（例如生命周期考量、修复优先于废弃）去剖析自己日常购买、维修或处置决策背后的思考逻辑转变。
 
-### 2.2 第一问：核心概念，加上每个主题的重点
+## 2. 来源纪律、AI 全面禁令与不可重交红线
 
-原文：What were the central concepts you learned from the circular economy course? Include the most important things you learned on each topic (focus on the MOOC material).
+与同校允许在如实披露前提下辅助使用的课程截然不同，BH60A7201 针对期末短文采取了**零容忍的绝对禁止立场**，条款连环锁死没有任何模糊地带：
 
-这一问有两层要求，常被写成一层。第一层是「核心概念」：你要点出这门课的几个关键术语，并解释它们，而不是只报名字。第二层是「每个主题最重要的东西」：按主题逐一交代，而不是把所有概念揉成一团。
+- **禁止一切 AI 与翻译介入**：任务书三次明令禁止——**禁止用 AI 生成文本（甚至包含文本润色改进与翻译 `not even for improving the text or translation`）**，同时**禁止使用任何机器翻译工具**。无论你最初是用中文或芬兰语草拟思路，只要使用翻译工具把段落转成英文，或用 AI 工具“改写得更地道流畅”，均属违规。
+- **不以主观动机抗辩**：所有呈现为本人文字的思想与语句都会接受原创性与 AI 文本检测核查，且教师保留使用任何核查工具的权利。
+- **无法挽回的学年制裁链**：若检测到 AI 生成文本或抄袭等学术不端行为，**该论文判为 Fail → 严禁重交（cannot be resubmitted）→ 整门课程总评 Fail → 下一次通过这门课的机会要等到 2027–2028 学年**。
 
-为什么这样要求：MOOC 的学习成果是按主题组织的。如果 essay 只罗列三五个术语，教师无法判断你是否读完了全部材料，只能判断你记住了几个词。逐主题写，等于用文字复现你的学习轨迹，而这正是「学习总结」这种文体的功能。
+## 3. Turnitin 技术可读性与 PDF 导出规范
 
-括号里的 focus on the MOOC material 是一句限制：优先写课程材料里的东西，不要拿课外读到的概念来充数。它同时解释了下一节「不必给 MOOC 加引用」——课程材料是你和教师共有的文本，不需要标注出处。
+除内容合规外，物理文件格式同样存在“一键清零”的技术陷阱。任务书明确指出：**若上传文档无法被 Turnitin 的抄袭与 AI 检测工具读取，该论文将被拒绝接收并判为 Fail，课程总成绩直接记为零分**。
 
-> **技巧**：动笔前先列一张两列表：左列写 MOOC 的版块／主题，右列写每个主题的 1–2 个核心概念与一句「为什么重要」。这张表就是第一问的骨架；写完这张表，再决定哪些主题合成一段。
+Turnitin 拒收的高危文件类型包括：**PDF 图像文件、表单（forms）、作品集（portfolios）、不含可高亮文本的扫描件、包含多个文件的文档，以及使用非规范软件生成的怪异 PDF**。很多同学习惯用浏览器或虚拟打印机的 **Print to PDF（打印为 PDF）**，这极易把文字栅格化为整页像素图片，导致 Turnitin 看不到字符层而直接退件。安全操作只有一条：**在 Word 中直接通过 `File → Save As > PDF`（另存为 PDF）导出单个文件，随后打开该 PDF 用鼠标实际拖动选中正文一句话——能顺利高亮复制文字，才说明文本层完好无损**。
 
-### 2.3 第二问：循环经济思维在你日常生活中的体现
+<figure class="diagram">
+<svg viewBox="0 0 680 195" width="100%" role="img" aria-label="BH60A7201 期末论文双通道核查与两页写作流程">
+  <rect x="8" y="8" width="664" height="179" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+  <text x="24" y="34" font-size="13" font-weight="700" fill="var(--ink)">BH60A7201 期末汇编双轨防线：内容零 AI/零翻译 + 技术可高亮文本层验证</text>
+  <rect x="24" y="54" width="146" height="80" rx="6" fill="var(--surface-alt)" stroke="var(--line)"/>
+  <text x="97" y="76" font-size="12" font-weight="700" text-anchor="middle" fill="var(--accent)">Step 1 · 提纲映射</text>
+  <text x="34" y="96" font-size="11" fill="var(--ink)">• 列出全部 MOOC 主题</text>
+  <text x="34" y="114" font-size="10" fill="var(--ink)">• 每主题概念+定义+意义</text>
+  <text x="34" y="128" font-size="10" fill="var(--muted)">不引用外部文献为佳</text>
+  <line x1="170" y1="94" x2="186" y2="94" stroke="var(--muted)" stroke-width="1.5"/>
+  <rect x="186" y="54" width="150" height="80" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/>
+  <text x="261" y="76" font-size="12" font-weight="700" text-anchor="middle" fill="var(--accent)">Step 2 · 咬合撰写</text>
+  <text x="196" y="96" font-size="11" fill="var(--ink)">• 全程纯人工独立英文/芬语</text>
+  <text x="196" y="114" font-size="11" fill="var(--ink)">• 第二问引用第一问概念</text>
+  <text x="196" y="128" font-size="10" fill="var(--accent)">严控全篇约两页篇幅</text>
+  <line x1="336" y1="94" x2="352" y2="94" stroke="var(--muted)" stroke-width="1.5"/>
+  <rect x="352" y="54" width="148" height="80" rx="6" fill="var(--warn-soft)" stroke="var(--warn)"/>
+  <text x="426" y="76" font-size="12" font-weight="700" text-anchor="middle" fill="var(--warn)">Step 3 · 双红线阻断</text>
+  <text x="362" y="96" font-size="11" fill="var(--ink)">✗ 禁 AI 生成/改写/润色</text>
+  <text x="362" y="114" font-size="11" fill="var(--ink)">✗ 禁任何翻译工具介入</text>
+  <text x="362" y="128" font-size="10" fill="var(--warn)">违者 Fail → 2027–28 再修</text>
+  <line x1="500" y1="94" x2="516" y2="94" stroke="var(--muted)" stroke-width="1.5"/>
+  <rect x="516" y="54" width="140" height="80" rx="6" fill="var(--surface-alt)" stroke="var(--line)"/>
+  <text x="586" y="76" font-size="12" font-weight="700" text-anchor="middle" fill="var(--ink)">Step 4 · 导出与校验</text>
+  <text x="526" y="96" font-size="11" fill="var(--ink)">• Word Save As &gt; PDF</text>
+  <text x="526" y="114" font-size="11" fill="var(--ink)">• 鼠标实测高亮选中文本</text>
+  <text x="526" y="128" font-size="10" fill="var(--muted)">Turnitin 确认接收回执</text>
+  <rect x="24" y="148" width="632" height="30" rx="6" fill="var(--surface-alt)" stroke="var(--line)"/>
+  <text x="340" y="167" font-size="11" text-anchor="middle" fill="var(--ink)">防抄袭底线：MOOC 免引文 ≠ 可照搬原文句子——务必读懂合上网页后用个人语言重新组织表达</text>
+</svg>
+<figcaption>图 1：BH60A7201 两页汇总短文从主题梳理到 Turnitin 安全提交的四步规范流水线</figcaption>
+</figure>
 
-原文：How the idea of circular economy -thinking is present in your every day life?
+<details class="deep-dive" markdown="1">
+<summary>深水解析：为何仅一篇两页短文会配置“不可重交、延至下学年”的顶格惩罚？</summary>
 
-这一问要的是「思维」（thinking），不是行为清单。两者的区别很具体：行为清单写「我回收纸板、我用布袋、我少点外卖」；思维写「我买东西时会先判断这件东西的生命周期在哪一段被缩短，所以更愿意修而不是换，也更愿意买能修的」。
+在一门全线上自学的三学分 MOOC 课程中，视频观看与单元测验均在无监考条件下完成，这篇期末短文是唯一能证实学习者本人是否完整吸收知识、并建立循环经济思维框架的独立证据。因此，校方把**文本原创性与语言真实性**直接等同于学分授予底线。任何试图绕过人工思考的改写润色或跨语种翻译工具，都会抹除这份唯一证据的有效性，故而在规则层彻底关闭了补交通道。
 
-为什么这门课要问这个：循环经济的难点不在定义，而在把线性经济的默认假设（用完即弃）替换成闭环假设。教师用这一问检验你是否真的换了假设，而不仅是背下了名词。
+</details>
 
-> **易错**：第二问写成环保行为打卡表，却不与第一问的概念挂钩。两问必须咬合：第一问给概念，第二问用这些概念解释自己的具体选择。若第二问里出现不了第一问的任何术语，说明两问是两篇不同的文章。
-
-### 2.4 来源纪律：只写基于本课程材料的原创想法
-
-原文三条连读：只写你自己的、原创的想法，且以本课程给出的材料为基础；请避免使用课程材料以外的来源；解释你在这门课上学到的概念。
-
-三条合起来是一条纪律：不要去做课外研究。原因有两方面。教学上，这门课要检验的是 MOOC 的教学效果，不是你的检索能力；操作上，一旦引入外部来源就产生引用义务，而引用格式出错会带来额外风险——这门课没有教引用格式，也不要求引用。
-
-紧接着的一句把这个逻辑说全了：给 Circular.Now MOOC 加文内引用是不必要的；如果你最终用了其它材料，则需要引用。也就是说，本课的默认状态是「零引用」，例外是「你用了课外材料」。
-
-> **技巧**：把「不必要引用」理解为「不需要标注课程材料」，不能理解为「可以随便摘抄课程材料」。整段照抄 MOOC 原文而不加引号，仍然构成抄袭；正确做法是读完合上材料，用自己的话重述。
-
-### 2.5 AI 与翻译工具：三句禁止，范围要连起来读
-
-原文有三处几乎重复的禁止，必须连起来读才能看清范围。第一处：Do not use AI for text generation (not even for improving the text or translation)。第二处：Use of AI is strictly forbidden in this essay assignment。第三处：Use of any translation tool is forbidden。
-
-三句合起来覆盖了四类行为：让 AI 生成段落；用 AI 改善已有文本（润色、改写、纠语法、换措辞）；用 AI 或任何工具翻译；把上述结果当成自己的文字提交。注意括号里的 not even 是重点——它专门堵住「我只是让它改通顺一点」这条最常见的自我豁免。
-
-原文还写了一句判断标准：essay 中呈现为学生自己文字的所有想法与思想，都会纳入「文本原创性」与「违规使用 AI」的评估；教师保留使用任何工具进行核查的权利。这句话的作用是把判断标准从「你的意图」移到「你提交的文本」：你说自己只是用了语法检查，不改变文本被判定为 AI 生成的事实。
-
-> **易错**：最容易被忽略的三种违规：用翻译工具把芬兰语材料译成英语再拼进 essay；用 AI 把中式英语改成地道表达；用 AI 生成一句「过渡句」。三者都属于「改善文本」，都在禁止范围内。
-
-### 2.6 代价：fail、不可重交、下一轮在 2027–2028 学年
-
-原文用加粗红字写明：如果检测到使用 AI（或抄袭等其它不端行为），essay 将判为 fail；这种情况下 essay 不能重交，课程成绩为 fail；下一次通过这门课的机会在 2027–2028 学年。
-
-这一段原文的英文原句是：If the use of AI (or other misconduct like plagiarism) will be detected the essay will be failed. In these cases the essay cannot be resubmitted and the course grade will be fail. Next opportunity to pass the course will take place on academic year 2027-2028. 三个条款的原文措辞分别是 failed、cannot be resubmitted、academic year 2027-2028，写作业或申诉时按原句引用比复述更稳。
-
-把后果按顺序读一遍：任务 fail → 不能重交 → 课程 fail → 下一次机会在 2027–2028 学年。这不是扣分，而是整门课作废一个学年。对靠这门课凑学分、或靠它满足学位要求的同学，这个代价远大于「写差一点」。
-
-为什么处罚定得这么重：这篇 essay 是整门课唯一能证明「学习者本人达到了学习成果」的证据。MOOC 的视频可以倍速、测验可以查资料、讨论区可以潜水，只有自由写作难以替代。一旦写作被证明不是本人的，整门课的学分就失去依据——处罚重，是因为它是唯一的地基。
-
-> **必考**：「不能重交」与「下一轮在 2027–2028 学年」是两个必须记住的条款。它们决定了这门课没有「补救一次」的余地，所以提交前的自查比写作技巧更重要。
-
-### 2.7 技术提交：必须让 Turnitin 读得懂
-
-原文：请用 Microsoft Word（或对应工具）写 essay，交回前把格式改为 PDF。如果文档无法被 Turnitin 的抄袭与 AI 检测工具读取，essay 将判为 fail（不被接受），课程成绩为零。
-
-这里有一个容易混淆的层级差异：AI／抄袭被检测到，是「任务 fail + 课程 fail + 下一轮在 2027–2028 学年」；文件读不出来，是「不接受、成绩为零」。两者都严重，但原因完全不同——后者往往是技术失误，不是学术不端，却同样清零。
-
-Turnitin 不接受的文件，原文列得很具体：PDF 图像文件、forms（表单）、portfolios（作品集）、不含可高亮文本的文件（例如扫描件，本质是图像）、包含多个文件的文档、用 Adobe Acrobat 以外的软件创建的 PDF。
-
-最后一条操作提示最实用：用 Print to PDF（打印为 PDF）可能造成 Turnitin 无法正确读取文件，因为打印常常把文字栅格化成图像；建议改用 Save As > PDF 或对应功能（另存为 PDF），它保留文本层。换句话说，同样是 PDF，产出方式不同，可读性不同。
-
-> **易错**：三个最常见的「技术性零分」：手机扫描成 PDF；浏览器「打印为 PDF」；把 Word 与图片合成一个多文件 PDF。三者都让文件变成图像或多文件，检测工具读不到文本，直接不接受。
-
-> **拓展**：以下为背景知识，不是课程规定：Turnitin 一类工具做的是文本层比对与语言特征判断，需要可选中的字符。图像只有像素、没有字符，所以「读不到」不是文件损坏，而是缺少可比对的文本。判断方法很简单：打开 PDF，试着用鼠标选中一句话，选不中就说明是图像。
-
-### 2.8 提交失败找谁
-
-原文最后一句：如果在提交中遇到问题，请联系 sanni.vaisanen@lut.fi 解决。它的适用范围是提交问题，不是登录问题；登录与平台问题走第 1 讲的 DigiCampus 支持库。
-
-### 2.9 一条可执行的两页写作流程
-
-把上面所有条款压成一个流程，就是这门课的实际工作方法：
-
-1. 读 MOOC 材料，列出主题清单（几个版块就准备几段）
-2. 每个主题写三句：核心概念、一句定义、一句为什么重要
-3. 用一句话把各主题串成主线（例如「从线性到闭环」），写在开头
-4. 第二问写三个具体场景，每个场景点回第一问的一个概念
-5. 压到两页：删形容词与套话，保留概念、因果与例子
-6. 自查三件事：有无课外来源、有无未标注的摘抄、有无 AI 或翻译痕迹
-7. Word 另存为 PDF，选中一段文字确认可选，确认只有一个文件
-8. 提交到 Turnitin，看到接收确认再关闭页面
-
-这八步的顺序有讲究：前三步决定内容，第四步决定两问是否咬合，第五步决定篇幅，第六步是合规自查，第七步是技术自查，第八步是收尾证据。多数人会在第五步花太多时间打磨文字，却跳过第六、七步，最后栽在规则而不是写作上。
-
-> **CE 文献检索的关键词族**：写 compilation 时不要只用 circular economy 一个词，配合使用这些检索词能把文献面拉宽：*material efficiency · industrial symbiosis · product-service system · design for disassembly · urban mining · critical raw materials · life cycle assessment (LCA)*。LCA 相关文献记得区分 cradle-to-gate（到出厂）与 cradle-to-grave（到报废），边界不同结论常相反。
-
-## 典型例题与解析
+## 4. 合规判定演练与提交前检查清单
 
 <div class="worked-example" markdown="1">
-<div class="example-label">例 1 把一页题面拆成可执行的写作提纲</div>
+<div class="example-label">例题 · 识别高危灰色操作与完成 Turnitin 安全导出</div>
 
-**情形：**MOOC 材料共有 5 个主题版块，你需要在两页内覆盖它们，并回答两个问题。
-
-**步骤：**① 把 5 个主题写成 5 行；② 每行填「1 个核心概念 + 一句定义 + 一句为什么重要」，这一步只用课程材料，不查课外资料；③ 给 5 行找一条共同主线，写成开头两句；④ 第一问用 5 段（或合并为 3 段），每段对应 1–2 个主题；⑤ 第二问用 3 个生活场景，每个场景后面接一句「这对应第一问里的某个概念」；⑥ 结尾一句话，说明这门课改变了你哪个默认假设。
-
-**为什么这样排：**先主题后主线，避免写着写着偏题；第二问放在最后写，是因为它需要引用第一问已确立的概念，顺序反过来会出现「用行为解释概念」的错误方向。
-
-**自查：**数一遍段落数是否等于主题数（或主题组数）；看第二问是否出现了第一问的术语；确认全文没有外部来源，因此不需要参考文献表。
+- **操作判定**：某同学先用自己水平写完英文初稿，随后用 ChatGPT 修复语法拼写并将自己读不懂的一段芬兰语案例用 DeepL 译成英文改写进正文；最后按虚拟打印 `Print to PDF` 导出。→ **全部踩线**：前两步直接违反 `not even for improving the text or translation` 与翻译工具禁令（将触发不可重交的 Fail 后果）；第三步 `Print to PDF` 极易产出纯图像 PDF 被 Turnitin 拒收记零分。
+- **合规修正路径**：完全关闭一切 AI 助手与翻译网页，亲自阅读英语版 MOOC（`id=7579`）并独立草拟约两页全文；通过 Word **`File → Save As > PDF`** 导出单文件，打开文件用鼠标实际划选一段文字确认高亮正常，上传 Turnitin 后截图留存提交确认回执。
 
 </div>
 
-<div class="worked-example" markdown="1">
-<div class="example-label">例 2 判断某个 AI 用法是否违规</div>
+### 提交前八项防零分核对清单
 
-**情形：**四种做法——(a) 让 AI 根据你的中文笔记生成一段英文；(b) 把自己写的英文粘给 AI，让它「改得更自然」；(c) 用翻译工具把一段芬兰语材料译成英语，再改写进 essay；(d) 用拼写检查修正三个拼错单词。
-
-**判定：**(a) 违规，属于 text generation；(b) 违规，属于「改善文本」，原文用 not even 明确排除；(c) 违规，既用了翻译工具，也属于改善文本；(d) 需谨慎——纯拼写检查不生成新句子，但若工具同时改写措辞或句式，就已经越过边界。
-
-**通用规则：**只要工具的输出进入了提交文本的句子层面，就落在禁止范围内；只有人自己组织句子、工具仅提示单个词拼写错误，才勉强在边界内侧。判断不了时，选择不用——本课的违规代价是不可重交。
-
-</div>
-
-<div class="worked-example" markdown="1">
-<div class="example-label">例 3 把 Word 文档变成 Turnitin 能读的 PDF</div>
-
-**情形：**你在 Word 里写完两页，需要提交 PDF。
-
-**步骤：**① 在 Word 里用「文件 → 另存为」，格式选 PDF（不要用「打印 → 目标打印机选 PDF」）；② 打开生成的 PDF，用鼠标拖选一段正文，若能高亮说明文本层存在；③ 确认文件只有一个、没有把图片或表格另存成第二个文件再合并；④ 确认不是扫描件或拍照转成的 PDF；⑤ 提交后在 Turnitin 的预览里看到可选文本，再离开页面。
-
-**为什么强调产出方式：**同样是 PDF，「另存为」保留字符，「打印为 PDF」常把字符栅格化成图像。文件看起来一样，检测结果完全不同：前者可读，后者被判为 PDF 图像文件而不被接受。
-
-**失败时的处理：**若提交报错或文件不被接受，按题面联系 sanni.vaisanen@lut.fi，并在邮件里写清文件是怎么生成的、是否可选中文字。
-
-</div>
-
-## 提交前逐项打勾
-
-- 两个问题都答了，且第二问用到了第一问的概念
-- 每个 MOOC 主题都在文中有对应段落，没有整块遗漏
-- 篇幅约两页，没有靠压缩字号或缩小页边距凑数
-- 全文只用一种语言（芬兰语或英语），术语前后一致
-- 没有使用课程材料以外的来源；若用了，已按需引用
-- 没有用 AI 生成、润色、改写任何句子
-- 没有使用任何翻译工具（含把材料译成写作语言）
-- 文件由 Word「另存为 PDF」生成，不是打印或扫描
-- PDF 中能选中并高亮正文文字
-- 提交文件只有一个，没有多文件或附件合并
-- 提交后在 Turnitin 看到接收确认，页面已保存截图为证
+- [ ] **双问完整与主题全覆盖**：已逐一覆盖 MOOC 全部主题，且第二问明确调用第一问的概念解释日常生活决策
+- [ ] **篇幅与语种合规**：控制在约两页正文字号内，全文仅用芬兰语或英语一种语言写成
+- [ ] **来源纪律严谨**：未随意堆砌课外资料；凡复述 MOOC 知识均由本人语言重组，绝无整段照抄
+- [ ] **100% 零 AI 与零翻译**：从构思提纲、句式修改到校对全过程未使用任何生成式 AI 或翻译工具
+- [ ] **单文件文本层 PDF**：经由 Word `Save As > PDF` 导出单一文件（绝非多文件合并或扫描/打印图像），且鼠标拖选正文文字可用
+- [ ] **异常及时反馈**：若 Turnitin 上传页出现报错提示，第一时间携截图联系 **`sanni.vaisanen@lut.fi`**

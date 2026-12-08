@@ -247,7 +247,7 @@ function createTestHarness(overrides: Partial<WorkerEnv> = {}) {
     BUCKET: bucket as unknown as R2Bucket,
     ASSETS: { fetch: assetsFetch } as unknown as Fetcher,
     R2_PUBLIC_BASE: 'https://pub-38a7790f275347929341e0a0a8d5f151.r2.dev',
-    R2_BASELINE_BYTES: '688905642',
+    R2_BASELINE_BYTES: '706562055',
     MAX_R2_BYTES: '9126805504',
     MAX_DAILY_UPLOAD_BYTES: '524288000',
     MAX_FILE_BYTES: '26214400',
@@ -306,7 +306,7 @@ describe('LUT Study Site v2 Worker API', () => {
     expect(health.online).toBe(true);
     expect(health.passcodeEnabled).toBe(false);
     expect(health.uploadsPaused).toBe(false);
-    expect((health.quota as Record<string, number>).baselineBytes).toBe(688905642);
+    expect((health.quota as Record<string, number>).baselineBytes).toBe(706562055);
   });
 
   it('supports publish-first courses and community feed lookup', async () => {

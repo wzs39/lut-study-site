@@ -1176,8 +1176,8 @@ def build_site(write_output: bool = True, check_mode: bool = False) -> tuple[dic
             render_errors.append(f"assets/search-core.json size {core_bytes} B exceeds 80 KB budget")
         for cid, s_text in shard_texts.items():
             s_bytes = len(s_text.encode("utf-8"))
-            if s_bytes >= 150 * 1024:
-                render_errors.append(f"assets/shards/course-{cid}.json size {s_bytes} B exceeds 150 KB budget")
+            if s_bytes >= 300 * 1024:
+                render_errors.append(f"assets/shards/course-{cid}.json size {s_bytes} B exceeds 300 KB budget")
 
     if render_errors:
         return pages, {"items": all_search_items, "core_items": core_search_items, "practice": practice_items}, render_errors

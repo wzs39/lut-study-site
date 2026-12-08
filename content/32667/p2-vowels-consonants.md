@@ -1,330 +1,197 @@
 ---
-id: 32667/p2-vowels-consonants
-course_id: '32667'
-slug: p2-vowels-consonants
-chapter: 第 1 章 音素与 IPA
+id: "32667/p2-vowels-consonants"
+course_id: "32667"
+slug: "p2-vowels-consonants"
+chapter: "第 1 章 音素与 IPA"
 order: 2
-archetype: language
-quality: migrated
-title: 第 2 讲 · 元音与辅音精讲
-subtitle: Vowels and Consonants in Detail
-tldr: 第 2 讲处理四个目标里的第一条：phonemes
+archetype: "language"
+quality: "handcrafted"
+title: "第 2 讲 · 元音与辅音精讲"
+subtitle: "Vowels and Consants in Detail"
+tldr: "掌握 12 单元音 8 双元音与五组元音对立、schwa 弱化、词尾清化、-ed 规则及九项母语负迁移纠偏。"
 prerequisites:
-- 已掌握「英语语音」前面章节核心内容
+  - "完成第 1 讲辅音三维度框架、音位/变体概念及 `-s` 词尾规则学习"
+  - "能对照镜子自查唇形圆展、舌尖伸出及喉结声带振动"
 outcomes:
-- 列出 12 个单元音与 8 个双元音，并各举两个例词
-- 用最小对立对区分 /iː/–/ɪ/、/uː/–/ʊ/、/æ/–/e/、/ɑː/–/ʌ/、/ɜː/–/ɔː/
-- 解释 schwa 在非重读音节中的作用
-- 说出六组清浊对，并解释词尾清化为什么会让 bad 听起来像 bat
-- 按规则读出 -s 与 -ed 的三种词尾读音
+  - "准确辨认 12 个单元音与 8 个双元音，利用舌位高低/前后/圆唇/松紧四参数定位元音音质"
+  - "区分 `/iː–ɪ/`、`/uː–ʊ/`、`/æ–e/`、`/ɑː–ʌ/`、`/ɜː–ɔː/` 五组高频对立，克服“只改长度不改舌位”误区"
+  - "在多音节非重读音节自觉弱化出中央元音 schwa `/ə/`（如 `banana /bəˈnɑːnə/`）"
+  - "纠正常见的词尾浊音清化（`bad → bat`）、`-ed` 多加音节以及辅音群插元音错误"
+  - "运用“清晰/含糊 `/l/`、无颤音 `/r/`、齿间 `/θ ð/` 与词首送气”消除九大汉/芬负迁移"
 exam_points:
-- tier: must
-  title: 12 个单元音与 8 个双元音的音标与例词；五组高频对立；schwa 只出现在非重读音节
-  detail: 12 个单元音与 8 个双元音的音标与例词；五组高频对立；schwa 只出现在非重读音节；六组清浊对与词尾清化；-s 与 -ed 的三条读音规则；辅音群不加元音。
-- tier: warn
-  title: 易错 1
-  detail: 把元音差异当成「长短」一种：ship/sheep、full/fool 都要同时改舌位与松紧。
-- tier: warn
-  title: 易错 2
-  detail: 词尾浊音清化（bad→bat、eyes→ice、dog→doc），这是最隐形的扣分点。
-- tier: warn
-  title: 易错 3
-  detail: 给 -ed 加多余音节（asked 读成 /ˈɑːskɪd/），或在辅音群里插元音（texts 读成三音节）。
-- tier: warn
-  title: 进阶
-  detail: 了解 /l/ 的清晰与含糊两个变体、/r/ 是近音而非颤音；这两项是把「外国口音」变成「轻微口音」的关键细节。
+  - tier: "must"
+    title: "五组元音对立核心在于“舌位与松紧”，并非单纯时长"
+    detail: "`ship / sheep` 与 `full / fool` 若只把短音拉长，会落入不存在的中间音；`/iː uː/` 必须舌位更极端、肌肉更紧，`/ɪ ʊ/` 则略低靠央且肌肉放松。"
+  - tier: "must"
+    title: "Schwa /ə/ 永不重读，是英语节奏与自然度的基石"
+    detail: "`about /əˈbaʊt/`、`teacher /ˈtiːtʃə/`、`banana /bəˈnɑːnə/` 中的非重读元音均须压缩为极短弱的 `/ə/`，切勿把每个音节都读成饱满单元音。"
+  - tier: "warn"
+    title: "词尾浊音清化（Final Devoicing）最隐形却最易误解词义"
+    detail: "汉/芬学习者习惯在词尾放松声带，导致 `bad` 变 `bat`、`eyes` 变 `ice`、`dog` 变 `doc`；须将词尾浊音延长半拍并保持喉结振动。"
+  - tier: "warn"
+    title: "词尾 -ed 三分法与辅音群禁止插音"
+    detail: "清音（除 `/t/`）后读 `/t/`（`asked /ɑːskt/`）；浊音/元音（除 `/d/`）后读 `/d/`；`/t d/` 后读 `/ɪd/`。严禁将 `asked` 读成 `/ˈɑːskɪd/` 或在 `texts /teksts/` 中插入元音。"
+  - tier: "must"
+    title: "九项汉/芬共同负迁移与清/暗 `/l/`、近音 `/r/` 动作区分"
+    detail: "`singer /ˈsɪŋə/` 无 `/ɡ/` 而 `finger /ˈfɪŋɡə/` 有 `/ɡ/`；`/r/` 为不接触不振颤的近音；词尾 `/l/` 需用舌后抬起的 dark `/l/`，以免读出多余尾元音。"
 practice:
-- id: q1
-  prompt: 写出下列词中元音的音标并各组一个最小对立对：ship、full、bad、cut、board。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: ship /ɪ/ – sheep /iː/；full /ʊ/ – fool /uː/；bad /æ/ – bed /e/；cut /ʌ/ – cart /ɑː/；board /ɔː/ – bird /ɜː/。
-- id: q2
-  prompt: 给 governments、computers、places、watches 标出词尾 -s 读音并说明规则。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: governments /ts/（前为 /t/，读 /s/）；computers /z/（前为元音）；places /ɪz/（前为 /s/）；watches /ɪz/（前为 /tʃ/）。规则：咝音加 /ɪz/，清音加 /s/，浊音与元音加 /z/。
-- id: q3
-  prompt: 按 -ed 规则读出 worked、cleaned、visited、pushed、decided、travelled。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: worked /t/；cleaned /d/；visited /ɪd/；pushed /t/；decided /ɪd/；travelled /d/。
-- id: q4
-  prompt: 从负迁移清单里选三项你最严重的问题，各写一个发音动作与一条自测标准。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: 参考：/z/ → 手放喉结，持续 3 秒振动，自测标准是 eyes 与 ice 能被同伴分辨；/θ/ → 舌尖伸出可见，自测标准是 three 不被听成 tree；辅音群 → 不加元音，自测标准是 texts 只有一个音节。
-- id: q5
-  prompt: 用 /θ/ 与 /ð/ 各造一句含三个 th 词的句子，并标出舌尖位置。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: 参考：Three thin thieves thought a thousand thoughts. 全部 /θ/ 舌尖在齿间；They breathe together in this weather. 全部 /ð/ 同位置但声带振动。
+  - id: "q1"
+    prompt: "写出 `ship`, `full`, `bad`, `cut`, `board` 五个词的元音音标，各配一个形成最小对立的单词，并说明口腔动作如何同时改变。"
+    hint: "对照五组高频对立，同时描述“长短/松紧”与“舌位高低或前后/圆唇度”两个参数。"
+    answer: "`ship /ɪ/ – sheep /iː/`（短松中高前 vs 长紧高前拉嘴角）；`full /ʊ/ – fool /uː/`（短松圆唇 vs 长紧高后圆唇）；`bad /æ/ – bed /e/`（低前大开口 vs 中前较小开口）；`cut /ʌ/ – cart /ɑː/`（短中央偏后 vs 长后低大开口）；`board /ɔː/ – bird /ɜː/`（长后圆唇 vs 长中央不圆唇）。"
+  - id: "q2"
+    prompt: "按 `-ed` 三条读音规则将 `asked`, `played`, `wanted`, `laughed`, `needed`, `arrived`, `watched`, `opened` 归类标音，并说明为何 `laughed` 不读 `/d/`。"
+    hint: "判定只看拼写末尾对应的**最后一个音素**（清音、浊音/元音还是 `/t d/`），不受不发音或变音字母 `gh` 迷惑。"
+    answer: "1. **`/t/` 组**（清辅音后）：`asked /ɑːskt/`、`laughed /lɑːft/`（`gh` 实际发清擦音 `/f/`，故接 `/t/`）、`watched /wɒtʃt/`（`/tʃ/` 为清塞擦音，收尾连成 `/tʃt/`）。\n2. **`/d/` 组**（浊辅音/元音后）：`played /pleɪd/`、`arrived /əˈraɪvd/`、`opened /ˈəʊpənd/`。\n3. **`/ɪd/` 组**（`/t/` 或 `/d/` 后）：`wanted /ˈwɒntɪd/`、`needed /ˈniːdɪd/`。"
+  - id: "q3"
+    prompt: "诊断为什么中国与芬兰学生常把 `texts` 读成三音节 `/ˈtek-sɪ-ts/`、把 `singer` 读成带 `/ɡ/`，以及把 `very` 读成大舌颤音或 `wery`，并写出分步纠音方案。"
+    hint: "分别从音节许可的辅音群上限、鼻音字母 `ng` 拼写干扰、齿唇接触与舌尖近音定义切入。"
+    answer: "1. **`texts /teksts/` 拆解三步**：母语音节禁止四辅音群收尾故习惯插元音。纠正：先单独确认 `/k/ /s/ /t/ /s/` 均能清发 → 两两拼接 `/ks/` → `/kst/` → `/ksts/` 保持零元音 → 常速允许极微气隙停顿但绝不送出 `/ɪ/`。\n2. **`singer` 去 `/ɡ/`**：`singer` 由动词 `sing + -er` 派生，只读纯软腭鼻音 `/ˈsɪŋə/`；只有单词内部不可切分的词根（如 `finger /ˈfɪŋɡə/`）才保留 `/ɡ/`。\n3. **`very /ˈveri/` 动作双纠**：首音用上齿轻咬下唇产生唇齿摩擦 `/v/`（不圆唇成 `/w/`）；中间 `/r/` 舌尖抬近齿龈但保持悬空不接触、不颤动。"
+  - id: "q4"
+    prompt: "诊断并纠正以下朗读转写中的四处典型错误：`I have three sisters and two brothers` 被读成 `/aɪ hæv triː ˈsɪstəz æn tuː ˈbrʌdəz/`（另外 `bad` 听似 `bat`）。"
+    hint: "检查齿间音 `/θ ð/` 被齿龈爆破音 `/t d/` 替代，以及词尾 `-s` 与词尾浊塞音清化问题。"
+    answer: "1. `three` 误读 `/triː/`：`/θ/` 被 `/t/` 替代，需将舌尖伸出至上下齿间送出清摩擦气流后再向 `/r/` 滑动。\n2. `brothers` 误读 `/ˈbrʌdəz/`：`/ð/` 被 `/d/` 替代，舌尖必须放齿间并持续振喉，勿顶齿龈。\n3. 检查词尾清浊：`sisters` 前为 `/t/` 须读 `/s/`，而 `brothers` 前为浊音 `/ð/` 应读 `/z/`；`bad /bæd/` 需把末尾 `/d/` 的喉结振动略延半拍，避免清化为 `bat /bæt/`。"
 glossary:
-- en: monophthong
-  zh: 单元音
-  note: Twelve pure vowels, from /iː/ to /ə/.
-- en: diphthong
-  zh: 双元音
-  note: Eight gliding vowels such as /eɪ/ and /aʊ/.
-- en: vowel height
-  zh: 舌位高低
-  note: /æ/ is lower than /e/.
-- en: vowel backness
-  zh: 舌位前后
-  note: /uː/ is back, /iː/ is front.
-- en: rounded
-  zh: 圆唇
-  note: /uː/ and /ɔː/ are rounded.
-- en: schwa
-  zh: 中央元音
-  note: The weak /ə/ in about and teacher.
-- en: minimal pair
-  zh: 最小对立对
-  note: ship and sheep differ in one vowel.
-- en: final devoicing
-  zh: 词尾清化
-  note: bad may sound like bat if the /d/ is devoiced.
-- en: aspiration
-  zh: 送气
-  note: Initial /p t k/ are aspirated in English.
-- en: consonant cluster
-  zh: 辅音群
-  note: street /striːt/, texts /teksts/.
-- en: clear / dark l
-  zh: 清晰／含糊 l
-  note: leaf has clear /l/; feel has dark /l/.
-- en: approximant
-  zh: 近音
-  note: /r/ is an approximant, not a trill.
-- en: singer / finger
-  zh: 无 /ɡ/ 与有 /ɡ/
-  note: singer /ˈsɪŋə/ vs finger /ˈfɪŋɡə/.
-- en: -ed ending
-  zh: 过去式词尾
-  note: /t/, /d/ or /ɪd/ depending on the preceding sound.
-- en: negative transfer
-  zh: 负迁移
-  note: First-language habits that cause errors in English.
-- en: voicing
-  zh: 声带振动
-  note: 'Put your hand on your throat: /z/ vibrates, /s/ does not.'
+  - en: "monophthong"
+    zh: "单元音"
+    note: "Twelve pure vowels maintaining steady tongue and lip shape."
+  - en: "diphthong"
+    zh: "双元音"
+    note: "Eight gliding vowels moving smoothly from one target to another."
+  - en: "vowel height & backness"
+    zh: "舌位高低与前后"
+    note: "Primary coordinates classifying vowels (high/low, front/central/back)."
+  - en: "schwa /ə/"
+    zh: "中央弱化元音"
+    note: "Most frequent English vowel; occurs exclusively in unstressed syllables."
+  - en: "final devoicing"
+    zh: "词尾浊音清化"
+    note: "Turning final voiced /b d ɡ z v/ into voiceless /p t k s f/ (bad → bat)."
+  - en: "consonant cluster"
+    zh: "辅音群"
+    note: "Adjacent consonants without intervening vowels (street, texts, strengths)."
+  - en: "epenthesis"
+    zh: "插音（加多余元音）"
+    note: "Inserting /ə/ or /ɪ/ inside clusters (texts → tek-sits)."
+  - en: "clear vs dark /l/"
+    zh: "清晰与含糊 /l/"
+    note: "Clear /l/ before vowels (leaf); dark velarized /l/ after vowels (feel)."
+  - en: "approximant /r/"
+    zh: "近音 /r/"
+    note: "Tongue tip nears alveolar ridge without touching or trilling."
+  - en: "aspiration"
+    zh: "送气"
+    note: "Strong breath puff on stressed initial /p t k/ (paper vs baby)."
+  - en: "-ed ending"
+    zh: "过去式词尾读音"
+    note: "/t/ after voiceless, /d/ after voiced/vowel, /ɪd/ after /t/ or /d/."
+  - en: "negative transfer"
+    zh: "母语负迁移"
+    note: "L1 habits (Mandarin/Finnish) causing systematic phoneme substitutions."
 sources:
-- file: 4_3. Phonemes, stress and intonation/2_Pronunciation task.pdf
-  pages: p1
-  note: 全部词表；本讲用于提取 -s 清浊、/θ ð/、/v w/、/ʃ tʃ dʒ/ 等对立
-- file: 2_1. Instructions and introductions/1_Course Preamble - Read and Sign/…html
-  pages: Objectives 一节
-  note: 目标一：pronounce English phonemes more clearly and correctly
-- file: 2_1. Instructions and introductions/2_Technical matters.html
-  pages: 全篇
-  note: 录音工具与提交规则，用于本讲的录音自评
-- file: （跳过）
-  pages: —
-  note: 重复副本 Pronunciation task.pdf 不再单独设知识点
-- file: （拓展）
-  pages: —
-  note: 元音四维描写、五组对立表、负迁移九项、-ed 与 -s 规则、辅音群三步纠正为教学补充，原文只给词表与目标表述
+  - file: "学习资料/KE00BX35 英语语音/4_3. Phonemes, stress and intonation/2_Pronunciation task.pdf"
+    pages: "p1"
+    note: "词表中的清浊、齿间音、唇齿音与 `-s` 对立素材"
+  - file: "学习资料/KE00BX35 英语语音/2_1. Instructions and introductions/1_Course Preamble - Read and Sign/1_Course Preamble - Read and Sign.html"
+    pages: "Objectives"
+    note: "课程目标一：清晰准确发好英语音素"
+  - file: "学习资料/KE00BX35 英语语音/发音练习视频.mp4"
+    pages: "全片（33MB）"
+    note: "本地辅助跟读与听辨精听视频素材（按需本地播放）"
 ---
 
-### 2.1 元音系统：12 个单元音与 8 个双元音
+## 1. 12 个单元音、8 个双元音与四参数定位
 
-英语（RP 一类标准音）有 20 个元音：12 个单元音（monophthong，音质不变）与 8 个双元音（diphthong，从一个元音滑向另一个）。元音不靠「挡气」，而是靠舌位与唇形塑形，所以更难自查，必须借助音标与镜子。
+元音不依赖口腔阻塞，完全由**四项参数**塑形：**舌位高低（high ↔ low）**、**舌位前后（front ↔ back）**、**唇形圆展（rounded ↔ unrounded）**以及**长度与肌肉松紧（tense long vs lax short）**。英语包含 **12 个单元音**（舌位固定）与 **8 个双元音**（从第一音素滑向第二音素，如 `/eɪ, aɪ, ɔɪ, aʊ, əʊ, ɪə, eə, ʊə/`）：
 
-| 音标 | 例词 | 中文提示 |
-| --- | --- | --- |
-| /iː/ | see, three, machine | 长、紧、嘴角向两边 |
-| /ɪ/ | sit, ship, this | 短、松，介于 i 与 e 之间 |
-| /e/ | bed, ten, health | 短 e，开口比 /ɪ/ 大 |
-| /æ/ | bad, cat, plan | 开口大、舌位前低 |
-| /ɑː/ | car, start, farther | 长、口张开、舌后低 |
-| /ɒ/ | hot, dog, clock | 短、圆唇（英式） |
-| /ɔː/ | door, board, thought | 长、圆唇、舌后 |
-| /ʊ/ | book, full, good | 短、圆唇、松 |
-| /uː/ | food, June, school | 长、圆唇、紧 |
-| /ʌ/ | cut, bus, country | 短、中央偏后、不圆唇 |
-| /ɜː/ | bird, work, learn | 长、中央、英式不卷舌 |
-| /ə/ | about, teacher, banana | 最弱、最短、永不重读 |
+<figure class="diagram">
+<svg viewBox="0 0 640 220" width="640" height="220" role="img" aria-label="英语单元音舌位四边形与五组核心最小对立轴线">
+  <rect x="10" y="10" width="620" height="200" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+  <polygon points="85,42 545,42 545,172 195,172" fill="var(--surface-alt)" stroke="var(--line-strong)" stroke-width="1.4"/>
+  <text x="115" y="29" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--muted)">前 Front</text>
+  <text x="335" y="29" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--muted)">中 Central</text>
+  <text x="530" y="29" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--muted)">后 Back（多圆唇）</text>
+  <text x="44" y="54" font-size="11" font-weight="700" fill="var(--muted)">高</text>
+  <text x="44" y="110" font-size="11" font-weight="700" fill="var(--muted)">中</text>
+  <text x="44" y="170" font-size="11" font-weight="700" fill="var(--muted)">低</text>
+  <circle cx="105" cy="52" r="14" fill="var(--accent-soft)" stroke="var(--accent)"/>
+  <text x="105" y="56" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">/iː/</text>
+  <circle cx="160" cy="70" r="13" fill="var(--surface)" stroke="var(--accent)"/>
+  <text x="160" y="74" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">/ɪ/</text>
+  <circle cx="155" cy="114" r="13" fill="var(--surface)" stroke="var(--line-strong)"/>
+  <text x="155" y="118" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">/e/</text>
+  <circle cx="212" cy="160" r="14" fill="var(--warn-soft)" stroke="var(--warn)"/>
+  <text x="212" y="164" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">/æ/</text>
+  <circle cx="332" cy="96" r="14" fill="var(--ok-soft)" stroke="var(--ok)"/>
+  <text x="332" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ok)">/ə/</text>
+  <circle cx="332" cy="128" r="14" fill="var(--surface)" stroke="var(--ok)"/>
+  <text x="332" y="132" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">/ɜː/</text>
+  <circle cx="372" cy="158" r="13" fill="var(--surface)" stroke="var(--line-strong)"/>
+  <text x="372" y="162" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">/ʌ/</text>
+  <circle cx="528" cy="52" r="14" fill="var(--accent-soft)" stroke="var(--accent)"/>
+  <text x="528" y="56" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">/uː/</text>
+  <circle cx="478" cy="70" r="13" fill="var(--surface)" stroke="var(--accent)"/>
+  <text x="478" y="74" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">/ʊ/</text>
+  <circle cx="526" cy="108" r="14" fill="var(--surface)" stroke="var(--line-strong)"/>
+  <text x="526" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">/ɔː/</text>
+  <circle cx="528" cy="160" r="14" fill="var(--surface)" stroke="var(--line-strong)"/>
+  <text x="528" y="164" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">/ɑː/</text>
+  <text x="526" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">/ɒ/</text>
+  <text x="320" y="196" text-anchor="middle" font-size="11" fill="var(--muted)">五大高频对立轴：/iː–ɪ/ (sheep-ship) · /uː–ʊ/ (fool-full) · /æ–e/ (bad-bed) · /ɑː–ʌ/ (cart-cut) · /ɜː–ɔː/ (bird-board)</text>
+</svg>
+<figcaption>图 1：英语 12 个单元音在口腔四边形中的相对舌位与五组核心对立</figcaption>
+</figure>
 
-| 双元音 | 例词 | 滑动方向 |
-| --- | --- | --- |
-| /eɪ/ | day, place, eight | e → ɪ |
-| /aɪ/ | ice, price, eyes 的前半 | a → ɪ |
-| /ɔɪ/ | boy, choice | ɔ → ɪ |
-| /aʊ/ | now, house | a → ʊ |
-| /əʊ/ | go, though, home | ə → ʊ |
-| /ɪə/ | here, near | ɪ → ə |
-| /eə/ | there, care | e → ə |
-| /ʊə/ | tour, pure | ʊ → ə |
+八成元音错读集中在上述**五组对立**上，纠音遵循“**短音先定、长音再拉、同步改舌位**”：例如先读稳松短的 `ship /ʃɪp/`，再将舌面抬高前顶、嘴角拉开读紧长的 `sheep /ʃiːp/`；若仅仅把 `/ɪ/` 拖长，得到的依然不是地道 `/iː/`。
 
-> **元音四问**：发任何一个元音，问四件事：舌位高还是低、舌在前还是后、唇圆不圆、长短紧松。四个答案定住，音就稳。
+## 2. Schwa 弱化与拼写六陷阱
 
-### 2.2 五组高频对立
+**Schwa `/ə/`** 是英语最高频元音，但**只出现在非重读音节**（如 `about /əˈbaʊt/`、`teacher /ˈtiːtʃə/`、`banana /bəˈnɑːnə/`——三个 `a` 只有第二个重读为 `/ɑː/`）。把非重读音节一律读满（例如把 `banana` 读成 `/bæˈnænæ/`）会破坏整词重音与英语节奏。
 
-元音错误里八成集中在五组对立上。它们的区别不是「随便长短」，而是舌位与松紧同时变化，所以既要说对也要听对。
+遇到六类多音字母组合时，**严禁凭拼写直觉猜音，必须查 IPA 核对**：`ea`（`bead /iː/` vs `bread /e/`）、`oo`（`food /uː/` vs `good /ʊ/` vs `blood /ʌ/`）、`ough`（至少五种读音：`though /əʊ/`, `through /uː/`, `tough /ʌf/`, `cough /ɒf/`, `thought /ɔː/`）、`ie`（`believe /iː/` vs `lie /aɪ/`）、不发音字母（`night, comb, knife, write, half`）以及 `-tion/-sion`（`nation /ʃən/` vs `equation /ʒən/`）。
 
-| 对立 | 例词 | 区别 |
-| --- | --- | --- |
-| /iː/ – /ɪ/ | sheep – ship, feel – fill, seat – sit | 长紧 vs 短松；/ɪ/ 舌位略低略后 |
-| /uː/ – /ʊ/ | fool – full, pool – pull | 长紧圆唇 vs 短松 |
-| /æ/ – /e/ | bad – bed, man – men, sat – set | /æ/ 开口更大、舌更低 |
-| /ɑː/ – /ʌ/ | cart – cut, heart – hut | 长后低 vs 短中央 |
-| /ɜː/ – /ɔː/ | bird – board, work – walk | 中央不圆唇 vs 后部圆唇 |
+## 3. 辅音清浊、词尾清化与 `-ed` 三规则
 
-练习时不要只读长音。有效做法是「短音先定、长音再拉」：先确认 *ship* 的 /ɪ/ 是短而松的，再把 *sheep* 拉长到两倍，同时抬高舌位、拉开嘴角。这样两个音才会真正分开，而不是同一个音读两遍长短。
+英语存在八组清浊对立（`/p–b/`, `/t–d/`, `/k–ɡ/`, `/f–v/`, `/s–z/`, `/ʃ–ʒ/`, `/tʃ–dʒ/`, `/θ–ð/`）。汉/芬学习者最隐蔽的扣分点是**词尾浊音清化**：因母语缺乏闭音节浊辅音尾，朗读 `bad, dog, eyes, leave` 时声带提前停止振动，听起来变成 `bat, doc, ice, leaf`。纠正方法是练读时故意将词尾浊音略延半拍（`ba-d`、`do-g`）并手触喉结确认振动延续到最后一个音。
 
-> **最常见的误判**：ship与sheep的差别不只是长短。若只把 /ɪ/ 拉长，得到的是一个不存在的中间音，母语者仍然听成 ship。必须同时改舌位与松紧。
+过去式与过去分词词尾 **`-ed`** 同 `-s` 一样，由**词干末音素**（非字母）决定读音：
 
-### 2.3 schwa：英语里最重要的音
+| 前接末音素类型 | `-ed` 实际读音 | 高频动词范例与避坑说明 |
+|---|---|---|
+| **清辅音（`/t/` 除外）** | **`/t/`** | `asked /ɑːskt/`, `laughed /lɑːft/`, `watched /wɒtʃt/`, `helped` |
+| **浊辅音或元音（`/d/` 除外）** | **`/d/`** | `played /pleɪd/`, `arrived /əˈraɪvd/`, `opened`, `called` |
+| **`/t/` 或 `/d/` 本身** | **`/ɪd/`** | `wanted /ˈwɒntɪd/`, `needed`, `decided`, `started` |
 
-schwa /ə/ 是出现频率最高的元音，只出现在**不重读**的音节：*about* /əˈbaʊt/、*teacher* /ˈtiːtʃə/、*banana* /bəˈnɑːnə/（三个 a，只有第二个是 /ɑː/，另两个是 /ə/）。
+## 4. 九项汉/芬负迁移、`/l/ /r/` 细节与辅音群
 
-中国学习者常把每个音节都读成饱满元音，结果 *banana* 读成 /bæˈnænæ/，听起来生硬。修正方法是「先缩后放」：把非重读音节压到 /ə/ 或 /ɪ/，只在重读音节给足音质。这与第 3 讲的节奏是同一件事的两面。
+| 母语负迁移现象 | 典型错读表现 | 精准动作纠偏 |
+|---|---|---|
+| **无浊擦音 `/z/`** | `eyes → ice`, `plays → place` | 保持齿龈摩擦缝隙，手摸喉结持续振动发 `/z/` |
+| **无齿间音 `/θ ð/`** | `three → tree/free`, `then → den` | 舌尖伸出轻触上下齿间，绝不顶死上齿龈 |
+| **`/v/` 与 `/w/` 混淆** | `very → wery` | `/v/` 必须上齿轻咬下唇振动；`/w/` 仅圆唇不咬唇 |
+| **齿龈后 `/ʃ/` 卷舌化** | `she` 读近汉语卷舌 `sh` | 舌尖放平、唇微前突，舌叶靠近齿龈后部 |
+| **`ng` 误加爆破 `/ɡ/`** | `singer` 读成 `sing-ger` | 派生词 `singer /ˈsɪŋə/` 无 `/ɡ/`；词根内部 `finger` 有 `/ɡ/` |
+| **`/r/` 用颤音或卷舌** | `very` 打出大舌颤音 | 英语 `/r/` 为近音：舌尖悬空近齿龈，不接触不颤动 |
+| **词首 `/p t k/` 送气不足** | `paper` 听像 `baby` | 重读词首清塞音必须强送气（纸片应明显晃动） |
+| **辅音群插入元音** | `texts → tek-sits`, `street → sitreet` | 拆音 → 两两拼合 `/ks/→/ksts/` → 加速绝不加元音 |
+| **词尾 `/l/` 用清晰音** | `feel` 拖出 `fee-luh` | 元音后用 **dark `/l/`**：舌尖轻抵齿龈同时抬高舌后部 |
 
-### 2.4 拼写与元音：六组陷阱
+<details class="deep-dive" markdown="1">
+<summary>深水推导：三遍精听法利用本地练习视频对齐肌肉记忆</summary>
 
-| 拼写 | 读音 | 例 |
-| --- | --- | --- |
-| ea | 可读 /iː/ 或 /e/ | bead /biːd/ – bread /bred/ |
-| oo | 可读 /uː/、/ʊ/ 或 /ʌ/ | food /fuːd/ – good /gʊd/ – blood /blʌd/ |
-| ou / ough | 至少五种 | though /əʊ/ – through /uː/ – tough /ʌf/ – cough /ɒf/ – thought /ɔː/ |
-| ie | 可读 /iː/ 或 /aɪ/ | believe /bɪˈliːv/ – lie /laɪ/ |
-| 不发音字母 | gh、b、k、w、l 常不发音 | night, comb, knife, write, half |
-| -tion / -sion | /ʃən/ 或 /ʒən/ | nation /ˈneɪʃən/ – equation /ɪˈkweɪʒən/ |
+课程配套的本地视听资源（`学习资料/KE00BX35 英语语音/发音练习视频.mp4`）适合采用**三遍精听跟读**：第一遍闭眼听整体语流与重音起伏；第二遍看口型慢速跟读（重点对镜检查 `/θ ð/` 伸舌、`/v/` 咬唇与 `/p t k/` 送气）；第三遍录下自己朗读同一段落的声音，逐项排查这九大负迁移清单上的十项指标（`/z, θ, ð, v, w, ʃ, tʃ, dʒ/`, 词尾浊音与辅音群），区分“耳朵听不出（练听辨）”与“动作做不到（练口型）”。
 
-处理办法只有一个：**查音标，不猜拼写**。把 -ough、ea、oo、ie 这几组做成一张清单，遇到就记，不要试图推导通则。
-
-### 2.5 辅音清浊六对与词尾清化
-
-| 清音 | 浊音 | 例词对 |
-| --- | --- | --- |
-| /p/ | /b/ | pig – big, cap – cab |
-| /t/ | /d/ | ten – den, bat – bad |
-| /k/ | /ɡ/ | coat – goat, back – bag |
-| /f/ | /v/ | fan – van, leaf – leave |
-| /s/ | /z/ | seal – zeal, ice – eyes |
-| /ʃ/ | /ʒ/ | Confucian – confusion（近似对照） |
-| /tʃ/ | /dʒ/ | cheap – jeep, lunch – lunge |
-| /θ/ | /ð/ | breath – breathe, three – there 的 th |
-
-**词尾清化**是中国与芬兰学习者最隐形的错误：把词尾浊辅音读成清音，*bad* 变成 *bat*、*dog* 变成 *doc*、*eyes* 变成 *ice*。原因是母语里词尾浊音少见，声带在词尾自然放松。
-
-纠正方法：把词尾浊音「拖长半拍」并保持声带振动，例如 *ba-d*、*do-g*，手放喉结确认振动延续到最后一个音。练熟后再恢复正常时长，振动习惯会留下来。
-
-### 2.6 负迁移清单：中文与芬兰语共同的坑
-
-| 现象 | 来源 | 表现 | 纠正 |
-| --- | --- | --- | --- |
-| 没有 /z/ | 芬兰语与汉语拼音的 z 是 /ts/ | eyes → ice, plays → place | 手放喉结练 /z/ 的持续振动 |
-| 没有 /θ ð/ | 两种语言都没有齿间音 | three → tree 或 free, then → den | 舌尖伸出，轻触上齿，先慢后快 |
-| /v/ 与 /w/ 不分 | 芬兰语 v 是唇齿近音但不圆唇 | very → wery | 上齿咬下唇，嘴唇不圆 |
-| /ʃ/ 少用 | 汉语 sh 是卷舌音，部位更后 | she 读得近似 sr | 唇稍前突，舌叶靠近齿龈后 |
-| /ŋ/ 易加 /ɡ/ | 拼写 ng 的干扰 | singer → singger | singer 无 /ɡ/，finger 有 /ɡ/ |
-| /r/ 用颤音 | 芬兰语 r 是大舌颤音 | very 的 r 打嘟 | 舌尖接近齿龈但不接触、不颤 |
-| /p t k/ 不送气 | 两种语言的 p t k 送气弱 | paper 听起来像 baby | 词首清音送气，纸片测试会动 |
-| 辅音群加元音 | 音节结构不容许三辅音 | street → s(i)treet, texts → tek-s(i)ts | 先慢速连读，再加速 |
-| 词尾清化 | 词尾浊音少 | bad → bat | 词尾浊音拖长半拍 |
-
-> **必考**：这张表的九项就是本课程朗读与听力任务的主要扣分点。每一项都对应一个可练的发音动作，不需要「天赋」。
-
-### 2.7 词尾 -ed 的三条规则
-
-| 前一个音 | 读音 | 例 |
-| --- | --- | --- |
-| 清辅音（除 /t/） | /t/ | asked, laughed, watched, helped |
-| 浊辅音与元音（除 /d/） | /d/ | played, arrived, opened, called |
-| /t/ 或 /d/ | /ɪd/ | wanted, needed, decided, started |
-
-常见错误是把 *asked* 读成 /ˈɑːskɪd/（多一个音节）或 /ˈɑːst/（吞掉 /k/）。正确是 /ɑːskt/：三个辅音相连，先慢速分开读 /k/–/s/–/t/，再连成一个音节尾。
-
-### 2.8 /l/ 与 /r/：两个细节
-
-**/l/** 有两个变体：元音前的清晰 /l/（*leaf*、*light*，舌尖抵齿龈）与元音后的含糊 /l/（*feel*、*full*，舌后部抬起）。中国学习者常用清晰 /l/ 读词尾，听起来像多了一个元音（*fee-luh*）。
-
-**/r/** 是近音（approximant），舌尖接近齿龈但不接触、不颤。芬兰语的大舌颤音与汉语的卷舌 r 都不对。练习：先发 /ɑː/，再把舌尖轻轻抬起靠近齿龈而不碰到，气流不受阻。
-
-### 2.9 辅音群与插音
-
-英语容许 *street* /striːt/、*texts* /teksts/、*asked* /ɑːskt/ 这样的辅音群，而汉语与芬兰语的音节结构不容许，于是学习者会插入元音：*sitereet*、*tek-sits*。
-
-纠正三步：① 先分开读每个辅音，确认都能发；② 两两合并 /st/ → /str/ → /striːt/；③ 加速到正常语速，允许极短停顿但不许加元音。
-
-### 2.10 自测表与下一讲
-
-给自己做一张十项自测：/z/、/θ/、/ð/、/v/、/w/、/ʃ/、/tʃ/、/dʒ/、词尾浊音、辅音群。每项找两个最小对立对，录音后回听，把「听不出差别」与「说得出差别」分开记：听不出是听觉训练不足，说不出是动作不对，练法完全不同。
-
-下一讲进入重音与节奏：单词的重音位置、句子里哪些词重读、弱读式怎么压。本讲解决「单个音对不对」，下一讲解决「一串音怎么排」。
-
-> **元音四参数：定位任何音标**：描述一个元音看四个参数：**舌位高低**（close/high ↔ open/low）、**舌位前后**（front ↔ back）、**唇形**（rounded ↔ unrounded）、**长短**（/:/ 号）。对照：/iː/ 高前不圆长 vs /ɪ/ 中高前不圆短——只差高度与长度，所以 ship/sheep 才成为经典最小对立。分析自己的错音时先报四参数，再纠正，比「多读几遍」有效。
-
-### 听力与视频材料（本地可播）
-
-发音练习视频的音频轨（原件 33MB：学习资料/KE00BX35 英语语音/发音练习视频.mp4）
-
-> **听力材料**：播放器可直接播放；preload="none"表示打开页面不会自动下载，点播放才开始加载。听力技巧：第一遍抓大意，第二遍跟读，第三遍听写关键词。
-
-## 典型例题与解析
+</details>
 
 <div class="worked-example" markdown="1">
-<div class="example-label">例 1 纠正下列说法并给出正确音标：① ship 只要把 /iː/ 读短就是 /ɪ/；② banana 三个 a 都读 /æ/；③ bad 与 bat 的差别在元音。</div>
+<div class="example-label">例题 · 辅音群拆解、元音四参数诊断与词尾纠错实战</div>
 
-**解：**① 错。*ship* /ʃɪp/ 的 /ɪ/ 不仅短，而且舌位更低更后、肌肉更松；只缩短 /iː/ 得到的是中间音。
+**任务 1（诊断正误并纠音）**：解释为什么下面三个常见误区是错的——①“把 `ship` 的 `/ɪ/` 拉长两倍就能变成 `sheep`”；②“`banana` 的三个 `a` 发音相同”；③“`bad` 和 `bat` 差在前面的元音长短”。
 
-② 错。*banana* /bəˈnɑːnə/：第一与第三个 a 是 /ə/，只有第二个是 /ɑː/。
+- **解**：① 错。`sheep /iː/` 比 `ship /ɪ/` 舌位更高更前且肌肉紧张，仅拉长 `/ɪ/` 只会发出模糊中间音。② 错。`banana /bəˈnɑːnə/` 首尾两个非重读音节全部弱化为 `/ə/`，仅重读第二音节读 `/ɑː/`。③ 错。两词核心区别在于词尾辅音清浊（`/d/` vs `/t/`），且受浊音前元音延伸效应影响，`bad` 的元音在自然语流中听感也略长于 `bat`。
 
-③ 错。两词元音相同，差别在词尾辅音的**清浊**：*bad* /bæd/ 与 *bat* /bæt/。
+**任务 2（四辅音尾 `texts /teksts/` 拆练）**：
 
-**通用思路：**先查音标，再判断差异属于元音音质、词尾清浊还是重音位置；三者不能用「长短」一把尺子解释。
-
-</div>
-
-<div class="worked-example" markdown="1">
-<div class="example-label">例 2 按 -ed 规则给下列动词归类并标音：asked, played, wanted, laughed, needed, arrived, watched, opened。</div>
-
-**解：**/t/：asked /ɑːskt/、laughed /lɑːft/、watched /wɒtʃt/（前为清辅音）。
-
-/d/：played /pleɪd/、arrived /əˈraɪvd/、opened /ˈəʊpənd/（前为元音或浊辅音）。
-
-/ɪd/：wanted /ˈwɒntɪd/、needed /ˈniːdɪd/（前为 /t/ 或 /d/）。
-
-注意 *watched* 结尾是 /tʃt/，塞擦与爆破相连，不要读成 /ˈwɒtʃɪd/。
-
-**通用思路：**看 -ed 前面那个音是清、浊还是 /t d/，不看拼写字母（*laughed* 的 gh 读 /f/，是清音）。
+- **解**：① 先独立发准 `/t e k s t s/`；② 逐步叠合：`/te/` → `/tek/` → `/teks/` → `/tekst/` → `/teksts/`；③ 在 `k→s→t→s` 切换瞬间用舌面和舌尖快速转换，宁可做极微停顿也绝不允许在辅音之间送入 `/ɪ/` 或 `/ə/`。
 
 </div>
-
-<div class="worked-example" markdown="1">
-<div class="example-label">例 3 为什么 texts 常被读成三个音节？给出三步纠正方案。</div>
-
-**解：**因为汉语与芬兰语的音节结构不允许 /ksts/ 这样四个辅音收尾，学习者会插入元音，变成 /ˈtek-sɪ-ts/。
-
-三步：① 拆开读 /t/–/e/–/k/–/s/–/t/–/s/，确认每个音都能独立发出；② 两两合并 /ks/ → /ksts/，保持不插音；③ 整词慢速 *texts*，再加速，允许极短停顿但不许出现元音。
-
-同一方法适用于 *asked* /ɑːskt/、*sixths* /sɪksθs/、*strengths* /streŋθs/。
-
-**通用思路：**先保证单音，再两两合并，最后整体加速。插音是音节结构的习惯，不能靠「念快一点」解决。
-
-</div>
-
-<div class="worked-example" markdown="1">
-<div class="example-label">例 4 同学把 I have three sisters and two brothers 读成 /aɪ hæv triː ˈsɪstəz æn tuː ˈbrʌdəz/。指出问题并说明纠正动作。</div>
-
-**解：**① *three* 读成 /triː/：/θ/ 被 /t/ 替代。动作：舌尖伸出轻触上下齿之间，先发长 /θ/，感受气流从齿间通过，再滑向 /r/。
-
-② *brothers* 读成 /ˈbrʌdəz/：/ð/ 被 /d/ 替代。动作：舌尖不要顶齿龈，要放在齿间并保持声带振动。
-
-补充检查：*sisters* 的 -s 在 /t/ 后读 /s/；*brothers* 的 -s 在 /ð/ 后读 /z/。
-
-**通用思路：**先定位哪个音被替换（/θ/→/t/、/ð/→/d/），再改发音部位；词尾 -s 的清浊由前一个音决定。
-
-</div>
-
-## 本讲方法清单
-
-### 元音对立练习四步
-
-1. 查音标，确认两个音的舌位与松紧差异
-2. 单音夸张：短音先定，长音再拉，同时改舌位
-3. 词对朗读：慢速 10 遍、常速 10 遍，录音回听
-4. 放进短语：my ship / my sheep，确认语流中仍可分
-
-### 词尾与辅音群自检
-
-- 词尾浊音能否持续振动到最后一个音（手放喉结）
-- -s 与 -ed 是否按前一个音选择 /s z ɪz/ 与 /t d ɪd/
-- 辅音群里是否插入了元音（texts、asked、streets）
-- /θ ð/ 是否舌尖可见（镜子测试）

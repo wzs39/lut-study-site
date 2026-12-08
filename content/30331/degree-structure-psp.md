@@ -1,373 +1,153 @@
 ---
 id: 30331/degree-structure-psp
-course_id: '30331'
+course_id: "30331"
 slug: degree-structure-psp
 chapter: 第 2 章 学位规划与求职材料
 order: 3
 archetype: guide
-quality: migrated
+quality: handcrafted
 title: 第 3 讲 · 学位结构、个人学习计划（PSP）与自我管理
 subtitle: Degree Structure, Personal Study Plan and Self-management
-tldr: 第 1 讲说了“要按三年默认进度走”，但没说那份计划长什么样、在哪个系统里做、做到什么程度算合格；本讲把这件事做完
+tldr: 掌握 Sisu 中个人学习计划（PSP/eHOPS）四项硬性验收标准与 9.16 交付流程，结合价值观—优先级—心理韧性工具稳控三年学业。
 prerequisites:
-- 已掌握「学习导论」前面章节核心内容
+  - 已完成第 1 讲数字系统了解并在 Sisu 打开个人学籍页面
+  - 熟悉 eLUT 考试指南及 Sisu Selection assistant 基本导航入口
 outcomes:
-- 说清一份可行（feasible）的学习计划在 Sisu 中必须满足的四条标准
-- 按“建计划 → 检查状态 → 启用的 timing template → 发消息给辅导员”的顺序提交 PSP
-- 用“价值观—目标—障碍—行动”四步给自己做一次学期规划
-- 用 Eisenhower 矩阵给一周任务排序，并解释为什么“紧急≠重要”
-- 用学习能力（ability to study）四要素定位自己卡在哪一环
+  - 严格依据 Sisu 四大可行性标准（模块达标、≥180 学分、全入 Timeline、启用 Timing template）编制并提交 PSP
+  - 完成“Sisu 制表 → 发信通知 Lotta → 按反馈必改”闭环，掌握 1=Pass / 0=Failed 两档必过规则
+  - 运用“价值观—目标—障碍—行动”四步法与艾森豪威尔矩阵（紧急 ≠ 重要）管理大一学年四期节奏
+  - 运用孤独区分、现代韧性观与“学习能力（Ability to study）”四要素框架精准排查倦怠与拖延根源
 exam_points:
-- tier: must
-  title: PSP 四条验收标准；180 credits；PSP 截止 9 月 16 日、worksh
-  detail: PSP 四条验收标准；180 credits；PSP 截止 9 月 16 日、workshop 在 9 月 9 日；1=Pass / 0=Failed；评分只有两档且每步都要过；12 月报名春季课程。
-- tier: warn
-  title: 易错 1
-  detail: “结构页填完就等于计划完成”。必须所有课程都进 Timeline，并启用 timing template，否则不算 ready。
-- tier: warn
-  title: 易错 2
-  detail: 把紧急当重要。课件的定义是：紧急＝必须现在做、否则有明确后果；重要＝帮助长期目标、可以规划。二者不等价。
-- tier: warn
-  title: 易错 3
-  detail: 把韧性理解为“快速恢复”。课件明确说 recovery must be given time，最好的衡量标准是个人体验。
-- tier: warn
-  title: 进阶
-  detail: 能解释“为什么计划失败往往是资源问题而不是意志问题”，并用 ability to study 四块给出对应干预。
+  - tier: must
+    title: Sisu 个人学习计划（PSP）四条可行就绪（Feasible & Ready）验收标准
+    detail: ① 各个模块（通识、语言、副修等）均达足够学分且显示 `Selections done`；② **学位总学分 ≥ 180 credits** 且显示 `Selections done`；③ **全部计划课程都已排入 Timeline**；④ **启用本学位专属 Timing template**（系统内置先修关系、工作量与考期约束）。
+  - tier: must
+    title: PSP 提交反馈闭环、9 月 16 日死线与强制修改通过机制
+    detail: 9 月 9 日为 **PSP workshop**，**9 月 16 日**完成并在 Sisu 发消息给学习辅导员 **Lotta Meriläinen**；因全人工逐份核验，评分明显滞后提交（1 个月内出反馈）。评分仅 **1 = Pass / 0 = Failed**（本课须步步通过），且**按辅导员意见完成修改是及格的必要条件**；另须牢记 **12 月在 Sisu 报名次年春季课程**。
+  - tier: warn
+    title: 误以为“结构页选满学分就等于 PSP 完工”，漏掉 Timeline 与模板启用
+    detail: 许多同学在 Structure of Studies 页凑满 180 学分便以为大功告成，却漏将部分课程拖入 **Timeline** 或未启用 **Timing template**，直接导致系统判定计划未就绪。
+  - tier: warn
+    title: 混淆“紧急”与“重要”，或把“韧性（Resilience）”误当成咬牙迅速硬扛
+    detail: 紧急（Urgent）是不立即做就有后果，**重要（Important）**是推动长期目标（如早写 PSP）；二者并不等价。而现代心理学认为**韧性是情境相关的应对策略，恢复必须给予充足时间（recovery must be given time）**，并非一味求快硬顶。
 practice:
-- id: q1
-  prompt: 写出一份 PSP 的四条验收标准，并指出哪一条最容易被忽略、为什么。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: 四条：每个模块学分足够且 Selections done；学位 ≥180 credits 且 Selections done；所有课程都排入 Timeline；启用本学位的 timing template。最容易被忽略的是第三条（结构页完整但 Timeline 有空缺），因为它不影响“看起来”的学分总数，却让系统判定计划未完成。
-- id: q2
-  prompt: 你的价值观之一是“想做能帮助人的技术”，请按“价值观—目标—障碍—行动”写出一组具体条目（行动必须是本周能做的）。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: 价值观：帮助人的技术。目标：本学期为某公益组织做一个可用的信息页（可验收：页面上线并被使用 10 次）。障碍：不会前端、时间被课程占满。行动：本周选一门 2 小时的前端入门教程并搭出首页骨架；下周三前联系该组织确认需求。
-- id: q3
-  prompt: 用紧急/重要两个维度，给你本周的 8 件事分类，并说明其中哪一件应当被删掉。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: 示例八件事：明天交作业（紧急重要）；PSP（重要不紧急）；实习申请（重要不紧急）；群消息（紧急不重要）；社团临时会议（紧急不重要）；整理笔记（重要不紧急）；刷短视频（不紧急不重要）；比价买日用品（紧急不重要）。应删掉的是刷短视频（无长期价值、无明确后果）。
-- id: q4
-  prompt: 区分情绪性孤独与社会性孤独，各举一个大学生场景，并各给一个可执行的应对。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: 情绪性孤独：独自在新城市，没有可以说心里话的人 → 应对：固定每周与家人/老朋友通话，加入一个兴趣小组建立深度关系。社会性孤独：课上有同学但从不参加活动，感觉自己不属于任何群体 → 应对：参加一次 guild 或社团活动并主动承担一个小任务。
-- id: q5
-  prompt: 用 ability to study 的四块，分析“计划总是完不成”的三个可能原因。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: 示例：个人资源——睡眠不足导致注意力差；学习技能——任务没有拆成可验收的小块、时间估计过于乐观；学习环境——在宿舍学习、通知不断打断。三者可同时存在，干预要挑“最便宜的那一个”先做。
+  - id: q1
+    prompt: 一名大一新生在 Sisu 中把所有模块的学分凑到了 182 credits 并确认各模块均显示 `Selections done`，随即发送消息给 Lotta 请求批阅，结果两周后收到退回修改要求。请写出她最可能遗漏的两条验收标准，并说明后续必须执行的动作与评分后果。
+    hint: 对照 PSP 四项硬性标准中的 Timeline 排期与 Timing template 启用要求，结合“人工必改反馈规则”作答。
+    answer: 最可能遗漏的两条标准：（1）虽然在 Structure of Studies 页选满了 182 学分，但未把**计划内的每一门课都拖入并落实到 Timeline 具体学期**；（2）未按指引**启用本学位项目的 Timing template**（导致课程先修顺序与学期负载均衡未受校方模板校验）。**后续动作与后果**：收到 Sisu 反馈消息后，须立即逐条整改并回复说明调整细节；因为完成辅导员要求的全部修改是本作业取得 **`1 = Pass`** 的必要条件，若拖延未改将被记 **`0 = Failed`**，进而导致整门 CT10A9900 无法通过。
+  - id: q2
+    prompt: 请运用 Lotta 课上讲授的“Values → Goals → Obstacles → Actions”四步框架，为一项目标“大一扎实打好编程基础并在大二前做出一个真实可用的开源工具”设计一条具体可检验的行动闭环（Actions 必须是本周即可启动的小步动作）。
+    hint: 目标需具备可验收标志，障碍需区分内部拖延或外部时间挤压，行动要足够小而具体。
+    answer: Values（个人价值观）：通过亲手编写可靠软件解决真实世界问题带来成就感；**Goals（可验收本学期目标）**：大一结束前独立完成并上线一个能同步校内课表的 CLI/Web 小工具（至少 5 名同学实测可用）；**Obstacles（内外部障碍）**：外部面临 Periods 1–4 并行基础课作业压力，内部存在怕报错不敢上手写代码与夜间刷手机拖延；**Actions（本周立即可做动作）**：本周二/周四下午在图书馆开手机勿扰各投入 45 分钟，跑通本地 Git 环境与工具脚手架，并写下首版 README 结构草案。
+  - id: q3
+    prompt: 大一十月期中前夕，某同学每天坐到书桌前两小时却只翻了三页讲义、感到孤立且严重自责，PSP 也拖延未改。请联合运用“孤独二分法”与“学习能力（Ability to study）四要素模型”帮他精准诊断卡点并给出最低成本干预。
+    hint: 区分情绪性孤独 vs 社会性孤独，并从个人资源、学习技能、学习环境、教学与辅导四维排查最容易立刻改善的一环。
+    answer: 孤独感排查建议如下：先分辨属于缺少贴心密友（**情绪性孤独**，须固定与老友家人深入倾诉）还是缺乏班级归属感（**社会性孤独**，应主动参加一次行会 Guild 活动并认领轻量事务），同时接纳“主动独处（Solitude）”而非被迫孤立。**学习能力四维诊断**：（1）**个人资源**：核查近一周是否熬夜缺觉或跳过正餐（先补足三天睡眠与规律饮食）；（2）**学习技能**：把空泛的“复习高数”拆成“25 分钟做完 3 道极限例题”的可验收小块；（3）**学习环境**：立刻撤离宿舍床边，换往图书馆安静桌位并开启勿扰；（4）**教学与辅导**：查看 Moodle 评分标准或向课程助教/辅导员发问。最便宜的起手动作是**换物理环境 + 拆小任务 + 先补睡眠**，不再用自我贬低消耗心理资源。
 glossary:
-- en: personal study plan (PSP)
-  zh: 个人学习计划
-  note: Created in Sisu as eHOPS; contains the structure of studies and the timeline.
-- en: structure of studies
-  zh: 学习结构
-  note: The module-level composition of the degree, with credits per module.
-- en: timeline
-  zh: 时间线
-  note: The semester-by-semester schedule of all courses in the plan.
-- en: timing template
-  zh: 时间模板
-  note: The degree programme’s designed schedule considering prerequisites, workload and exam dates.
-- en: selection assistant
-  zh: 选择助手
-  note: The Sisu tool that guides course and language selections with instructions.
-- en: feasible study plan
-  zh: 可行的学习计划
-  note: A plan that would realistically enable you to complete the degree from start to finish.
-- en: self-knowledge
-  zh: 自我认识
-  note: The link between thoughts, actions and emotions.
-- en: self-esteem
-  zh: 自尊
-  note: A person’s overall sense of self-worth or personal value.
-- en: values
-  zh: 价值观
-  note: Personal principles that provide the groundwork for actions, decisions and behaviours.
-- en: Eisenhower matrix
-  zh: 艾森豪威尔矩阵
-  note: A prioritisation tool separating urgent from important tasks.
-- en: emotional loneliness
-  zh: 情绪性孤独
-  note: Lack of close people.
-- en: social loneliness
-  zh: 社会性孤独
-  note: Lack of a social network or a feeling of not belonging.
-- en: resilience
-  zh: 韧性
-  note: A situation-dependent coping style; the ability to face difficulties and learn from them.
-- en: mental health
-  zh: 心理健康
-  note: A state of well-being enabling people to realise their potential and cope with normal stress.
-- en: ability to study
-  zh: 学习能力
-  note: Formed in the interaction between the student and the study environment.
-- en: constructively aligned teaching
-  zh: 建构一致的教学
-  note: Teaching, assessment and learning outcomes designed to support each other.
+  - en: Personal Study Plan (PSP / eHOPS)
+    zh: 个人学习计划
+    note: 在 Sisu 创建的全学程修读蓝图，由学习结构（Structure of Studies）与时间线（Timeline）两翼构成。
+  - en: Timing Template & Selection Assistant
+    zh: 时间模板与选择助手
+    note: 校方预设考虑了先修链、工作量与考期的排课模板，以及指导语言与模块选课的交互向导。
+  - en: Feasible & Ready Study Plan
+    zh: 可行且就绪的学习计划
+    note: 满足模块达标、≥180 学分、全入 Timeline 且启用模板四项验收标准的正式 Sisu 计划。
+  - en: Values-Goals-Obstacles-Actions
+    zh: 价值观—目标—障碍—行动四步法
+    note: 将个人深层职业诉求拆解为跨越障碍、本周即可动手执行的具体小步骤的自我规划工具。
+  - en: Eisenhower Matrix
+    zh: 艾森豪威尔优先级矩阵
+    note: 按“紧急”与“重要”双轴区分事项，核心警醒是把“写 PSP 等重要但不紧急之事”提前排进日历。
+  - en: Emotional vs Social Loneliness
+    zh: 情绪性孤独与社会性孤独
+    note: 前者指缺乏亲密倾诉对象，后者指缺乏集体归属社交网；两者皆不同于自主选择的独处（Solitude）。
+  - en: Resilience
+    zh: 心理韧性
+    note: 在特定情境与经历交互中习得的应对风格，强调赋予恢复充足时间并勇于适时求助。
+  - en: Ability to Study (4 Components)
+    zh: 学习能力四要素模型
+    note: 个人资源、学习技能、学习环境与教学辅导四维动态交互系统，用于替代“意志力不足”的无效自责。
 sources:
-- file: 5_Assignments_1_Assignment 2 …intro.html.txt
-  pages: 正文第 1–4 段
-  note: PSP 与学习指导、可行性定义、Sisu Instructions 入口
-- file: 5_Assignments_1_Assignment 2 …intro.html.txt
-  pages: 四条列表
-  note: 模块学分、180 credits、Timeline、timing template 与 Selections done
-- file: 5_Assignments_1_Assignment 2 …intro.html.txt
-  pages: 注意事项与截止
-  note: selection assistant 说明、PSP 可修改、9 月 16 日截止、一个月内反馈
-- file: 5_Assignments_1_Assignment 2 …intro.html.txt
-  pages: How to complete 与评分
-  note: 三步提交、1=Pass/0=Failed、每步都要通过
-- file: 5_Assignments_1_Assignment 2 …intro.html.txt
-  pages: 考试与报名段
-  note: 考试说明与报名、12 月报名春季课程、严格截止
-- file: 3_Lectures_3_Bachelors2026-27_Lahti.pdf.txt
-  pages: p2–p3
-  note: 课程主题清单：自我认识、期待、价值观、孤独、韧性、心理健康、学习能力
-- file: 3_Lectures_3_Bachelors2026-27_Lahti.pdf.txt
-  pages: p4–p6
-  note: 自我认识、自尊与情绪
-- file: 3_Lectures_3_Bachelors2026-27_Lahti.pdf.txt
-  pages: p7–p12
-  note: 对大学学习的期待、价值观与四步框架、价值观自检问题
-- file: 3_Lectures_3_Bachelors2026-27_Lahti.pdf.txt
-  pages: p13
-  note: Eisenhower 矩阵：紧急与重要的定义
-- file: 3_Lectures_3_Bachelors2026-27_Lahti.pdf.txt
-  pages: p14–p17
-  note: 孤独的类型、成因、后果与走出孤独
-- file: 3_Lectures_3_Bachelors2026-27_Lahti.pdf.txt
-  pages: p18–p19
-  note: 韧性的定义、现代理解与发展方式
-- file: 3_Lectures_3_Bachelors2026-27_Lahti.pdf.txt
-  pages: p22–p24
-  note: WHO 心理健康定义、五个自问、同伴讨论、支持入口
+  - file: 5_Assignments/1_Assignment 2 Create a Personal Study Plan in Sisu/intro/intro.html
+    pages: 全文
+    note: PSP 四项可行性验收标准、Selection assistant 规则、9.16 截止及延迟人工评分、1=Pass/0=Failed、12 月春季报名
+  - file: 3_Lectures/3_Bachelors2026-27_Lahti.pdf
+    pages: p2–p24
+    note: Lotta Meriläinen 自我管理专讲：自我认识与自尊、价值观四步法、Eisenhower 矩阵、孤独与韧性、WHO 心理健康及学习能力模型
 ---
 
-## 一、PSP 是什么，在课程里占什么位置
+## 1. Sisu 个人学习计划（PSP）四条硬标准与提交流程
 
-PSP（Personal Study Plan，个人学习计划）在 Sisu 里对应 **eHOPS**，由两部分组成：**学习结构（Structure of Studies）**与**时间线（Timeline）**。它不是选课草稿，而是一份“从入学到毕业现实可完成”的规划。
+**PSP（Personal Study Plan，Sisu 系统内称 eHOPS）**是本导论课的 **Assignment 2**，由**学习结构（Structure of Studies）**与**时间线（Timeline）**双模块构成。它并非临时选课清单，而是保障你按大一至大三 Periods 1–4 节奏平稳毕业的核心路线图。
 
-在这门课里，它是**作业 2**：要求在 Sisu 中创建一份可行的学习计划，9 月 16 日前完成并可供审阅；9 月 9 日那节课是 PSP workshop，可以在学习辅导员 Lotta 的指导下现场做。做计划时可以参照 eLUT 的 Sisu Instructions 页面。你也可以从 tutors（学生辅导员）、study advisor、study counsellor 三处获得帮助。
+在 **9 月 9 日 PSP workshop** 现场辅导基础上，计划必须满足全部四项**可行且就绪（Feasible and ready）**标准才可提交：
 
-> **评分会晚很多**：作业说明特别提示：辅导员是逐份人工检查所有 PSP 的，所以这门活动的评分会比提交时间晚得多。不要因为“没出分”就以为没提交成功。
+1. **各子模块达标**：通识（general）、语言（language）、副修（minor）等每一模块均修满规定学分且状态转为 **`Selections done`**。
+2. **学位总学分达标**：总学分达到 **`≥ 180 credits`** 且顶层状态为 **`Selections done`**。
+3. **全部课程入 Timeline**：计划中选定的每一门课均须准确排入某个具体学年学期（结构页满分但时间线留白视作未完成）。
+4. **启用官方 Timing template**：必须激活本学位项目内置的时间模板，以便系统自动校对先修顺序、单期工作量及考试排期冲突。
 
-## 二、什么算“可行且就绪”：四条硬标准
+实操还需谨记两条纪律：使用 **Selection assistant（选择助手）**时务必通读内嵌提示规则；同时 **PSP 并非一成不变的死契约**——大一之后仍可调整副修等方向，只需顺带检查时间线与毕业目标是否保持自洽。
 
-作业说明给了一个可直接当验收清单的判定：当 Structure of Studies 与 Timeline 满足以下条件时，计划才算 feasible and ready。
+完成上述四步后，务必在 **9 月 16 日截止前**于 Sisu 发送消息通知 **Lotta Meriläinen** 批阅。因辅导员需人工逐份审核，**该项评分出分将远晚于提交日期**（约一个月内于 Sisu comments/messages 返回个人意见）。记住：**定期查收 Sisu 消息，按反馈意见完成全部修改是通过该作业的必要条件**；评分只有 **`1 = Pass / 0 = Failed`** 两档且全课四步必须步步通过。另外务必提前标好 **12 月登录 Sisu 报名 2027 春季课程**及每期考试周前的考场报名节点（严格截止，逾期不候）。
 
-1. **每个模块**（general studies、language studies、minor studies 等）都包含足够的学分，且状态为 **“Selections done”**；
-2. **学位总学分至少 180 credits**，且状态为 **“Selections done”**；
-3. **计划中的所有课程都已排进 Timeline**；
-4. **启用（activate）学位项目设计的 timing template**——它会考虑课程先修关系、各学期工作量、以及讲座与考试的安排。
+## 2. 自我认识、价值观四步法与 Eisenhower 优先级
 
-第三条最容易被跳过：很多人的结构页看起来完整，但 Timeline 上空着若干课程，系统就不认为计划完成。第四条是“别自己发明课表”的机制保障：学校已经按先修链与工作量做好了模板，你的任务是在模板上做个人化调整，而不是从零排。
+许多大一新生在“想当然以为自由等于无约束”和“自主管理全学年节奏”的落差间陷入焦虑。**自我认识（Self-knowledge）**将思想、情绪与日常行动贯通连接；保持适度**自尊（Self-esteem）**与情绪觉察，意味着在遇到挫败或状态低谷时**“像对待最好朋友那样温柔地对自己说话”**，把注意焦距拉回可控的自我领导：
 
-| 检查项 | 合格标准 | 常见不合格 |
-| --- | --- | --- |
-| 模块学分 | 每个模块学分足够，状态 Selections done | 通识或语言模块少 2–5 学分 |
-| 学位总学分 | ≥ 180 credits，状态 Selections done | 模块加起来只有 170 多 |
-| Timeline | 所有课程都已排入 | 结构页有课，Timeline 空缺 |
-| timing template | 已启用本学位的模板 | 手工排课，先修顺序错乱 |
+- **价值观四步落地链**：通过 **Values（什么对我真正有意义，而非他人期待） → Goals（可检验的具体目标） → Obstacles（内外部阻力） → Actions（本周就能迈出的最小行动）**，把宏大愿望钉入本周日程。
+- **Eisenhower 优先级矩阵**：每天面对待办列表先自问 *“Do I really have to do this TODAY?”*。**紧急（Urgent）**是不立即处理会招致明确惩罚的事项（如明天到期的作业）；**重要（Important）**则是推动长期价值的目标（如 9 月 16 日交的 PSP 或 12 月开始的实习投递）。切忌让群聊消息等“紧急但不重要”之事吞噬掉需要提前排进日历的“重要不紧急”事项。
 
-## 三、做计划时的两条操作纪律
+<figure class="diagram">
+<svg viewBox="0 0 680 215" width="100%" role="img" aria-label="Sisu PSP 四条验收标准闭环与学习能力四维诊断模型">
+  <rect x="8" y="8" width="664" height="199" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+  <text x="24" y="34" font-size="13" font-weight="700" fill="var(--ink)">学业计划与执行双层闭环：Sisu PSP 硬性验收闭环 ⇄ 学习能力四维排障系统</text>
+  <rect x="24" y="54" width="308" height="106" rx="7" fill="var(--accent-soft)" stroke="var(--accent)"/>
+  <text x="178" y="75" font-size="12" font-weight="700" text-anchor="middle" fill="var(--accent)">计划层 · Sisu PSP（9.16 截 / 1=Pass）</text>
+  <text x="36" y="96" font-size="11" fill="var(--ink)">1. 各子模块足额且 Selections done</text>
+  <text x="36" y="114" font-size="11" fill="var(--ink)">2. 学位总学分 ≥180 cr 且 Selections done</text>
+  <text x="36" y="132" font-size="11" fill="var(--ink)">3. 全课排入 Timeline + 启用 Timing template</text>
+  <text x="36" y="150" font-size="10" font-weight="600" fill="var(--warn)">→ 发信 Lotta → 1 个月内查反馈必改方过</text>
+  <rect x="348" y="54" width="308" height="106" rx="7" fill="var(--surface-alt)" stroke="var(--line)"/>
+  <text x="502" y="75" font-size="12" font-weight="700" text-anchor="middle" fill="var(--ink)">执行层 · 学习能力四维排查（卡壳时诊断）</text>
+  <text x="360" y="96" font-size="11" fill="var(--ink)">• 个人资源：睡眠、饮食、运动与现实境况</text>
+  <text x="360" y="114" font-size="11" fill="var(--ink)">• 学习技能：先修基础、任务拆块、时间管理</text>
+  <text x="360" y="132" font-size="11" fill="var(--ink)">• 学习环境：安静空间、数字系统、文化氛围</text>
+  <text x="360" y="150" font-size="10" fill="var(--muted)">• 教学辅导：建构一致大纲、评估清晰度与导师</text>
+  <rect x="24" y="172" width="632" height="24" rx="5" fill="var(--warn-soft)" stroke="var(--warn)"/>
+  <text x="340" y="188" font-size="11" font-weight="600" text-anchor="middle" fill="var(--warn)">时间纪律提醒：12 月 Sisu 报春季课 · 考前务必报考试 · 孤独或压力加剧及时求助 eLUT / NYYTI / YTHS</text>
+</svg>
+<figcaption>图 1：Sisu 个人学习计划（计划层）与学习能力四维排障框架（执行层）联动图</figcaption>
+</figure>
 
-第一，**在 selection assistant 里做任何选择时，都要读完全部说明与附加信息**。这个助手是按决策流程设计的（例如选语言课），它给出的提示就是规则本身。第二，**PSP 是“计划”，可以改**：比如第一学年后你仍可以换副修（minor），但要检查改动是否仍符合你的时间表与毕业目标。
+## 3. 孤独辨析、现代韧性观与学习能力诊断
 
-这两条合起来是一种态度：计划要写死到“可验收”，但不要写死到“不能改”。前者保证系统认可，后者保证现实可执行。
+在跨国求学的高强度节奏中，理解心理调节机制与制度规划同等重要。心理学区分了**情绪性孤独（Emotional loneliness，缺乏亲近倾诉之人）**与**社会性孤独（Social loneliness，缺少集体归属社交圈）**，二者均具有压迫感——截然不同于自己主动选择的自在**独处（Solitude）**。克服孤独可主动不排斥异己、维系老友亲情与培养新爱好，但若伴随持久抑郁或无价值感，务必立即寻求专业帮助。
 
-## 四、提交与反馈：三步闭环
+与此同时，现代韧性观强调**韧性（Resilience）并非一成不变的性格硬指标，而是人在情境历练中动态发展的应对能力**——即使去到新国度读书这类“正向变化”同样需要韧性调适。最重要的一条常识是：**韧性不等于“立刻恢复高效”，休整需要时间（recovery must be given time），真正的衡量标尺是个体自身体验，而懂得开口求助正是高韧性的重要标志**。对照 WHO 心理健康五项日常自问（醒来精神状态、饮食饮水、情绪倾诉对象、舒适运动习惯与新知学习乐趣），一旦感到“计划排得很好但根本学不进去”，应立刻用 **“学习能力（Ability to study）”四要素**精准定位问题出自**个人资源、学习技能、学习环境**还是**教学与辅导（Constructive alignment）**，而非一味陷入无益自责。遇到瓶颈随时接通校方 eLUT 支持门户、**NYYTI** 学生心理资源或 **YTHS（FSHS 芬兰学生健康服务）**。
 
-作业说明给的操作流程只有三步，但每一步都有坑：
+<details class="deep-dive" markdown="1">
+<summary>深水解析：在 Periods 1–4 周期中避免“单期爆仓”的 Sisu 注册实战节奏</summary>
 
-1. 在 Sisu 中完成 PSP（eHOPS），做到第二节四条标准
-2. 在 Sisu 中给 Lotta Meriläinen 发消息，告知你已完成
-3. 等辅导员检查；检查通过后，作业才会记分
+Sisu 的选课注册窗口（Registration period）往往采取先到先得机制。在每个教学学年按**秋两期（P1–P2）+ 春两期（P3–P4）**共 4 期的结构下，60 学分标准节奏意味着每学期约 **30 credits（每期约 15 credits）**。实操建议是在每学期结束前两周先打开 degree structure 检查模块缺口，把下学期课程先拉入 PSP Timeline 并核验先修顺序后再前往 Sisu 选课页注册——顺序反了极易遭遇热门实验课抢不到名额或单个 Period 突破 25 学分导致期中崩溃。
 
-之后的时间线是：辅导员会在**一个月内**给出个人反馈，反馈通过 Sisu 的评论/消息（comments/messages）发送，所以要**定期查看 Sisu 消息**。如果辅导员要求你修改或补充计划，**完成这些修改是这项作业通过的必要条件**。评分只有两档：**1 = Pass，0 = Failed**；而本课程要求每一步都通过，任何一步没过，整门课就不过。
+</details>
 
-## 五、学期节奏：把关键日期写进日历
-
-作业说明还塞了几条与 PSP 相邻的时间信息，容易被忽略但很致命：考试周之前，要先熟悉 eLUT 上的考试说明，并在 Sisu 里**报名考试**；**12 月要报名 2027 年春季的课程**；确切时间表在 eLUT 上公布；并且“有严格的截止日期，不能错过”。
-
-把这几条与第 1 讲的四个作业截止（9 月底、9 月 16 日、10 月底、1 月）叠在一起，你会发现整学年的关键节点分布很均匀：九月两周内两个截止、十月一个、十二月报名、一月一个。这正是一份“默认课表”想教你的节奏感。
-
-| 时间 | 动作 | 依据 |
-| --- | --- | --- |
-| 9 月 9 日 | PSP workshop，现场做计划 | 第 1 讲课件 |
-| 9 月 16 日 | PSP 完成并可供审阅 | 作业说明 |
-| 9 月底 | 作业 1（信息检索与信息安全）截止 | 第 1 讲课件 |
-| 10 月底 | 作业 3（CV）截止 | 第 1 讲课件 |
-| 12 月 | 报名 2027 春季课程 | 作业说明 |
-| 1 月 | 作业 4（学术伦理）截止 | 第 1 讲课件 |
-| 考试周前 | 读 eLUT 考试说明、在 Sisu 报名考试 | 作业说明 |
-
-## 六、自我管理：为什么它属于“学士学习导论”
-
-第三节开始的内容来自 Lotta Meriläinen 的课（Self-management and life skills，标注 1.10.2026），主题清单是：自我认识与自尊、对大学学习的期待与成功、价值观、孤独、韧性、心理健康与日常作息、学习能力（study ability）。这份清单看起来“软”，但它处理的正是 PSP 落地时最常见的失败：计划写得漂亮，人撑不住。
-
-### 6.1 自我认识（self-knowledge）
-
-定义：自我认识是**思想、行动与情绪之间的连接**；要理解、评估并发展自己的活动与思维，自我认识是必需的。维持心理健康与“生活可控感（experience of life management）”都需要自我认识；良好的自我认识是幸福感与自尊的基础，也与构建生活与生活技能（life skills）强相关。
-
-### 6.2 自尊与情绪
-
-自尊（self-esteem）描述一个人整体的自我价值感——你有多欣赏、多喜欢自己。课件用两个问题把它从抽象变具体：**你怎么跟自己说话？像对你最好的朋友那样吗？**以及**你是不是把自己想的每一件事都当真？**
-
-情绪（emotions）是对外部或内部刺激的自发、短期反应；情绪是**此时此地**被感受到的；情绪总是个人的，不同的人感受不同。课件接着问：学习中有哪些情绪在场？
-
-幻灯片的结论有四句：按自己的价值观（而不是别人的期待）生活需要自尊；情绪有时会挡路；偶尔情绪低落、缺乏自尊是正常的，每个人都会；这时要**对自己慈悲**——没达到自己设的全部目标时，像对最好的朋友那样对自己说话。
-
-### 6.3 对大学学习的期待
-
-课件先问“你对大学学习有什么期待”，再给出学生常见的答案：自由、责任、新朋友、独立、有趣的学科与课程、努力与成功、学位等等。然后追问一句更关键的话：**要成功，它要求你付出什么？**
-
-期待与要求的差值，就是第一学期最容易崩的地方：期待“自由”，要求却是“自己给自己排节奏”。
-
-## 七、价值观—目标—障碍—行动
-
-课件给的四步框架非常简洁：**Values**（生活中什么对你有意义）→ **Goals**（可实现、动手可做的目标）→ **Obstacles**（在通往“基于价值观的生活”路上的内部或外部障碍）→ **Actions**（单一选择或一件具体的事；幻灯片在 Actions 旁标注了 “extrinsic”）。
-
-课件对价值观的说明是：价值观是**个人的**；它指向你真正看重、觉得重要的东西；它为你的行动、决定与行为提供地基；它会随着经历改变。两个用它来自检的问题：**我是不是在学对的领域？我未来想要什么样的工作？**
-
-还有四句更锋利的追问：你的价值观真的是你的吗，还是别人的期待、或来自媒体/社会环境/家庭的压力？你是在做自己真正想做的事吗？这对我真的重要吗？**你的行动是否反映了你的价值观？**
-
-> **把四步写成一张表**：左列写价值观（3 条以内），右列对应写一个本学期可实现的目标；再为每个目标写一个最可能的障碍与一个具体行动。行动必须是“本周能做的一件事”，否则它只是愿望。
-
-## 八、优先级：Eisenhower 矩阵
-
-课件推荐用 **Eisenhower Decision Matrix** 给任务排优先级，核心自问是：**“Do I really have to do this TODAY?”**
-
-两个维度的定义值得逐字理解。**紧急（urgent）**任务需要你立即注意：它必须现在做，不按时完成会有明确后果；这类任务无法回避，拖得越久压力越大。**重要（important）**任务可能不需要立即注意，但它们帮你达成长期目标；不紧急不等于不重要，你需要认真规划它们，才能高效使用资源。
-
-> **拓展：四象限**：课件只给了两个维度的定义与一张示意图，没有逐格文字。按矩阵的通用用法可分四格：紧急且重要（立刻做）、重要不紧急（排进日历，最容易被拖）、紧急不重要（压缩或委托）、不紧急不重要（删掉）。这一格划分属于背景补充，考点仍是“紧急≠重要”。
-
-对学生的实际用法：把“写 PSP”放进“重要不紧急”——它决定整学年，但没人催你；把“明天交的作业”放进“紧急且重要”；把“群里刷消息”放进“紧急不重要”，限时处理。
-
-### 九、孤独：识别、成因与后果
-
-课件先降调：孤独几乎每个人一生中都会经历，可能是短暂的，也可能更持久。它分两种：**情绪性孤独（emotional loneliness）**——缺少亲近的人；**社会性孤独（social loneliness）**——缺少社交网络，或感觉自己不属于任何群体。
-
-一个关键区分：**孤独是被迫的、压迫性的，而独处是一种选择。**所以要学的是“能自在地独处”，而不是“永远不独处”。
-
-成因清单：生活情境改变；学生文化（独立学习、缺少学习小组、独居、竞争）；互动技能（倾听、关注他人、开启对话）；霸凌；气质与性格特质。后果也很具体：学业与毕业延迟；心理健康问题（抑郁、焦虑、低自尊、睡眠问题、压力升高）；影响整体幸福感。课件还引用了 KOTT 2024 关于高等教育学生孤独感的数据（按性别呈现，图中未给可读数值）。
-
-走出孤独的做法：不把任何人排除在群体之外；尊重差异——我们本来就都不同；找新爱好；与父母、兄弟姐妹、老朋友保持联系；参加活动；如果孤独伴随抑郁与无价值感，**去求助**。
-
-### 十、韧性（resilience）
-
-定义：韧性与心理灵活性、对变化的适应有关；它帮助你承受并从逆境与变化中恢复；**正向变化也需要韧性**——例如到一个新城市或新国家开始学业。
-
-课件还纠正了一个旧观念：过去韧性被视为稳定的人格特质（坚持型/非坚持型），**现在它被视为一种情境相关的应对风格**，由一个人的学习历史与其遭遇的事件相互作用形成。它是“以某种方式面对困难，从而变得更强、并从经历中学到东西”的能力。
-
-最重要的一句提醒：**韧性不等于“尽可能快、尽可能高效地恢复”**——恢复需要时间，最好的衡量标准是个人体验。
-
-如何发展韧性：照顾好自己，这是成长与维持个人资源的基础；相信自己有能力应对，并对未来抱有希望；从过去的经验中学习（你自己的应对策略是什么）；分享并倾听他人的韧性故事；保持乐观与对新事物的兴趣；韧性会随年龄与经验增长；**一个有韧性的人知道如何求助**。
-
-### 十一、心理健康与日常选择
-
-WHO（2013）的定义：心理健康是一种幸福状态，在其中每个个体都能实现自己的潜能、能应对正常的生活压力、能有效率地工作、并能对社区作出贡献。
-
-课件把它落到“每天的选择”上，给五个自问：你通常醒来时是有精神的吗？你的饮食与饮水习惯支持你的健康吗？你能否与某人分享自己的情绪与想法？你是否找到了让自己感觉良好的运动方式？你是否学到了让你愉悦的新东西？
-
-接着是一个 2–3 人的同伴讨论：心理健康的哪几部分你做得好、为什么？哪部分需要改变、可以怎么改、会带来什么好处？你有哪些好的日常作息？课件另指向 MIELI 心理健康协会的资料页，供进一步了解。
-
-### 十二、学习能力（ability to study）
-
-课件引用芬兰的学生健康材料，给出一句总纲：**“The ability to study forms and evolves in a dynamic interaction between the student and the study environment.”**——学习能力在学生与学习环境的动态互动中形成并演变。它由四块构成，每块都有具体条目。
-
-| 板块 | 包含的条目 | 卡住时的典型表现 |
-| --- | --- | --- |
-| 个人资源 Personal resources | 健康与健康相关行为；社会情绪技能；认知技能；社会关系；身份发展；生活情境与条件 | 睡不好、经济压力、关系冲突 |
-| 学习技能 Study skills | 先备知识；学习动机；与学习相关的情绪；计划、时间管理与达成；学习技巧；互动技能 | 会做题但排不出时间、拖延 |
-| 学习环境 Study environment | 物理环境；数字环境；心理社会环境；文化环境；教学法环境 | 找不到安静位置、系统不会用 |
-| 教学与辅导 Teaching and counselling | 以学生为中心的方法；建构一致的教學（constructively aligned teaching）；评估与反馈；可达性；以学生为中心的指导；投入与参与 | 不清楚评分标准、得不到反馈 |
-
-这张图最好的用法是**诊断**：当你说“我学不进去”时，先问是哪一块。若是个人资源，先睡觉与吃饭；若是学习技能，改学习方法与时间表；若是学习环境，换地点、学系统（第 5–6 讲）；若是教学与辅导，去看课程的学习成果与评分标准，或直接问教师。
-
-> **把两张图连起来**：PSP 是“计划层”，ability to study 是“执行层”。考试若问“为什么计划会失败”，答案要落到四块资源中的具体一块，而不是“我不够努力”。
-
-### 十三、支持入口
-
-课件最后给了三个入口：eLUT 的 Study guidance and support services / Student support and wellbeing 页面；NYYTI 的心理健康信息；以及 YTHS（芬兰学生健康服务）关于 ability to study 的说明。第 1 讲已给出具体的人：counsellor、study advisor、teacher tutor。
-
-> **Sisu 实操：注册窗口与学分节奏**：Sisu 的选课注册有窗口期（registration period），热门课先到先得；每学年按**四个教学期**（Periods 1–4，秋季两个 + 春季两个）拆开，学士学位标准节奏是每学年 60 ECTS（每期约 15 学分、每学期约 30 学分）。PSP（个人学习计划）不是一次写完的文档：每学期末对着 degree structure 检查缺口，把下一学期的课先加进 PSP 再去 Sisu 注册，顺序反了容易选不上必修。
-
-### 典型例题与解析
+## 4. PSP 提交排查演练与验收清单
 
 <div class="worked-example" markdown="1">
-<div class="example-label">例 1 把 PSP 做到“可行且就绪”的完整操作路径</div>
+<div class="example-label">例题 · 用“重要不紧急”调度法在一周内稳妥收尾 PSP 并应对修改意见</div>
 
-**第 1 步：开结构页。**在 Sisu 打开 PSP（eHOPS）的 Structure of Studies，逐个模块检查：general studies、language studies、minor studies 等是否都有足够学分。
-
-**第 2 步：核对总学分。**模块合计必须 **≥180 credits**；不足时先补模块，不要先排时间。
-
-**第 3 步：处理状态。**每个模块与总学位都应为 **“Selections done”**；若显示未完成，点进去看缺哪一项选择（常见是语言课或副修未定）。
-
-**第 4 步：启用 timing template。**选择本学位项目设计的模板，它会把先修关系、学期工作量、讲座与考试安排一起考虑进去；不要手工从零排。
-
-**第 5 步：检查 Timeline。**确认计划里的每一门课都出现在某个学期；有空缺就补上，有冲突就按先修顺序调整。
-
-**第 6 步：提交。**在 Sisu 给 Lotta 发消息说明已完成；之后一个月内查看 Sisu 消息，按反馈修改。
-
-**判断标准：**四个条件（模块学分、180 总学分、全部排入 Timeline、template 已启用）同时满足，才算 ready。
+1. **识别四象限排期**：9 月 3 日距离 9 月 16 日截止尚有两周，属于典型的**重要而不紧急**任务。切忌拖延到 15 日夜里赶工，而是在本周日历划出 3 个独立的 45 分钟块：周二查清各模块学分及 `Selections done`、周四激活 **Timing template** 核对 Timeline 空缺、周六查对先修顺序并给 **Lotta** 发信。
+2. **应对退回修改**：两周后若在 Sisu 消息区收到“副修模块欠 5 学分且一门进阶课位置倒置”的反馈，立刻照单改妥并在 Timeline 复核学期负载，随后回复 Lotta 逐项写明调整结果，确保妥善拿到 `1 = Pass`。
 
 </div>
 
-<div class="worked-example" markdown="1">
-<div class="example-label">例 2 用 Eisenhower 矩阵排一周（含 PSP、作业、健身、社团）</div>
+### PSP 提交与自我管理核对清单
 
-**先分类：**① 明天到期的作业 → 紧急且重要；② PSP（9 月 16 日截止但今天才 3 号）→ 重要不紧急；③ 群里未读消息与会议通知 → 紧急不重要；④ 刷短视频 → 不紧急不重要。
-
-**再排程：**上午精力最好的一小时给 ①；每天固定 45 分钟给 ②（分成“查模块—核总学分—排 Timeline”三次，避免一次做完);③ 集中在午饭后 20 分钟处理；④ 设上限或直接删。
-
-**为什么这样排：**课件说紧急任务“拖得越久压力越大”，重要任务“不紧急不等于不重要，需要认真规划才能高效使用资源”。PSP 属于后者——它不会催你，但它决定整学年。
-
-**检验：**周末回看，如果 ② 一次都没做，说明你的矩阵只是分类，没有排进日历。
-
-</div>
-
-<div class="worked-example" markdown="1">
-<div class="example-label">例 3 “我学不进去”用 ability to study 四块定位</div>
-
-**先写症状：**例如“坐下就想刷手机，两小时只看了三页，晚上又自责”。
-
-**逐块排查：**个人资源——最近睡眠是否 <7 小时、是否跳餐？学习技能——是否没有具体任务（“看书”不是任务，“读完 12–18 页并写 5 条摘要”才是）？学习环境——是否在宿舍床上、通知是否常驻？教学与辅导——是否不知道这门课考什么、评分标准在哪？
-
-**选一个最小的干预：**若属学习技能，把任务改成可验收的小块并设 25 分钟计时；若属环境，换到图书馆并开勿扰；若属个人资源，先补睡眠三天再看；若属教学与辅导，去读课程的学习成果与评分标准，或发消息问教师。
-
-**判断标准：**两周后同一症状是否减轻。若四块都排查过仍无改善，按第 1 讲的支持路径找 counsellor，而不是继续自责。
-
-</div>
-
-<div class="worked-example" markdown="1">
-<div class="example-label">例 4 辅导员要求你修改 PSP，怎么处理才不影响通过？</div>
-
-**第一步：**在 Sisu 的 comments/messages 里读完整反馈，把每条要求抄成清单（例如“副修学分不足”“两门课未排入 Timeline”“先修顺序颠倒”）。
-
-**第二步：**逐条修改，改完在结构页与 Timeline 各复查一次；涉及先修顺序的，用 timing template 重新生成再手工微调。
-
-**第三步：**在 Sisu 回复消息，逐条说明改了什么（“已把 XX 课移到第二学年第一学期，副修补足 25 credits”），便于辅导员核对。
-
-**第四步：**记住规则：**完成被要求的修改是通过这项作业的必要条件**；评分只有 1=Pass / 0=Failed，而课程要求每一步都通过。
-
-</div>
-
-### PSP 验收清单（提交前逐项打勾）
-
-- 每个模块（general / language / minor studies 等）学分足够
-- 模块状态与学位状态均为 “Selections done”
-- 学位总学分 ≥180 credits
-- 所有计划内课程都已排入 Timeline
-- 已启用本学位项目的 timing template
-- 进阶课程的先修课排在更早学期
-- 每学期工作量大致均衡（无明显 40+ credits 的学期）
-- 已在 Sisu 给 Lotta 发消息告知完成
-- 已把 12 月春季报名与考试报名写进日历
-
-### 每周自我管理清单
-
-- 本周三件“重要不紧急”的事是否已排进日历（而不是待办清单）
-- 每个学习任务是否写成可验收的小块
-- 是否有一件“紧急不重要”的事可以压缩或删掉
-- 睡眠、饮食、运动三项是否至少两项达标
-- 是否与一个人有过真实的交流（不是群消息）
-- 本周是否做过一件让自己恢复的事
+- [ ] **结构与总分达标**：Sisu 中各模块学分均充足且所有状态显示为 **`Selections done`**，总学分 **`≥ 180 credits`**
+- [ ] **时间线与模板合规**：每一门计划修读课程均已落实到 **Timeline**，且已启用本学位 **Timing template** 并无先修倒置
+- [ ] **反馈闭环跟进**：9 月 16 日前已发信通知 **Lotta**，并定期登录 Sisu 查收意见确保按要求改妥通过
+- [ ] **关键节点入历**：已将 **12 月春季选课**、各期考试周前 Sisu 考场报名及四项导论作业截止日同步至 LUT Calendar
+- [ ] **自我管理调优**：用艾森豪威尔矩阵把“重要不紧急”任务排入日历，并按睡眠、环境和任务切块四维排查拖延卡点

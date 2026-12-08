@@ -1,353 +1,223 @@
 ---
-id: 33295/t11-henkilotiedot
-course_id: '33295'
-slug: t11-henkilotiedot
-chapter: 第 4 章 属格、个人信息与复习
+id: "33295/t11-henkilotiedot"
+course_id: "33295"
+slug: "t11-henkilotiedot"
+chapter: "第 4 章 属格、个人信息与复习"
 order: 10
-archetype: language
-quality: migrated
-title: Tunti 9–10 · 个人信息与咖啡厅场景
-subtitle: Personal Information, Local Cases and the Café Dialogue
-tldr: 第十一讲把“填表”这件小事拆开讲：姓名怎么分（etunimi / sukunimi / kutsumanimi）、地址怎么写（katuosoite /…
+archetype: "language"
+quality: "handcrafted"
+title: "Tunti 9–10 · 个人信息与咖啡厅场景"
+subtitle: "Personal Information, Local Cases and the Café Dialogue"
+tldr: "掌握填表姓名四字段、邮箱符号读法、芬兰城市名 -ssa/-lla 阵营与 KPT 变化及咖啡厅点单对话。"
 prerequisites:
-- 已掌握「芬兰语 1」前面章节核心内容
+  - "掌握元音和谐判定规律（后元音 a/o/u 与前元音 ä/ö/y 及纯中性 i/e）"
+  - "理解 KPT 辅音交替（astevaihtelu）的弱级规则以及属格/部分格用法"
 outcomes:
-- 说出姓名四个字段的含义，并区分 etunimi 与 kutsumanimi
-- 用芬兰语报出自己的地址、邮编、邮箱与电话，并读出符号（piste、alaviiva、ät）
-- 把 8 个课内城市名变成“住在……”的形式，并解释为什么有的用 -ssa、有的用 -lla
-- 处理地名里的辅音交替（Lahti → Lahdessa、Helsinki → Helsingissä、Turku → Turussa）
-- 说出 5 种职业、4 种婚姻状态，并放进完整句
+  - "准确辨析 etunimi、sukunimi、kutsumanimi 与 aiempi sukunimi 四个姓名字段"
+  - "流利报出地址、邮编、邮箱（piste, alaviiva, ät）与电话号码，并区分“报地址”与“住在某街”的格位"
+  - "掌握 8 个芬兰高频城市名与街区/街道的“住在……”形式（-ssa/-ssä vs -lla/-llä 及 KPT 词干）"
+  - "完整运用 Tunti 10 咖啡厅点单与结账对话（Minulle…, Kortilla vai käteisellä?）"
 exam_points:
-- tier: must
-  title: 姓名四字段；地址/邮编/邮箱/电话词汇；邮箱符号读法；8 个城市的格（Lahdessa、H
-  detail: 姓名四字段；地址/邮编/邮箱/电话词汇；邮箱符号读法；8 个城市的格（Lahdessa、Helsingissä、Oulussa、Turussa、Imatralla、Tampereella、Vantaalla、Raumalla）；街道用 -kadulla。
-- tier: warn
-  title: 易错 1
-  detail: Tampere / Vantaa / Imatra / Rauma 误用 -ssa。这四个是外格阵营，考试常设陷阱。
-- tier: warn
-  title: 易错 2
-  detail: 地名词干未变：Lahtissa、Helsingissä 写成 Helsingissa、Turkussa。
-- tier: warn
-  title: 易错 3
-  detail: 把地址当“在街上”变格：Minun osoite on Vapaudenkadulla 错在把“地址是某街 5 号”说成“在街上”。报地址时街道名用 nominative。
-- tier: warn
-  title: 进阶
-  detail: 把 14 个居住地形式抄成一张“两列卡”：左列 -ssa/-ssä，右列 -lla/-llä。每天读一遍，两周后就能不假思索地说出任何一个。这比记“规则”更有效，因为这条规则本质上是词汇性的。
+  - tier: "must"
+    title: "芬兰城市居住地格两大阵营：-ssa/-ssä vs -lla/-llä"
+    detail: "内格阵营：**`Lahdessa`、`Helsingissä`、`Oulussa`、`Turussa`、`Heinolassa`**；外格阵营（历史习惯地名）：**`Tampereella`、`Vantaalla`、`Imatralla`、`Raumalla`**。以 `-e` 或 `-la/-lä` 结尾的旧城多用外格 `-lla`，绝不可写 `*Tampereessa` 或 `*Vantaassa`。"
+  - tier: "must"
+    title: "地名 KPT 辅音交替：Lahti / Helsinki / Turku"
+    detail: "`Lahti → Lahdessa`（`t→d` 且 `i→e`）、`Helsinki → Helsingissä`（`k→g`，纯中性取 `-ssä`）、`Turku → Turussa`（`k→∅`）。直接拼 `*Lahtissa`、`*Helsinkissä`、`*Turkussa` 均判错。"
+  - tier: "must"
+    title: "区分“报街道地址（主格）”与“住在某街（外格 -lla）”"
+    detail: "填表或报门牌号用主格：`Minun osoite on Laaksokatu 5.`；回答“住在某条街/校区”则用外格：`Minä asun Laaksokadulla / Vapaudenkadulla / Borupinraitilla / kampuksella.`（`katu → kadulla`，`raitti → raitilla`）。城区则用内格（`Keskustassa, Mukkulassa, Kiveriössä`）。"
+  - tier: "must"
+    title: "个人信息登记词汇与邮箱符号芬兰语读法"
+    detail: "区分 `kutsumanimi`（正式登记的常用名，并非昵称 `lempinimi`）、`postinumero`（如拉赫蒂 `15210`）、`salainen numero`（保密号码）、`henkilötunnus`（身份代码）。读邮箱时 `. = piste`、`_ = alaviiva`、`@ = ät`。"
+  - tier: "warn"
+    title: "咖啡厅场景（Kahvilassa）三种核心格位"
+    detail: "`Minulle kahvi ja voileipä.`（向格 `-lle` 表示“给我”）；`Kortilla vai käteisellä?`（上格 `-lla/-llä` 表示支付工具“用卡 / 用现金”）；`Mukavaa päivää!`（部分格祝愿语，“祝一天愉快”）。"
 practice:
-- id: q1
-  prompt: 写出“我住在拉赫蒂”与“我住在坦佩雷”，并说明为什么后缀不同。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: '`Minä asun Lahdessa.`（t : d + -ssa，内格）；`Minä asun Tampereella.`（外格 -lla）。两者都是“住在”，但地名属于不同阵营。'
-- id: q2
-  prompt: 把 `Helsinki`、`Turku`、`Oulu` 变成“住在……”。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: '`Helsingissä`（k : g）、`Turussa`（k 脱落）、`Oulussa`（无交替）。'
-- id: q3
-  prompt: 填空：`Minun ______ (osoite) on Laaksokatu 5.`；`Minä asun ______ (Keskusta).`
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: '`Minun osoite on Laaksokatu 5.`（osoite 保持 nominative）；`Minä asun Keskustassa.`（区域用内格）。'
-- id: q4
-  prompt: 读出：`anni_k.koivu@lab.fi`（写出每个符号的芬兰语说法）。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: anni `alaviiva` k `piste` koivu `ät` lab `piste` fi。
-- id: q5
-  prompt: 把“我在大学工作，我住在穆库拉”写成芬兰语。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: '`Olen töissä yliopistolla. Minä asun Mukkulassa.`（机构用 -lla，区域用 -ssa。）'
-- id: q6
-  prompt: 改错：`Minä asun Tampereessa. Minun katuosoite on Vapaudenkadussa.`
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: 两处：`Minä asun Tampereella.`（外格）；`Minun katuosoite on Vapaudenkatu 5.`（地址本身不变格，不能用 kadulla，因为 kadulla 表示“在街上”。）
+  - id: "q1"
+    prompt: "写出“我住在拉赫蒂（`Lahti`）”与“我住在坦佩雷（`Tampere`）”，并说明两者后缀及词干为何不同。"
+    hint: "`Lahti` 属于内格阵营且触发 `t→d` 与 `i→e` 交替；`Tampere` 属于外格阵营的旧地名。"
+    answer: "`Minä asun Lahdessa.`（`Lahti → Lahde-` + `-ssa`，`t:d` 交替）；`Minä asun Tampereella.`（`Tampere` 为外格阵营，固定取 `-lla`，绝不写 `*Tampereessa`）。"
+  - id: "q2"
+    prompt: "将下列地点变为“住在……”形式（含 KPT 变化）：`Helsinki`、`Turku`、`Oulu`、`Vantaa`、`Kiveriö`、`Vapaudenkatu`。"
+    hint: "先判断属于城市内格、城市外格、城区还是街道；注意 `Helsinki` 与 `Turku` 的弱化及 `katu` 的 `t:d` 交替。"
+    answer: "`Helsingissä`（`k:g` + `-ssä`）、`Turussa`（`k:∅` + `-ssa`）、`Oulussa`（内格无交替）、`Vantaalla`（外格 `-lla`）、`Kiveriössä`（城区用内格，含 `ö` 取 `-ssä`）、`Vapaudenkadulla`（街道用外格，`katu → kadulla`）。"
+  - id: "q3"
+    prompt: "区分“报地址”与“住在哪里”，补全两句：`Minun ______ (osoite) on Laaksokatu 5.` / `Minä asun ______ (Laaksokatu), ______ (Keskusta).`"
+    hint: "`osoite on ...` 后面给出门牌地址原形（主格）；`asun` 后接具体街道用外格，接城区用内格。"
+    answer: "`Minun osoite on Laaksokatu 5.`（地址本身不变格，不用 `*Laaksokadulla`）；`Minä asun Laaksokadulla, Keskustassa.`（街道 `t:d` + `-lla`，市中心城区 `-ssa`）。"
+  - id: "q4"
+    prompt: "用芬兰语逐项写出电子邮箱 `anni_k.koivu@lab.fi` 的口头拼读法，并写出询问对方邮箱的完整问句。"
+    hint: "邮箱读法规则：`_ = alaviiva`、`. = piste`、`@ = ät`。"
+    answer: "问句：`Mikä on sinun sähköpostiosoite?` 拼读：`anni alaviiva k piste koivu ät lab piste fi`。"
+  - id: "q5"
+    prompt: "翻译并解析咖啡厅对话：\n店员：“您好！您要点什么？”\n顾客：“你好！给我一杯咖啡和一份三明治。刷卡支付。”\n店员：“谢谢，祝您有愉快的一天！”"
+    hint: "分别运用条件式礼貌问句 `Mitä saisi olla?`、向格 `Minulle`、工具格 `Kortilla` 及祝愿部分格 `Mukavaa päivää!`。"
+    answer: "店员：`Hei! Mitä saisi olla?` 顾客：`Moi! Minulle kahvi ja voileipä. Kortilla.` 店员：`Kiitos, mukavaa päivää!`（顾客可回 `Kiitti, samoin!`）。"
+  - id: "q6"
+    prompt: "改错并说明每处理由：`*Minä asun Turkussa ja Keskustalla. Minun osoite on Vapaudenkadulla 5.`"
+    hint: "检查 `Turku` 弱化、`Keskusta`（城区）地点格、以及 `osoite on ...` 后的门牌街道格位。"
+    answer: "改正为 `Minä asun Turussa ja Keskustassa. Minun osoite on Vapaudenkatu 5.`（`Turku → Turussa` 脱落 `k`；城区用内格 `Keskustassa`；报地址时用门牌街道主格 `Vapaudenkatu 5`）。"
 glossary:
-- en: henkilötiedot
-  zh: 个人信息
-  note: Personal data on a form.
-- en: etunimi
-  zh: 名
-  note: Given name.
-- en: sukunimi
-  zh: 姓
-  note: Surname.
-- en: kutsumanimi
-  zh: 常用名
-  note: The name used in daily life, not a nickname.
-- en: osoite
-  zh: 地址
-  note: Minun osoite on Haapakatu 1.
-- en: katuosoite
-  zh: 街道地址
-  note: Synonym of lähiosoite.
-- en: postinumero
-  zh: 邮编
-  note: '15210.'
-- en: postitoimipaikka
-  zh: 邮政城镇
-  note: The town attached to a postal code.
-- en: sähköpostiosoite
-  zh: 邮箱地址
-  note: Read . as piste, @ as ät.
-- en: puhelinnumero
-  zh: 电话号码
-  note: Abbreviated Puh.
-- en: matkapuhelin
-  zh: 手机
-  note: Mobile phone.
-- en: salainen numero
-  zh: 保密号码
-  note: An unlisted number.
-- en: henkilötunnus
-  zh: 身份代码
-  note: Also sosiaaliturvatunnus.
-- en: siviilisääty
-  zh: 婚姻状态
-  note: naimisissa, naimaton, eronnut, leski.
-- en: ammatti
-  zh: 职业
-  note: lääkäri, kokki, poliisi.
-- en: asua
-  zh: 住
-  note: Takes the inessive or adessive of the place.
-- en: Lahdessa
-  zh: 在拉赫蒂
-  note: 't : d gradation, inessive.'
-- en: Tampereella
-  zh: 在坦佩雷
-  note: Adessive place name.
-- en: kadulla
-  zh: 在街上
-  note: Adessive of katu.
-- en: piste
-  zh: 点（.）
-  note: Said when reading e-mail addresses.
+  - en: "henkilötiedot"
+    zh: "个人信息"
+    note: "表格与口试高频总称（姓名、地址、邮编、邮箱、电话）"
+  - en: "etunimi / sukunimi"
+    zh: "名 / 姓"
+    note: "aiempi sukunimi 指曾用姓（复数 aiemmat sukunimet）"
+  - en: "kutsumanimi"
+    zh: "常用名（官方登记称呼名）"
+    note: "指多名字中日常正式使用的那个名，非昵称 lempinimi"
+  - en: "osoite / katuosoite / lähiosoite"
+    zh: "地址 / 街道地址"
+    note: "报完整门牌地址时用主格：Minun osoite on Haapakatu 1."
+  - en: "postinumero / postitoimipaikka"
+    zh: "邮政编码 / 邮政城镇"
+    note: "拉赫蒂常用示例邮编为 15210；城镇也可说 kaupunki / paikkakunta"
+  - en: "sähköpostiosoite"
+    zh: "电子邮箱地址"
+    note: "口头拼读：. = piste，_ = alaviiva，@ = ät"
+  - en: "puhelinnumero / salainen numero"
+    zh: "电话号码 / 保密号码"
+    note: "缩写 Puh. 或 P.；手机 matkapuhelin，工作号 työnumero"
+  - en: "henkilötunnus (sosiaaliturvatunnus)"
+    zh: "个人身份代码"
+    note: "芬兰社会保障与登记表格必填个人识别号"
+  - en: "ammatti"
+    zh: "职业"
+    note: "例词：poliisi, virkailija, rakentaja, lääkäri, kokki"
+  - en: "Lahdessa / Helsingissä / Turussa"
+    zh: "在拉赫蒂 / 在赫尔辛基 / 在图尔库"
+    note: "内格城市阵营，分别发生 t:d, k:g, k:∅ 交替"
+  - en: "Tampereella / Vantaalla / Imatralla / Raumalla"
+    zh: "在坦佩雷 / 在万塔 / 在伊马特拉 / 在劳马"
+    note: "外格城市阵营，固定使用 -lla"
+  - en: "kadulla / raitilla"
+    zh: "在某街上 / 在某小巷上"
+    note: "asua + 街道名称用外格：Laaksokadulla, Borupinraitilla"
+  - en: "Mitä saisi olla? / Minulle…"
+    zh: "您要点什么？ / 给我……"
+    note: "咖啡厅礼貌点单用语，Minulle 为向格 -lle"
+  - en: "Kortilla vai käteisellä?"
+    zh: "刷卡还是付现金？"
+    note: "adessiivi 表支付工具/方式（用……）"
 sources:
-- file: 10_Tunti 9/3_Henkilötiedot ja asuinpaikka.pdf
-  pages: p2–p3
-  note: 联系方式四字段与姓名四字段（etunimi、sukunimi、kutsumanimi、aiempi sukunimi）
-- file: 10_Tunti 9/3_Henkilötiedot ja asuinpaikka.pdf
-  pages: p4
-  note: osoite、postinumero、postitoimipaikka、sähköpostiosoite、puhelinnumero、salainen numero
-- file: 10_Tunti 9/3_Henkilötiedot ja asuinpaikka.pdf
-  pages: p5
-  note: henkilötunnus、siviilisääty、ammatti 与四个职业示例
-- file: 10_Tunti 9/3_Henkilötiedot ja asuinpaikka.pdf
-  pages: p6
-  note: 14 个居住地形式：8 个城市 + 区域 + 街道
-- file: 10_Tunti 9/4_PUHU PARILLE.html
-  pages: 全篇
-  note: 九个个人信息的问答模板，含邮箱符号读法（piste、alaviiva、ät）
-- file: 11_Tunti 10 (SELF-STUDY)/3_Puhu parin kanssa, kahvilassa.docx
-  pages: 全篇
-  note: 咖啡厅点单对话（Mitä saisi olla、Minulle、kortilla vai käteisellä）
-- file: 10_Tunti 9/1_Genetiivi.pdf
-  pages: p6
-  note: 所有格后缀的书面用法，与本讲的“Minun osoite on”形成对照
-- file: （跳过）
-  pages: —
-  note: 课件 p7 为空白页；p2 的表格式样（Yhteystiedot 表格）本身无语言点
-- file: （拓展）
-  pages: —
-  note: 11.4 的“两类阵营”划分是对课件 14 个例子的归纳，课件只列形式；11.6 的整段自我介绍是按口试第 1–7 题拼出的模板
+  - file: "10_Tunti 9\\3_Henkilötiedot ja asuinpaikka.pdf"
+    pages: "p1–p6"
+    note: "姓名四字段、联系方式、身份/婚姻/职业及 14 个居住地形式（城市/城区/街道）"
+  - file: "10_Tunti 9\\4_PUHU PARILLE.html"
+    pages: "全文"
+    note: "9 道个人信息互问模板与邮箱符号拼读法（piste, alaviiva, ät）"
+  - file: "11_Tunti 10 (SELF-STUDY)\\3_Puhu parin kanssa, kahvilassa.docx"
+    pages: "全文"
+    note: "Tunti 10 咖啡厅点单、付账（4,50 / 7,20）与道别完整对话脚本"
 ---
 
-### 11.1 姓名的四个字段
+## 1. 个人信息填表词汇：姓名四字段、联系方式与职业
 
-| Suomi | 中文 | 说明 |
-| --- | --- | --- |
-| etunimi | 名（given name） | 可以有多个，正式文件里全写 |
-| sukunimi | 姓 | family name |
-| kutsumanimi | 常用名 | 日常称呼用的那个名，不是昵称 |
-| aiempi sukunimi | 曾用姓 | 复数 aiemmat sukunimet，结婚/离婚后可能出现 |
+在芬兰填写登记表或参加口试个人档案问答（口试第 1–7、16–17 题）时，需要清晰区分以下字段：
 
-相关问句：`Mikä on sinun etunimi?`（你的名是什么）、`Mikä on sinun sukunimi?`（你的姓是什么）。口试第 2、3 题就是这两句。
+| 类别 | 芬兰语字段 | 中文含义 | 用法与辨析提醒 |
+|---|---|---|---|
+| **姓名** | `etunimi` / `sukunimi` | 名 / 姓 | `Mikä on sinun etunimi / sukunimi?`（正式名可有多个） |
+| **常用名/曾用姓** | `kutsumanimi` / `aiempi sukunimi` | 常用名 / 曾用姓 | `kutsumanimi` 是多个名中日常正式称呼的那个，**不是昵称**（`lempinimi`） |
+| **住址** | `osoite`（`katuosoite` / `lähiosoite`） | 地址 / 街道地址 | `Minun osoite on Haapakatu 1.`（**报地址时街道名用主格**） |
+| **邮编与城镇** | `postinumero` / `postitoimipaikka` | 邮编 / 邮政城镇 | 如拉赫蒂邮编 `15210`；城镇亦称 `kaupunki` / `paikkakunta` |
+| **邮箱** | `sähköpostiosoite` | 电子邮箱 | 口头读法：`.` = **`piste`**，`_` = **`alaviiva`**，`@` = **`ät`** |
+| **电话** | `puhelinnumero`（缩写 `Puh.` / `P.`） | 电话号码 | 细分 `matkapuhelin`（手机）、`kotipuhelin`、`työnumero`、`salainen numero`（保密号） |
+| **身份与婚恋** | `henkilötunnus` / `siviilisääty` | 个人身份代码 / 婚姻状况 | `henkilötunnus` 同 `sosiaaliturvatunnus`；`naimisissa, naimaton, eronnut, leski` |
+| **职业** | `ammatti` | 职业 | 高频示例：`poliisi`（警察）、`virkailija`（职员）、`rakentaja`（建筑工）、`lääkäri`（医生）、`kokki`（厨师） |
 
-英文表述：Finnish personal data separates *etunimi* (given name), *sukunimi* (surname) and *kutsumanimi* (the name actually used in daily life, which may differ from the first given name).
+> **邮箱朗读示范**：`liisa.virtanen_99@lut.fi` 逐段读作：**`liisa piste virtanen alaviiva yhdeksän yhdeksän ät lut piste fi`**。所有数字符号仍逐位读，不夹杂英文 *dot / at*。
 
-> **kutsumanimi 不是昵称**：kutsumanimi是官方登记的“常用名”，例如登记名是 Anna Maria，但 kutsumanimi 是 Maria。昵称（lempinimi）是另一回事，不要混用。
+## 2. 居住地格（Missä sinä asut?）：城市阵营、城区与街道
 
-### 11.2 联系方式：地址、邮编、邮箱、电话
+表达“住在某地”时，芬兰语地名根据**行政层级**与**历史词汇归属**分为内格（`-ssa / -ssä`）和外格（`-lla / -llä`）两大阵营：
 
-| Suomi | 中文 | 例句 |
-| --- | --- | --- |
-| osoite | 地址 | Minun osoite on Haapakatu 1. |
-| lähiosoite / katuosoite | 街道地址 | 与 osoite 同义 |
-| postinumero | 邮编 | LTI 的邮编是 15210 |
-| postitoimipaikka | 邮政城镇 | kaupunki / paikkakunta 也可 |
-| sähköpostiosoite | 邮箱地址 | Mikä on sinun sähköpostiosoite? |
-| puhelinnumero | 电话号码 | 缩写 Puh. 或 P. |
-| matkapuhelin | 手机 | matkapuhelinnumero = 手机号 |
-| kotipuhelin | 家庭电话 |  |
-| työnumero | 工作电话 |  |
-| salainen numero | 保密号码 | 号码不公开 |
+| 地理层级 | 格位阵营 | 课程核心示例（含 KPT 词干变换） | 记忆与判定线索 |
+|---|---|---|---|
+| **城市（内格阵营）** | **`-ssa / -ssä`** | **`Lahdessa`**（`Lahti`, `t:d`）、**`Helsingissä`**（`Helsinki`, `k:g`）、**`Turussa`**（`Turku`, `k:∅`）、`Oulussa`、`Heinolassa` | 多为较近代或以 `-i, -u, -o` 结尾的城市名 |
+| **城市（外格阵营）** | **`-lla / -llä`** | **`Tampereella`**、**`Vantaalla`**、**`Imatralla`**、**`Raumalla`** | 以 `-e` 或古老工业/区域后缀结尾的老地名，属于**词汇记忆项** |
+| **城区 / 街区** | **`-ssa / -ssä`** | `Keskustassa`（市中心）、`Mukkulassa`、`Asemantaustassa`、`Kiveriössä` | 城区被视为闭合区域内部（注意 `Kiveriössä` 含 `ö` 取 `-ssä`） |
+| **街道 / 校区** | **`-lla / -llä`** | `Laaksokadulla`、`Vapaudenkadulla`、`Laatikkotehtaankadulla`（`katu → kadulla`）；`Borupinraitilla`（`raitti → raitilla`）；`Lappeenrannan kampuksella` | 街道与校区被视为开放平面，“在路面上 / 校园里” |
 
-报邮箱时的三个符号读法（课件 PUHU PARILLE 明确给出）：`.` = `piste`、`_` = `alaviiva`、`@` = `ät`。例如 `liisa.virtanen@lut.fi` 读作 “liisa piste virtanen ät lut piste fi”。
+<figure class="diagram">
+<svg viewBox="0 0 640 225" width="640" height="225" role="img" aria-label="芬兰居住地名内格与外格阵营及报地址与住处区分图">
+  <rect x="8" y="8" width="624" height="209" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+  <rect x="22" y="22" width="286" height="98" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="165" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent)">内格阵营（-ssa / -ssä）</text>
+  <text x="165" y="68" text-anchor="middle" font-size="12" fill="var(--ink)">城市：Lahdessa (t:d) · Helsingissä (k:g)</text>
+  <text x="165" y="88" text-anchor="middle" font-size="12" fill="var(--ink)">Turussa (k:∅) · Oulussa · Heinolassa</text>
+  <text x="165" y="107" text-anchor="middle" font-size="11" fill="var(--muted)">城区：Keskustassa · Mukkulassa · Kiveriössä</text>
+  <rect x="332" y="22" width="284" height="98" rx="6" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.5"/>
+  <text x="474" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="var(--warn)">外格阵营（-lla / -llä）</text>
+  <text x="474" y="68" text-anchor="middle" font-size="12" fill="var(--ink)">城市：Tampereella · Vantaalla</text>
+  <text x="474" y="88" text-anchor="middle" font-size="12" fill="var(--ink)">Imatralla · Raumalla</text>
+  <text x="474" y="107" text-anchor="middle" font-size="10.5" fill="var(--muted)">街道/校区：Laaksokadulla · kampuksella</text>
+  <rect x="22" y="132" width="594" height="68" rx="6" fill="var(--surface-alt)" stroke="var(--line)" stroke-width="1.2"/>
+  <text x="320" y="154" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">易混边界：“住在某条街” vs “我的地址是某门牌”</text>
+  <text x="175" y="180" text-anchor="middle" font-size="12" font-weight="600" fill="var(--warn)">住址位置：Asun Laaksokadulla.（外格 -lla）</text>
+  <text x="465" y="180" text-anchor="middle" font-size="12" font-weight="600" fill="var(--accent)">门牌地址：Minun osoite on Laaksokatu 5.（主格）</text>
+</svg>
+<figcaption>图 1：芬兰地名内格/外格分布矩阵及“居住街道”与“门牌地址”格位分界</figcaption>
+</figure>
 
-英文表述：When reading an e-mail address aloud, say *piste* for a dot, *alaviiva* for an underscore and *ät* for the at-sign.
+<details class="deep-dive" markdown="1">
+<summary>深水推导：地名 KPT 交替规则（Lahti, Helsinki, Turku, katu, raitti）与口试个人信息串联段</summary>
 
-### 11.3 其他登记信息：身份证号、婚姻状态、职业
+1. **地名内部的 KPT 弱化**：给城市或街道名称加 `-ssa/-ssä` 或 `-lla` 同样封闭了词干末音节，因此触发弱级交替：
+   - **`Lahti → Lahde- + -ssa = Lahdessa`**（原生 `-i` 词变 `e` 后触发 `t:d`）。
+   - **`Helsinki → Helsingi- + -ssä = Helsingissä`**（`nk → ng`，仅含 `i, e` 中性元音取 `-ssä`）。
+   - **`Turku → Turu- + -ssa = Turussa`**（`k → ∅` 脱落）。
+   - **`katu → kadu- + -lla = kadulla`**（`t:d` 弱化，故 `Vapaudenkatu → Vapaudenkadulla`）；**`raitti → raiti- + -lla = raitilla`**（`tt:t` 弱化，故 `Borupinraitti → Borupinraitilla`）。
+2. **完整自我信息口试串联示范**（把全讲 9 个字段融入连贯短文，注意 `osoite` 用主格而 `asua` 后用地点格）：
+   `Minun etunimi on Liisa ja sukunimi on Virtanen. Olen 25 vuotta. Olen suomalainen ja äidinkieleni on suomi. Sähköpostiosoitteeni on liisa piste virtanen ät lut piste fi. Olen sinkku. Minä asun Lahdessa, Keskustassa, ja osoitteeni on Laaksokatu 5.`
 
-| Suomi | 中文 | 备注 |
-| --- | --- | --- |
-| henkilötunnus | 个人身份代码 | 又称 sosiaaliturvatunnus |
-| siviilisääty | 婚姻状态 | naimisissa / naimaton / eronnut / leski |
-| ammatti | 职业 | poliisi、virkailija、rakentaja、lääkäri、kokki |
-
-课件给的四个职业示例：`poliisi`（警察）、`virkailija`（职员）、`rakentaja`（建筑工）、`lääkäri`（医生）、`kokki`（厨师）。问句用 `Mitä sinä teet työksesi?` 或 `Mikä on sinun ammatti?`。
-
-> **口试里的“个人信息八连”**：第 12 讲会给出 20 个口试题。其中第 1–7、16–17、19 题全部属于本讲范围（名字、拼读、年龄、电话、邮箱、家庭）。把本讲词汇表背熟，等于直接拿下口试一半的题目。
-
-### 11.4 住在哪里：-ssa 阵营与 -lla 阵营
-
-这是本讲的核心语法。同样表示“住在某地”，芬兰语的城市名分两类：
-
-| 类型 | 后缀 | 课内例子 | 说明 |
-| --- | --- | --- | --- |
-| 内格阵营 | -ssa / -ssä | Lahdessa、Helsingissä、Oulussa、Turussa | 城市被视为“内部空间” |
-| 外格阵营 | -lla / -llä | Imatralla、Tampereella、Vantaalla、Raumalla | 部分旧地名被视为“表面/开放地” |
-
-两类没有语义上的绝对理由，属于历史形成的习惯。但有一条实用线索：**以 -la/-lä 结尾或以 -e 结尾的旧地名，常取外格**（Imatra、Tampere、Vantaa、Rauma 都属于这类老工业城镇）。而 **以 -i、-u、-o 结尾的城市名多取内格**（Lahti、Helsinki、Oulu、Turku）。
-
-英文表述：Most Finnish town names take the inessive (*Lahdessa*), but a group of older names take the adessive (*Tampereella, Vantaalla, Imatralla, Raumalla*); the choice is lexical and must be learned per name.
-
-再往下细分到“区/街道”层级，规律更清楚：
-
-| 层级 | 例子 | 格 |
-| --- | --- | --- |
-| 城区/区域 | Keskustassa（市中心）、Mukkulassa、Kiveriössä、Asemantaustassa | -ssa/-ssä |
-| 街道（katu） | Laatikkotehtaankadulla、Laaksokadulla、Vapaudenkadulla | -lla/-llä |
-| 小街（raitti） | Borupinraitilla | -lla/-llä |
-| 校园（kampus） | Lappeenrannan kampuksella、Lahden kampuksella | -lla/-llä |
-
-规律：**区域用内格（在里面），街道与设施用外格（在表面上）**。`katu`（街）→ `kadulla` 是固定搭配，因为“在街上”被理解为“在路的表面上”。
-
-> **必考**：口试第 13 题Missä sinä asut?与笔试第 4 题（选正确回答，含Heinolassa）都考这一组。Tampereella与Vantaalla是最常被写错的两个。
-
-### 11.5 地名里的辅音交替
-
-把城市名变成“住在”形式时，还会触发辅音交替（第十讲刚讲过的那条规则）：
-
-| 主格 | 住在…… | 交替 |
-| --- | --- | --- |
-| Lahti | Lahdessa | t : d |
-| Helsinki | Helsingissä | k : g |
-| Turku | Turussa | k : 脱落 |
-| Oulu | Oulussa | 无交替 |
-| Imatra | Imatralla | 无交替（但取外格） |
-| Tampere | Tampereella | 无交替（但取外格） |
-
-`Lahti → Lahde-` 与 `Helsinki → Helsingi-` 都是“词干先变、再加后缀”的例子；`Turku → Turu-` 则是 k 直接脱落。这三组必须单独记，因为光看主格看不出词干。
-
-英文表述：Place names undergo consonant gradation before case endings: *Lahti → Lahdessa* (t : d), *Helsinki → Helsingissä* (k : g), *Turku → Turussa* (k drops).
-
-> **三个错形**：Lahtissa✗（应为Lahdessa）、Helsingissa✗（应为Helsingissä）、Turkussa✗（应为Turussa）。
-
-### 11.6 完整问答模板
-
-把本讲所有字段串成一段自我介绍，是口试最稳的准备方式：
-
-`Minun etunimi on Liisa. Minun sukunimi on Virtanen. Olen 25 vuotta. Olen suomalainen. Minun äidinkieli on suomi. Minun sähköpostiosoite on liisa.virtanen ät lut piste fi. Olen sinkku. Minä asun Lahdessa, Keskustassa. Minun osoite on Laaksokatu 5.`
-
-这段话把 9 个字段全部用上，且每个字段的格都正确：名字用 nominative（表语）、年龄用 partitive（`vuotta`）、国籍用 `-lainen`、城市用 inessive、街道用 adessive。
-
-### 11.7 Tunti 10：咖啡厅对话
-
-Tunti 10 是自学课，内容是一段咖啡厅点单对话。它把前十一讲的句型放进真实场景：
-
-| 对话 | 中文 | 语法点 |
-| --- | --- | --- |
-| Hei! Mitä saisi olla? | 你好！您要点什么？ | saisi 是 saada 的条件式，礼貌用语 |
-| Moi! Minulle kahvi ja voileipä. | 你好！给我咖啡和三明治。 | Minulle = allatiivi（给……） |
-| Tässä! Tuleeko muuta? | 来了！还要别的吗？ | muuta 是 muu 的 partitive |
-| Ei kiitos. | 不用了，谢谢。 | 固定搭配 |
-| Yhteensä 4,50. Kortilla vai käteisellä? | 一共 4,50。刷卡还是现金？ | kortilla / käteisellä = adessiivi（用……方式） |
-| Kortilla. | 刷卡。 | 同上，省略动词 |
-| Kiitos, mukavaa päivää! | 谢谢，祝你有美好的一天！ | mukavaa päivää 用 partitive |
-| Kiitti, samoin! | 谢了，你也是！ | kiitti 是 kiitos 的口语形 |
-
-这段对话里有三个语法点值得单独看：**Minulle**（allatiivi，表示“给我”）、**kortilla / käteisellä**（adessiivi，表示“用什么工具/方式”）、**mukavaa päivää**（partitive，祝愿结构，与第一讲 `hyvää päivää` 同源）。
-
-英文表述：In the café dialogue, *minulle* is the allative meaning *to me*, *kortilla / käteisellä* are adessives of instrument meaning *by card / by cash*, and *mukavaa päivää* is a partitive wish, parallel to *hyvää päivää*.
-
-### 11.8 本讲错误清单
-
-- 把 `Tampere` 写成 `Tampereessa`（应为 `Tampereella`）
-- `Helsingissä` 漏 ä 或漏 g
-- 街道用内格：`Laaksokadussa` ✗（应为 `Laaksokadulla`）
-- 邮箱符号读成英语（dot / at）而不是 piste / ät
-- 把 `kutsumanimi` 当昵称用
-- `Minun osoite on` 后接属格（地址本身不变格）
-
-### 听力与视频材料（本地可播）
-
-听力 · Kahvilassa（咖啡馆点单，自学听力）
-
-视频 · At a café（咖啡馆情景对话，13MB；建议 Wi-Fi 下播放）
-
-> **听力材料**：播放器可直接播放；preload="none"表示打开页面不会自动下载，点播放才开始加载。听力技巧：第一遍抓大意，第二遍跟读，第三遍听写关键词。
-
-## 典型例题与解析
+</details>
 
 <div class="worked-example" markdown="1">
-<div class="example-label">例 1 把“我住在坦佩雷”说对</div>
+<div class="example-label">例题 · 居住地名格位与 KPT 词干变换三连判</div>
 
-**错：**`Minä asun Tampereessa.`
+**任务**：将下列三句中的括号地名填入正确形式，并排除常见陷阱。
 
-**对：**`Minä asun Tampereella.`
-
-**分析：**`Tampere` 属于外格阵营的旧地名，用 `-lla` 而不是 `-ssa`。同类还有 `Vantaalla`、`Imatralla`、`Raumalla`。
-
-**对照：**`Helsingissä`、`Oulussa`、`Turussa` 都是内格。判断靠“记词”而不是靠规则。
+1. `Hän asuu ______ (Tampere).` → 填 **`Tampereella`**（`Tampere` 属外格城市阵营，禁止写 `*Tampereessa`）。
+2. `Me asumme ______ (Helsinki), ______ (Keskusta).` → 填 **`Helsingissä, Keskustassa`**（`Helsinki` 须执行 `k→g` 且取前元音 `-ssä`；`Keskusta` 为城区取 `-ssa`）。
+3. `Opiskelen ______ (Lahti), mutta asun ______ (Vapaudenkatu). Minun osoite on ______ (Vapaudenkatu) 5.` → 分别填 **`Lahdessa`**（`t→d`）、**`Vapaudenkadulla`**（住在街道用外格）、**`Vapaudenkatu`**（`osoite on` 后报门牌保留主格）。
 
 </div>
 
+## 3. Tunti 10 自学场景：咖啡厅点单与结账对话（Kahvilassa）
+
+`Kahvilassa`（在咖啡厅，`kahvila + -ssa`）是贯穿服务场景的综合实战对话，集中体现了**向格 `-lle`（给某人）**、**上格 `-lla / -llä`（支付工具）**与**部分格祝愿语**：
+
+| 说话人 | 芬兰语原文 | 中文释义 | 核心语法拆解 |
+|---|---|---|---|
+| **店员** | `Hei! Mitä saisi olla?` | 你好！您想要点什么？ | `saisi` 为 `saada`（得到）的条件式，表客气询问 |
+| **顾客** | `Moi! Minulle kahvi ja voileipä.` | 你好！给我咖啡和三明治。 | **`Minulle`**（向格 `-lle`，“给我”）；`kahvi ja voileipä` 用主格点单 |
+| **店员** | `Tässä! Tuleeko muuta?` | 给您！还要别的吗？ | `muuta` 为 `muu`（别的）的部分格 |
+| **顾客** | `Ei kiitos.` | 不用了，谢谢。 | 礼貌拒绝固定搭配 |
+| **店员** | `Yhteensä 4,50 (neljä viisikymmentä). Kortilla vai käteisellä?` | 一共 4.50 欧。刷卡还是付现金？ | **`kortilla` / `käteisellä`** 为工具意义的上格（`kortti → kortilla` `tt:t`） |
+| **顾客** | `Kortilla.` | 刷卡。 | 省略动词，直接回答支付方式 |
+| **店员** | `Kiitos, mukavaa päivää!` | 谢谢，祝您有愉快的一天！ | **`mukavaa päivää`** 为部分格祝愿（与 `hyvää päivää` 同源） |
+| **顾客** | `Kiitti, samoin!` | 谢了，您也是！ | `kiitti` 为日常极高频口语“谢谢” |
+
 <div class="worked-example" markdown="1">
-<div class="example-label">例 2 三个地名的词干变化</div>
+<div class="example-label">例题 · 咖啡厅对话中的三组高频格位纠偏</div>
 
-`Lahti → Lahdessa`：t 变 d（t : d），再加 -ssa。
-
-`Helsinki → Helsingissä`：k 变 g（k : g），再加 -ssä（因为 i 而已，取前元音）。
-
-`Turku → Turussa`：k 脱落，再加 -ssa。
-
-**共同点：**三者都必须先改词干，再加后缀；直接拼 `Lahtissa` / `Helsinkissä` / `Turkussa` 都是错的。
+1. **为什么说 `Minulle kahvi` 而不是 `*Minulla kahvi`？**
+   `Minulla on kahvi` 表示“我手头有一杯咖啡”（静态拥有）；点单时是请对方“把咖啡递给我 / 算给我”，因此必须用方向性外格——**向格 `Minulle`**（`-lle`）。
+2. **为什么是 `Kortilla`（`tt→t`）与 `käteisellä`（`-llä`）？**
+   用某种工具或付款媒介采用上格（`adessiivi`: `-lla/-llä`）。`kortti` 加 `-lla` 触发 `tt:t` 弱化得 **`kortilla`**；`käteinen`（词干 `käteise-`，纯中性元音）取前元音得 **`käteisellä`**。
+3. **如何礼貌回应 `Mukavaa päivää!`？**
+   同级回应 **`Kiitti, samoin!`** 或 **`Kiitos, samoin!`**（谢谢，祝您同样愉快！）。
 
 </div>
 
-<div class="worked-example" markdown="1">
-<div class="example-label">例 3 读一个邮箱地址</div>
+## 4. 本讲高频错误清单与六步自查
 
-**地址：**`liisa.virtanen@lut.fi`
-
-**读法：**liisa **piste** virtanen **ät** lut **piste** fi
-
-**分析：**点读 `piste`，@ 读 `ät`，下划线读 `alaviiva`。数字与字母之间不需要额外词。
-
-**问句：**`Mikä on sinun sähköpostiosoite?`；答句 `Minun sähköpostiosoite on …`。
-
-</div>
-
-<div class="worked-example" markdown="1">
-<div class="example-label">例 4 咖啡厅对话的语法拆解</div>
-
-`— Mitä saisi olla?— Minulle kahvi ja voileipä.`
-
-**逐项：**`Mitä`（什么，partitive）+ `saisi`（可以／想要，条件式）+ `olla`（是）——整句是“您想要点什么”。答句 `Minulle` 是 allatiivi（“给我”），`kahvi ja voileipä` 用 nominative，因为是“点单对象”。
-
-**再看付款：**`Kortilla vai käteisellä?` 两个都是 adessiivi，表示“用（卡/现金）”这种工具格用法，回答时只说出这个词即可：`Kortilla.`
-
-</div>
-
-## 报个人信息六步
-
-1. 名与姓分开说：etunimi / sukunimi
-2. 年龄用 partitive：Olen … vuotta
-3. 国籍用 -lainen，语言用 partitive
-4. 邮箱按符号读：piste / alaviiva / ät
-5. 城市选对格：-ssa 阵营或 -lla 阵营
-6. 街道用 adessive（kadulla），但报地址时街道名用 nominative
-
-### 地名格自查清单
-
-- 这个城市名是以 -la/-lä 或 -e 结尾的旧地名吗（若是，多半用 -lla）
-- 词干是否需要交替（Lahti → Lahde-、Helsinki → Helsingi-、Turku → Turu-）
-- 说的是“区域”还是“街道/设施”（区域 -ssa，街道 -lla）
-- 报地址时是否误把街道名变成 kadulla
+1. **把外格城市写成 `-ssa`**：`*Tampereessa` ✗、`*Vantaassa` ✗、`*Imatrassa` ✗ → 必须记牢 **`Tampereella, Vantaalla, Imatralla, Raumalla`**。
+2. **忽略城市与街道 KPT 词干变化**：`*Lahtissa` ✗ → `Lahdessa`；`*Helsinkissä` ✗ → `Helsingissä`；`*Turkussa` ✗ → `Turussa`；`*Laaksokatulla` ✗ → `Laaksokadulla`。
+3. **报门牌地址时误加 `-lla`**：`*Minun osoite on Laaksokadulla 5.` ✗ → 报地址时街道保持主格 **`Minun osoite on Laaksokatu 5.`**。
+4. **把 `kutsumanimi` 误当“小名/昵称”**：`kutsumanimi` 指正式登记的名字中日常使用的名称，昵称另称为 `lempinimi`。
+5. **读邮箱夹带英文词**：读出 `.` 用 **`piste`**、`_` 用 **`alaviiva`**、`@` 用 **`ät`**。
+6. **个人信息汇报六步检查**：名姓分清（`etunimi / sukunimi`）→ 年龄用部分格 `vuotta` → 国籍用小写 `-lainen` → 邮箱按芬兰符号读法 → 城市分辨 `-ssa` vs `-lla` 与 KPT → 区分“住在 `Laaksokadulla`”与“地址是 `Laaksokatu 5`”。

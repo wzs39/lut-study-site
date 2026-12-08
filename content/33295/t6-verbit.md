@@ -1,380 +1,257 @@
 ---
-id: 33295/t6-verbit
-course_id: '33295'
-slug: t6-verbit
-chapter: 第 2 章 数字、国家与动词
+id: "33295/t6-verbit"
+course_id: "33295"
+slug: "t6-verbit"
+chapter: "第 2 章 数字、国家与动词"
 order: 5
-archetype: language
-quality: migrated
-title: Tunti 6 · 人称代词与第一类动词
-subtitle: Personal Pronouns and Verb Type 1
-tldr: 前五讲的所有句子都只用了两种动词：olla（是）与少数几个背下来的固定说法
+archetype: "language"
+quality: "handcrafted"
+title: "Tunti 6 · 人称代词与第一类动词"
+subtitle: "Personal Pronouns and Verb Type 1"
+tldr: "掌握六个人称代词、第一类动词去尾取干与变位后缀（尤重第三人称长元音）及动词配格。"
 prerequisites:
-- 已掌握「芬兰语 1」前面章节核心内容
+  - "熟练运用芬兰语长短音（kesto）与元音和谐选缀规律"
+  - "掌握部分格（partitiivi）与内格（-ssa/-ssä）的基本用法"
 outcomes:
-- 背出六个人称代词，并解释为什么 hän 不分男女
-- 从不定式取出词干（去掉词尾 -a/-ä），再加六个人称后缀
-- 完整变位 olla、asua、puhua 三个动词
-- 说出为什么第三人称单数要写双元音（puhuu、asuu）
-- 给 24 个第一类动词配中文意思，并说出其中十个的第一人称形式
+  - "准确记忆六个人称代词及书面/口语对应形式（区分 hän 无性别特征）"
+  - "由第一类动词不定式去掉末尾元音提取词干，完成六人称现在时肯定变位"
+  - "无误默写 olla、asua、puhua 完整变位表并避开第三人称单数短写错误"
+  - "掌握 24 个第一类高频动词词义、minä 形式中的 KPT 变化及后续名词格位搭配"
 exam_points:
-- tier: must
-  title: 六个人称代词；三个动词 × 六个人称的变位表；第三人称单数的长元音；asua + ines
-  detail: 六个人称代词；三个动词 × 六个人称的变位表；第三人称单数的长元音；asua + inessive、puhua + partitive；24 个第一类动词的词义。
-- tier: warn
-  title: 易错 1
-  detail: 第三人称单数漏写长元音：hän puhu、hän asu。这是笔试“写动词正确形式”题最常见的失分点。
-- tier: warn
-  title: 易错 2
-  detail: 人称后缀错位：sinä puhun、me puhuvat、he puhumme。默写时按 -n / -t / 长元音 / -mme / -tte / -vat 的固定顺序检查。
-- tier: warn
-  title: 易错 3
-  detail: olla 的不规则形式：hän olen ✗、he on ✗。必须写 on / ovat。
-- tier: warn
-  title: 进阶
-  detail: 把 24 个动词按“是否发生辅音变化”分两组：lukea → luen、ymmärtää → ymmärrän、odottaa → odotan（有 KPT 交替）一组；puhua → puhun、asua → asun、itkeä → itken（无交替）一组。前者在第七讲否定式里还会再变一次，提前分组能省一半力气。
+  - tier: "must"
+    title: "第一类动词取干与六人称后缀（尤重 hän 长元音双写）"
+    detail: "第一类动词不定式以**两个元音**结尾，去最后 `a/ä` 得词干后接 `-n / -t / 末元音双写 / -mme / -tte / -vat(-vät)`。`hän puhuu`、`hän asuu` 绝对不能漏写双元音（`*hän puhu` ✗）。"
+  - tier: "must"
+    title: "不规则动词 olla 完整变位与用法"
+    detail: "`olla` 词干为 `ole-`，第三人称单复数完全不规则：**`olen, olet, on, olemme, olette, ovat`**。严禁写成 `*hän olen` 或 `*he on`。"
+  - tier: "must"
+    title: "动词与后续名词格位配对：asua + 内格，puhua/opiskella + 部分格"
+    detail: "`asua` 接地点内格 `-ssa/-ssä`（`Asun Lahdessa / Helsingissä.`）；`puhua`、`opiskella`、`rakastaa`、`katsoa`、`odottaa`、`etsiä` 接部分格（`Puhun suomea.`、`Katson televisiota.`）。"
+  - tier: "warn"
+    title: "第一类动词 minä 形式中的 KPT 辅音交替与不变特例"
+    detail: "`lukea → luen`（`k→∅`）、`ymmärtää → ymmärrän`（`rt→rr`）、`odottaa → odotan`（`tt→t`）、`kirjoittaa → kirjoitan`（`tt→t`）；但 `itkeä → itken`（`tk` 辅音簇不交替）与 `ajaa → ajan`（不交替、单 `a`）保持原辅音。"
+  - tier: "warn"
+    title: "区分第一类动词与考题中出现的第二类动词 juoda"
+    detail: "`juoda` 以 `-da` 结尾属第二类动词，词干 `juo-`，六人称变位为 `juon, juot, juo, juomme, juotte, juovat`。注意 **`hän juo`** 已有双元音，**不再加长元音**。"
 practice:
-- id: q1
-  prompt: 补全变位表：`olla` 的六个人称形式，`asua` 的 hän 形式，`puhua` 的 he 形式。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: '`olen, olet, on, olemme, olette, ovat`；`asuu`；`puhuvat`。'
-- id: q2
-  prompt: 把 `Minä asun Lahdessa.` 改成“他住在赫尔辛基”（注意 Helsinki 的词干变化）。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: '`Hän asuu Helsingissä.`。`Helsinki` 的词干是 `Helsingi-`（k → g 交替），加 -ssä 得 `Helsingissä`。'
-- id: q3
-  prompt: 写出下列动词的 minä 形式：`ostaa`、`lukea`、`ymmärtää`、`itkeä`。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: '`ostan, luen, ymmärrän, itken`。其中 `lukea → luen` 有辅音脱落（k → ∅），`ymmärtää → ymmärrän` 有辅音交替（rt → rr）；`itkeä → itken` 的 `tk` 不发生交替。'
-- id: q4
-  prompt: 改错：`Hän puhu suomea. Me puhuvat ruotsia.`
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: 两处：`Hän puhuu suomea.`（第三人称单数长元音）、`Me puhumme ruotsia.`（me 用 -mme，不是 -vat）。
-- id: q5
-  prompt: 连线上人称与动词（对应课后练习）：`juoda` —— minä / sinä / hän / me / te / he 与 `juon, juot, juo, juomme, juotte, juovat`。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: '`minä juon, sinä juot, hän juo, me juomme, te juotte, he juovat`。`juoda` 属于第二类（-da 结尾），考试连线题里出现，按“去掉 -da 加后缀”处理；本讲先认清形式，第七讲再对照第一类。'
+  - id: "q1"
+    prompt: "写出 `olla` 的全部六个人称现在时肯定形式，以及 `asua`、`puhua`、`kysyä` 在 `hän` 和 `he` 下的形式。"
+    hint: "检查 `olla` 的第三人称例外；检查第一类动词 `hän` 末元音拉长以及 `he` 后缀 `-vat / -vät` 的元音和谐。"
+    answer: "`olla`：`olen, olet, on, olemme, olette, ovat`。`asua`：`hän asuu, he asuvat`；`puhua`：`hän puhuu, he puhuvat`；`kysyä`：`hän kysyy, he kysyvät`（含前元音 `y`，故用 `-vät`）。"
+  - id: "q2"
+    prompt: "将句子 `Minä asun Lahdessa ja puhun kiinaa.` 改写为主语是 `Hän`（住在赫尔辛基、说瑞典语）与 `Me`（住在坦佩雷、说芬兰语）。"
+    hint: "`Helsinki` 发生 `k→g` 得 `Helsingissä`；`Tampere` 属外格阵营取 `-lla`；语言名均用小写部分格。"
+    answer: "`Hän asuu Helsingissä ja puhuu ruotsia.`；`Me asumme Tampereella ja puhumme suomea.`"
+  - id: "q3"
+    prompt: "写出下列第一类动词的 `minä` 现在时肯定形式，并标出哪些发生了 KPT 交替：`ostaa`、`lukea`、`ymmärtää`、`odottaa`、`itkeä`、`ajaa`。"
+    hint: "去掉末尾 `-a/-ä` 后，加 `-n` 会关闭末尾音节，触发 `k`、`rt`、`tt` 弱化；注意 `tk` 与 `j` 不交替。"
+    answer: "`ostan`（无交替）、`luen`（`k→∅`）、`ymmärrän`（`rt→rr`）、`odotan`（`tt→t`）、`itken`（`tk` 不交替）、`ajan`（无交替）。"
+  - id: "q4"
+    prompt: "改错并说明语法依据：`*Hän puhu suomi. Me asuvat Lahti. Te olet opiskelijoita.`"
+    hint: "逐句核对：(1) `hän` 动词长元音与语言格；(2) `me` 后缀与 `Lahti` 词干变化；(3) `te` 的 `olla` 变位。"
+    answer: "改正为 `Hän puhuu suomea. Me asumme Lahdessa. Te olette opiskelijoita.` 理由：`hän` 需双写 `uu` 且语言用部分格 `suomea`；`me` 后缀为 `-mme` 且 `Lahti → Lahdessa`（`t→d`）；`te` 搭配 `olette`。"
+  - id: "q5"
+    prompt: "将第二类动词 `juoda`（喝）与第一类动词 `puhua` 对比，写出 `juoda` 的全部六个人称变位，并指出两者在 `hän` 形式上的最大差别。"
+    hint: "`juoda` 去掉 `-da` 得双元音词干 `juo-`，直接加人称尾，第三人称单数不加新元音。"
+    answer: "`minä juon, sinä juot, hän juo, me juomme, te juotte, he juovat`。差别：`puhua` 词干单短元音收尾，`hän` 须拉长为 `puhuu`；`juoda` 词干已是双元音 `juo-`，`hän juo` 绝不再写第三个元音。"
 glossary:
-- en: persoonapronomini
-  zh: 人称代词
-  note: minä, sinä, hän, me, te, he.
-- en: konjugaatio
-  zh: 变位
-  note: Changing the verb according to the person.
-- en: verbityyppi 1
-  zh: 第一类动词
-  note: 'Infinitive ends in two vowels: puhua.'
-- en: verbivartalo
-  zh: 动词词干
-  note: The infinitive minus the final vowel.
-- en: preesens
-  zh: 现在时
-  note: The present tense, formed from the stem + personal endings.
-- en: minä
-  zh: 我
-  note: 1st person singular.
-- en: sinä
-  zh: 你
-  note: 2nd person singular.
-- en: hän
-  zh: 他/她
-  note: No grammatical gender in Finnish.
-- en: me
-  zh: 我们
-  note: 1st person plural.
-- en: te
-  zh: 你们／您
-  note: 2nd person plural, also polite singular.
-- en: he
-  zh: 他们
-  note: Plural of hän; colloquially ne.
-- en: olla
-  zh: 是
-  note: 'Irregular: olen, olet, on, olemme, olette, ovat.'
-- en: asua
-  zh: 住
-  note: 'Governs the inessive: asun Lahdessa.'
-- en: puhua
-  zh: 说
-  note: 'Governs the partitive for languages: puhun suomea.'
-- en: puhun
-  zh: 我说
-  note: Stem puhu- + -n.
-- en: puhuu
-  zh: 他/她说
-  note: 3rd person singular lengthens the final vowel.
-- en: puhuvat
-  zh: 他们说
-  note: Stem + -vat.
-- en: asutte
-  zh: 你们住
-  note: Stem asu- + -tte.
-- en: opiskella
-  zh: 学习
-  note: 'Governs the partitive: opiskelen sähkötekniikkaa.'
-- en: kämppis
-  zh: 室友（口语）
-  note: From kämppäkaveri; kämppiksen = genitive.
+  - en: "persoonapronomini"
+    zh: "人称代词"
+    note: "minä, sinä, hän, me, te, he（共 6 个）"
+  - en: "verbityyppi 1"
+    zh: "第一类动词"
+    note: "不定式以两个元音结尾（如 puhua, ostaa, itkeä）"
+  - en: "verbivartalo"
+    zh: "动词词干"
+    note: "第一类动词去掉不定式最末一个 -a/-ä 得到词干"
+  - en: "preesens"
+    zh: "现在时"
+    note: "词干 + 人称后缀（-n, -t, VV, -mme, -tte, -vat/-vät）"
+  - en: "hän / he"
+    zh: "他(她) / 他们"
+    note: "芬兰语无性别区分；口语常以 se / ne 替代"
+  - en: "te"
+    zh: "你们 / 您"
+    note: "复数第二人称，亦可用于正式敬称“您”"
+  - en: "olla"
+    zh: "是（系动词）"
+    note: "核心不规则变位：olen, olet, on, olemme, olette, ovat"
+  - en: "asua"
+    zh: "居住"
+    note: "后接地点内格/外格：asun Lahdessa / Tampereella"
+  - en: "puhua"
+    zh: "说（语言）"
+    note: "后接语言部分格：puhun suomea"
+  - en: "opiskella"
+    zh: "学习（某学科）"
+    note: "接学科部分格：opiskelen sähkötekniikkaa"
+  - en: "lukea → luen"
+    zh: "读"
+    note: "发生 k → ∅ 弱化交替（hän lukee 保留强级 k）"
+  - en: "ymmärtää → ymmärrän"
+    zh: "理解"
+    note: "发生 rt → rr 辅音交替（hän ymmärtää）"
+  - en: "juoda"
+    zh: "喝（第二类动词）"
+    note: "去 -da 取干 juo-：juon, juot, juo, juomme, juotte, juovat"
+  - en: "kämppis (kämppäkaveri)"
+    zh: "室友（口语 / 书面）"
+    note: "TEKSTI 2 高频词：Ullan kämppiksen nimi"
 sources:
-- file: 07_Tunti 6/7_Persoonap. + olla,asua,puhua.pdf
-  pages: p2
-  note: 六个人称代词、hän 无性别、动词随人称变化
-- file: 07_Tunti 6/7_Persoonap. + olla,asua,puhua.pdf
-  pages: p3
-  note: 第一类动词取词干（-a/ä pois）与 asua / puhua 的完整变位
-- file: 07_Tunti 6/7_Persoonap. + olla,asua,puhua.pdf
-  pages: p4
-  note: olla 不规则：词干 ole-，on / ovat 单独记
-- file: 07_Tunti 6/6_Harjoittele, pos + neg verbit.docx
-  pages: 前半
-  note: 肯定式问答六题与三张变位表
-- file: 07_Tunti 6/3_TEKSTI 2 KIRJOITA VASTAUS.html
-  pages: 全篇
-  note: TEKSTI 2 的七个问题（年龄、住处、室友、学校、专业）
-- file: 08_Tunti 7/1_Verbejä, tyyppi1.pdf
-  pages: 全篇
-  note: 24 个第一类动词的词汇表，本讲用于词义与第一人称练习
-- file: 07_Tunti 6/5_Hyviä fraaseja_Useful phrases.html
-  pages: 全篇
-  note: olla töissä / työskennellä + -ssa/-llä 的工作表达，移到第 8 讲与“学习/工作”合并讲解
-- file: （跳过）
-  pages: —
-  note: TEKSTI 2 课文正文未随抽取保留，仅保留课后七问，故本讲以七问的句型覆盖课文
-- file: （拓展）
-  pages: —
-  note: 6.7 的“minä 形式”一列在课件里没有，是按第一类规则为 24 个动词逐一推出的；lukea → luen 的辅音脱落属于课件未展开的细节，标为拓展
+  - file: "07_Tunti 6\\7_Persoonap. + olla,asua,puhua.pdf"
+    pages: "p1–p4"
+    note: "六个人称代词、第一类动词取干规则及 olla / asua / puhua 变位表"
+  - file: "07_Tunti 6\\6_Harjoittele, pos + neg verbit.docx"
+    pages: "前半部分"
+    note: "肯定式人称问答与三动词变位填表练习"
+  - file: "07_Tunti 6\\3_TEKSTI 2 KIRJOITA VASTAUS.html"
+    pages: "全文"
+    note: "TEKSTI 2 关于 Ulla 年龄、住址、室友、学校与专业的七道问答"
+  - file: "08_Tunti 7\\1_Verbejä, tyyppi1.pdf"
+    pages: "全文"
+    note: "24 个核心第一类动词词汇与词义列表"
+  - file: "15_Kokeet_Exams\\3_Finnish 1_2024.docx"
+    pages: "第 8、9 部分"
+    note: "juoda 连线变位及高频第一类动词填空真题"
 ---
 
-### 6.1 人称代词：六个词，一套逻辑
+## 1. 六个人称代词与主语省略原则
 
-| 单数 | 中文 | 复数 | 中文 |
-| --- | --- | --- | --- |
-| minä | 我 | me | 我们 |
-| sinä | 你 | te | 你们 |
-| hän | 他/她 | he | 他们 |
+芬兰语共有六个基本人称代词，语法体系中**完全没有自然性别区分**：
 
-三个要点：
+| 人称 | 书面标准语 | 日常口语 | 中文 | 语法特性 |
+|---|---|---|---|---|
+| **1sg** | `minä` | `mä` | 我 | — |
+| **2sg** | `sinä` | `sä` | 你 | — |
+| **3sg** | `hän` | `se` | 他 / 她 | 不分男女；书面只指人，口语常以 `se` 指人或物 |
+| **1pl** | `me` | `me` | 我们 | 书面与口语同形 |
+| **2pl** | `te` | `te` | 你们 / 您 | 兼作敬称“您”（现代芬兰语中敬称使用较少） |
+| **3pl** | `he` | `ne` | 他们 | 口语常以 `ne` 取代 `he` |
 
-- `hän` 同时是“他”和“她”，芬兰语没有语法性别，也没有 he/she 之分；标准书面语中只用于指代人（指代物或动物用 `se` / 复数 `ne`）
-- `te` 既表示“你们”，也表示礼貌的“您”（虽然现代芬兰语很少用您）
-- 口语里 `hän` 常被 `se` 取代，`he` 常被 `ne` 取代（第一讲已见）
+在第一、二人称（`minä, sinä, me, te`）的陈述句中，因为动词后缀本身已经唯一标识了主语，**人称代词经常省略**（如直接说 `Puhun suomea.` 与 `Asumme Lahdessa.`）。当句中需要强调对比（`Minä puhun suomea, mutta sinä puhut ruotsia.`）或书面正式写作时，保留代词更为稳妥；而第三人称（`hän, he`）**不可随意省略主语**，除非在连贯语篇中指代前句刚出现的人名。
 
-英文表述：Finnish has no grammatical gender; *hän* covers both “he” and “she”, and the plural *he* covers “they” for people.
+## 2. 第一类动词变位公式与 olla / asua / puhua 全表
 
-### 6.2 变位的总原则：词干 + 人称后缀
+### 2.1 第一类动词识别与取干两步法
 
-芬兰语动词变位只有两步：
+**第一类动词（`verbityyppi 1`）**的识别特征是**不定式以两个元音结尾**（如 `puhua, asua, ostaa, lukea, ymmärtää, itkeä, tanssia, kysyä`）。现在时变位只需要两步：
 
-1. 取词干：把不定式词尾的 -a/-ä 去掉（puhua → puhu-，asua → asu-）
-2. 加人称后缀：-n、-t、（第三人称单数不加后缀但拉长元音）、-mme、-tte、-vat/-vät
+1. **取词干**：删去不定式最末尾的那个 **`-a / -ä`**（如 `puhua → puhu-`、`ostaa → osta-`、`itkeä → itke-`）。切忌只删辅音或连两个元音一起删（`*minä puhuan`、`*minä puhn` 均为错形）。
+2. **加后缀**：按人称拼接 `-n / -t / 末元音双写 / -mme / -tte / -vat(-vät)`。其中第三人称单数（`hän`）**不加辅音后缀，而是将词干末短元音拉长双写**（`puhu- → puhuu`）。
 
-| 人称 | 后缀 | puhua 的变化 | 说明 |
-| --- | --- | --- | --- |
-| minä | -n | puhun | 词干 + n |
-| sinä | -t | puhut | 词干 + t |
-| hän | 无后缀，词干末元音拉长 | puhuu | puhu + u |
-| me | -mme | puhumme | 词干 + mme |
-| te | -tte | puhutte | 词干 + tte |
-| he | -vat / -vät | puhuvat | 按元音和谐选 vat 或 vät |
+<figure class="diagram">
+<svg viewBox="0 0 640 225" width="640" height="225" role="img" aria-label="第一类动词取词干与六人称后缀装配图">
+  <rect x="8" y="8" width="624" height="209" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+  <rect x="22" y="24" width="150" height="60" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="97" y="49" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent)">不定式原型</text>
+  <text x="97" y="70" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">puhu·a / itke·ä</text>
+  <line x1="172" y1="54" x2="210" y2="54" stroke="var(--line-strong)" stroke-width="1.8"/>
+  <rect x="212" y="24" width="164" height="60" rx="6" fill="var(--surface-alt)" stroke="var(--line)" stroke-width="1.5"/>
+  <text x="294" y="49" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">去掉末尾 -a / -ä</text>
+  <text x="294" y="70" text-anchor="middle" font-size="13" font-weight="600" fill="var(--accent)">词干：puhu- / itke-</text>
+  <line x1="376" y1="54" x2="414" y2="54" stroke="var(--line-strong)" stroke-width="1.8"/>
+  <rect x="416" y="24" width="200" height="60" rx="6" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.5"/>
+  <text x="516" y="47" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--warn)">按人称接后缀（元音和谐）</text>
+  <text x="516" y="69" text-anchor="middle" font-size="12" fill="var(--ink)">3sg 特例：仅双写词干末元音</text>
+  <rect x="22" y="104" width="594" height="96" rx="6" fill="var(--surface-alt)" stroke="var(--line)" stroke-width="1.2"/>
+  <text x="120" y="130" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">minä: + -n → puhun</text>
+  <text x="320" y="130" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">sinä: + -t → puhut</text>
+  <text x="518" y="130" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--warn)">hän: + V → puhuu / itkee</text>
+  <text x="120" y="168" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">me: + -mme → puhumme</text>
+  <text x="320" y="168" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">te: + -tte → puhutte</text>
+  <text x="518" y="168" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--accent)">he: + -vat/-vät → itkevät</text>
+  <text x="320" y="190" text-anchor="middle" font-size="11" fill="var(--muted)">不规则系动词 olla 词干为 ole-，但 3sg / 3pl 为 on / ovat</text>
+</svg>
+<figcaption>图 1：第一类动词去尾取干流程与六人称后缀映射</figcaption>
+</figure>
 
-人称代词**可以省略**，因为后缀已经表明主语：`Puhun suomea` 与 `Minä puhun suomea` 都是完整句子。课件特意写“personal pronoun can be used but it is not mandatory”。
+### 2.2 核心三动词（olla / asua / puhua）完整变位表
 
-> **什么时候省略**：口语与快速对话里常省；书面语、强调对比、或句首需要“主语感”时保留。Minä puhun suomea, sinä puhut ruotsia.（我讲芬兰语，你讲瑞典语）——对比时保留代词更自然。
+| 人称 | 后缀规则 | `olla`（是，不规则） | `asua`（住） | `puhua`（说） | 前元音 `kysyä`（问） |
+|---|---|---|---|---|---|
+| `minä` | `-n` | `olen` | `asun` | `puhun` | `kysyn` |
+| `sinä` | `-t` | `olet` | `asut` | `puhut` | `kysyt` |
+| `hän` | **词干末元音双写** | **`on`**（例外） | **`asuu`** | **`puhuu`** | **`kysyy`** |
+| `me` | `-mme` | `olemme` | `asumme` | `puhumme` | `kysymme` |
+| `te` | `-tte` | `olette` | `asutte` | `puhutte` | `kysytte` |
+| `he` | `-vat / -vät` | **`ovat`**（例外） | `asuvat` | `puhuvat` | **`kysyvät`**（元音和谐 `-vät`） |
 
-### 6.3 第一类动词的识别：不定式以两个元音结尾
+<details class="deep-dive" markdown="1">
+<summary>深水推导：为什么第二类动词 juoda 的第三人称是 hän juo 而不是 *juoo</summary>
 
-芬兰语把动词分成六类，第一类（verbityyppi 1）的特征是**不定式以两个元音结尾**：
+在综合连线题中常出现极高频的 **`juoda`（喝）**。它以 `-da` 结尾，属于**第二类动词**（去掉 `-da/-dä` 得到词干 `juo-`）：`juon, juot, juo, juomme, juotte, juovat`。第一类动词（如 `puhua`）的词干以单个短元音结尾，所以第三人称单数将单短元音拉长成 `puhuu`；而第二类动词词干本身已经以双元音或长元音结尾（`juo-, syö-, saa-`），发音上已满两拍，因此 **`hän juo`、`hän syö` 绝不额外加元音**。
 
-| 不定式 | 词尾 | 词干 |
-| --- | --- | --- |
-| puhua | -ua | puhu- |
-| asua | -ua | asu- |
-| ostaa | -aa | osta- |
-| lukea | -ea | luke- |
-| ymmärtää | -ää | ymmärrä- |
-| itkeä | -eä | itke- |
-| tanssia | -ia | tanssi- |
-| kysyä | -yä | kysy- |
+</details>
 
-取词干的办法统一是：**去掉最后一个元音**。`puhua` 去掉 a → `puhu`；`ostaa` 去掉第二个 a → `osta`；`ymmärtää` 去掉第二个 ä → `ymmärrä`。
+## 3. 动词支配格位与 KPT 辅音交替初探
 
-英文表述：Verb type 1 infinitives end in two vowels; the stem is formed by dropping the final vowel, and the personal endings are added to that stem.
+芬兰语动词决定其后名词或地点的格位，入门阶段必须“动词 + 固定格”成对记忆：
 
-> **只去掉一个元音**：puhua去掉 a 得puhu-，不是puhua-，也不是puh-。写成minä puhuan或minä puhn都是典型错误。
-
-### 6.4 三个核心动词的完整变位
-
-| 人称 | olla（是） | asua（住） | puhua（说） |
-| --- | --- | --- | --- |
-| minä | olen | asun | puhun |
-| sinä | olet | asut | puhut |
-| hän | on | asuu | puhuu |
-| me | olemme | asumme | puhumme |
-| te | olette | asutte | puhutte |
-| he | ovat | asuvat | puhuvat |
-
-看三列的第 3 行：`on` 最短、`asuu` 与 `puhuu` 都把词干末元音拉长。规则是“第三人称单数不加后缀，而是把词干最后一个元音延长”，所以 `asu-` → `asuu`、`puhu-` → `puhuu`。`olla` 是例外，直接就是 `on`。
-
-第 6 行 `asuvat / puhuvat` 用的是 `-vat`；若词干含前元音，则用 `-vät`：`kysyä → kysyvät`、`itkeä → itkevät`。这是元音和谐在动词上的又一次出现。
-
-> **必考**：六个人称 × 三个动词 = 18 个形式，是笔试“填动词表”与“连线上人称与动词”两题的题库。hän一列尤其容易丢分，因为asuu/puhuu的双元音常被写成单写。
-
-### 6.5 olla 是不规则动词
-
-`olla` 的词干不是 `olla-`，而是 `ole-`：`olla → ole-`。加后缀后得到 `olen / olet / on / olemme / olette / ovat`。其中 `on` 与 `ovat` 仍是完全不含 `ole-` 的形式，必须单独记。
-
-`olla` 的三种常见用途：
-
-- 表身份/状态：`Minä olen opiskelija.`（我是学生）
-- 表存在/位置：`Helsinki on Suomessa.`（赫尔辛基在芬兰）
-- 构成否定式的基础（第七讲）：`en ole`
-
-英文表述：*olla* is irregular; its stem is *ole-*, and the 3rd person singular *on* and plural *ovat* are irregular forms to memorise separately.
-
-### 6.6 动词与格的搭配：asua 要 -ssa，puhua 要 partitive
-
-动词决定后面名词的格，这是芬兰语最需要“成对记”的地方：
-
-| 动词 | 搭配的格 | 例句 |
-| --- | --- | --- |
-| asua（住） | -ssa / -ssä（inessive） | Asun Lahdessa. / Asun Helsingissä. |
-| puhua（说某种语言） | partitiivi | Puhun suomea. / Puhun venäjää. |
-| opiskella（学某学科） | partitiivi | Opiskelen sähkötekniikkaa. |
-| olla（是） | nominatiivi | Olen opiskelija. |
-| olla töissä（在……工作） | -ssa / -ssä 或 -lla / -llä | Olen töissä sairaalassa. / Olen töissä yliopistolla. |
-
-`asua` 用 inessive 是因为“住在某个空间内部”；`puhua` 用 partitive 是因为说的语言是“部分/一种”，与第四讲“数字后 partitive”同源——都是“未穷尽的量”。
-
-> **两个高频错句**：Asun Lahti✗（应为Asun Lahdessa）；Puhun suomi✗（应为Puhun suomea）。这两句在口试第 12、13 题里必出现。
-
-### 6.7 二十四个第一类动词
-
-| 不定式 | 中文 | minä 形式 |
-| --- | --- | --- |
-| puhua | 说 | puhun |
-| sanoa | 说（某句话） | sanon |
-| asua | 住 | asun |
-| katsoa televisiota | 看电视 | katson televisiota |
-| kysyä | 问 | kysyn |
-| ymmärtää | 理解 | ymmärrän |
-| istua | 坐 | istun |
-| seisoa | 站 | seison |
-| ostaa | 买 | ostan |
-| maksaa | 付钱 | maksan |
-| kirjoittaa | 写 | kirjoitan |
-| lukea | 读 | luen |
-| nauraa | 笑 | nauran |
-| itkeä | 哭 | itken |
-| tanssia | 跳舞 | tanssin |
-| laulaa | 唱歌 | laulan |
-| rakastaa | 爱 | rakastan |
-| etsiä | 寻找 | etsin |
-| saunoa | 洗桑拿 | saunon |
-| ajaa pyörällä | 骑自行车 | ajan pyörällä |
-| matkustaa | 旅行 | matkustan |
-| odottaa | 等待 | odotan |
-| harrastaa | 爱好／从事（爱好） | harrastan |
-| kalastaa | 钓鱼 | kalastan |
-
-这张表左侧是词汇任务，右侧是变位任务：先用中文记住意思，再把第一人称形式当作“词干 + n”的练习。注意几个词干变化：`lukea → luen`（k 脱落）、`ymmärtää → ymmärrän`（rt → rr）、`odottaa → odotan`（tt → t）；而 `itkeä → itken`（tk 辅音簇不发生交替）与 `ajaa → ajan`（j 保留、a 单写）均不脱落。
-
-英文表述：All 24 verbs belong to type 1; several of them undergo consonant gradation in the first person (*lukea → luen*, *ymmärtää → ymmärrän*), which is a preview of the gradation rules used in the negative forms.
-
-> **成对练**：rakastaa、odottaa、etsiä、harrastaa、katsoa这几个动词后面都跟 partitive（爱某人/等某物/找某物/爱好某活动/看某物）。把它们单独列成一列，与 6.6 的puhua一起记。
-
-### 6.8 TEKSTI 2 的七个问题
-
-第七讲的课文 TEKSTI 2 讲一位叫 Ulla 的学生，课后题要求用完整句回答七个问题：
-
-| 问题 | 问的是 | 答句结构 |
-| --- | --- | --- |
-| Kuinka vanha Ulla on? | 年龄 | Ulla on … vuotta. |
-| Missä Ulla asuu? | 住处 | Ulla asuu …-ssa/-ssä. |
-| Kenen kanssa Ulla asuu? | 和谁住 | Ulla asuu … kanssa. |
-| Missä Ulla opiskelee? | 学校 | Ulla opiskelee …-ssa/-ssä. |
-| Mitä Ulla opiskelee? | 专业 | Ulla opiskelee …-a/-ä. |
-| Mikä on Ullan kämppiksen nimi? | 室友名字 | Hänen nimi on … |
-| Mitä Ullan kämppis opiskelee? | 室友专业 | Hän opiskelee …-a/-ä. |
-
-这七个问题把前六讲的全部句型串起来了：年龄用 partitive（第四讲）、住处用 inessive（本讲 6.6）、和谁住用 `kenen kanssa`（属格，第十讲会正式讲）、专业用 partitive（第八讲展开）。
-
-### 6.9 本讲错误清单
-
-- 第三人称单数写成单写元音：`hän puhu` ✗ → `puhuu`
-- 人称后缀配错：`sinä puhun` ✗（应为 `puhut`）、`me puhuvat` ✗（应为 `puhumme`）
-- 词干取错：`minä puhuan` ✗（应为 `puhun`）
-- `he` 一列漏掉 -vät 的元音和谐：`kysyvät` 写成 `kysyvat`
-- `olla` 第三人称单数写成 `olen` ✗（应为 `on`）
-
-### 听力与视频材料（本地可播）
-
-听力 · Ulla opiskelee（标准语朗读）
-
-听力 · Ulla opiskelee（口语 puhekieli 版本——对比听）
-
-> **听力材料**：播放器可直接播放；preload="none"表示打开页面不会自动下载，点播放才开始加载。听力技巧：第一遍抓大意，第二遍跟读，第三遍听写关键词。
-
-## 典型例题与解析
+| 核心动词 | 后续名词格位 | 正确例句 | 典型错句 |
+|---|---|---|---|
+| `asua`（住） | 内格 `-ssa/-ssä` 或外格 `-lla/-llä` | `Asun Lahdessa.` / `Asun Helsingissä.` | `*Asun Lahti.` |
+| `puhua`（说语言） | 部分格 `-a/-ä` | `Puhun suomea ja venäjää.` | `*Puhun suomi.` |
+| `opiskella`（学学科） | 部分格 | `Opiskelen sähkötekniikkaa.` | `*Opiskelen sähkötekniikka.` |
+| `rakastaa / odottaa / etsiä / katsoa` | 部分格（未穷尽/持续对象） | `Rakastan sinua. Katson televisiota.` | `*Katson televisio.` |
+| `olla`（身份/职业） | 主格（或复数部分格） | `Olen opiskelija.` | — |
 
 <div class="worked-example" markdown="1">
-<div class="example-label">例 1 把 puhua 变位并解释第三人称</div>
+<div class="example-label">例题 · 补全动词变位与改正动词后格位错误</div>
 
-**变位：**`puhun, puhut, puhuu, puhumme, puhutte, puhuvat`。
+**题目 1（填表）**：给出 `OLLA` 的 `sinä / hän / te / he` 以及 `ASUA` 的 `minä / me / he` 形式。
 
-**逐形：**词干 `puhu-`。第 1、2 人称加 -n / -t；第 3 人称不加后缀，把词干末的 u 拉长成 `puhuu`；复数加 -mme / -tte / -vat。
+- **解答**：`olla` → `olet, on, olette, ovat`；`asua` → `asun, asumme, asuvat`。检查重点：`hän on` 不写 `olee`，`asuu`（`hän`）需双写 `uu`。
 
-**为什么不是 puhut 表示“他说”：**因为 -t 固定是第二人称（你）。第三人称的标志就是“没有后缀 + 长元音”。
+**题目 2（改错）**：`*Hän asu Lahti ja puhu suomi.`
+
+- **解答**：改正为 **`Hän asuu Lahdessa ja puhuu suomea.`**。共有四处修正：`asuu` 与 `puhuu` 补第三人称长元音；`Lahti` 触发 `t→d` 交替并加内格 `-ssa` 得 `Lahdessa`；语言 `suomi` 改为部分格 `suomea`。
 
 </div>
 
+## 4. 24 个第一类高频动词词库与 TEKSTI 2 核心问答
+
+### 4.1 24 个高频第一类动词表（附 KPT 提示）
+
+在给第一类动词词干添加 `-n, -t, -mme, -tte` 后，末尾音节由开变闭，可能触发 **KPT 辅音交替（`astevaihtelu`）**；而 `hän` 和 `he` 保持强级词干：
+
+| 不定式 | 中文 | `minä` 形式 | KPT 与搭格提示 | 不定式 | 中文 | `minä` 形式 | KPT 与搭格提示 |
+|---|---|---|---|---|---|---|---|
+| `puhua` | 说 | `puhun` | + 部分格（语言） | `nauraa` | 笑 | `nauran` | 无交替 |
+| `sanoa` | 说（内容） | `sanon` | 词干 `sano-` | `itkeä` | 哭 | `itken` | **`tk` 不发生交替** |
+| `asua` | 住 | `asun` | + `-ssa / -lla` | `tanssia` | 跳舞 | `tanssin` | 无交替 |
+| `katsoa televisiota` | 看电视 | `katson` | 宾语常用部分格 | `laulaa` | 唱歌 | `laulan` | 无交替 |
+| `kysyä` | 问 | `kysyn` | 前元音 `-vät` | `rakastaa` | 爱 | `rakastan` | + 部分格 |
+| `ymmärtää` | 理解 | **`ymmärrän`** | **`rt → rr`**（`hän ymmärtää`） | `etsiä` | 寻找 | `etsin` | + 部分格 |
+| `istua` | 坐 | `istun` | 无交替 | `saunoa` | 洗桑拿 | `saunon` | 无交替 |
+| `seisoa` | 站 | `seison` | 无交替 | `ajaa pyörällä` | 骑自行车 | `ajan` | 无交替 |
+| `ostaa` | 买 | `ostan` | 无交替 | `matkustaa` | 旅行 | `matkustan` | 无交替 |
+| `maksaa` | 付钱/花费 | `maksan` | 无交替 | `odottaa` | 等待 | **`odotan`** | **`tt → t`**（+ 部分格） |
+| `kirjoittaa` | 写 | **`kirjoitan`** | **`tt → t`** | `harrastaa` | 爱好/从事 | `harrastan` | + 部分格 |
+| `lukea` | 读 | **`luen`** | **`k → ∅`**（`hän lukee`） | `kalastaa` | 钓鱼 | `kalastan` | 无交替 |
+
+### 4.2 课文 TEKSTI 2（Ulla）七问句型串联
+
+课文围绕大学生 Ulla 的校园生活设置七个典型问答，将数字、地点格、语言部分格与初涉的属格串联在一起：
+
 <div class="worked-example" markdown="1">
-<div class="example-label">例 2 三个动词的表格补全（对应课后练习）</div>
+<div class="example-label">例题 · TEKSTI 2 七问句型模板与对应语法拆解</div>
 
-**缺项：**`OLLA` 的 sinä / hän / te / he；`ASUA` 的 minä / sinä / me / te；`PUHUA` 的 minä / hän / me / he。
-
-**补全：**`olet, on, olette, ovat`；`asun, asut, asumme, asutte`；`puhun, puhuu, puhumme, puhuvat`。
-
-**检查法：**把六个人称按 -n / -t / 长元音 / -mme / -tte / -vat 的顺序默念一遍，再看表格里给出的那一格是否在那个位置上。
+| 课文问句 | 提问内容 | 标准答句模板 | 核心语法定位 |
+|---|---|---|---|
+| `Kuinka vanha Ulla on?` | 年龄 | `Ulla on 21 vuotta.` | `vuotta`（部分格） |
+| `Missä Ulla asuu?` | 居住地 | `Ulla asuu Lahdessa.` | `Lahti → Lahde-` + `-ssa` |
+| `Kenen kanssa Ulla asuu?` | 同住者 | `Ulla asuu kämppiksen kanssa.` | 属格 `-n` + `kanssa` |
+| `Missä Ulla opiskelee?` | 就读学校 | `Ulla opiskelee LUTissa.` | `LUT` + `-i-` + `-ssa` |
+| `Mitä Ulla opiskelee?` | 所学专业 | `Ulla opiskelee sähkötekniikkaa.` | 专业用部分格 |
+| `Mikä on Ullan kämppiksen nimi?` | 室友名字 | `Hänen nimi on Maria.` | 属格修饰 |
+| `Mitä Ullan kämppis opiskelee?` | 室友专业 | `Hän opiskelee tuotantotaloutta.` | `-us → -utta` 部分格 |
 
 </div>
 
-<div class="worked-example" markdown="1">
-<div class="example-label">例 3 动词 + 格的搭配改写</div>
+## 5. 常见失分点纠偏与变位五步核对
 
-**原句（错）：**`Minä asun Lahti. Minä puhun suomi.`
-
-**改：**`Minä asun Lahdessa. Minä puhun suomea.`
-
-**分析：**`asua` 要求 inessive，`Lahti` 的词干是 `Lahde-`（t → d 交替），加 -ssa 得 `Lahdessa`；`puhua` 要求 partitive，`suomi` 的词干变 `suome-`，加 -a 得 `suomea`。
-
-**迁移：**凡是“住/在某个空间”想到 -ssa/-ssä；凡是“说某种语言/学某个学科”想到 partitive。
-
-</div>
-
-<div class="worked-example" markdown="1">
-<div class="example-label">例 4 省略代词后的句子还成立吗</div>
-
-**原句：**`Minä puhun suomea ja sinä puhut ruotsia.`
-
-**省略：**`Puhun suomea ja puhut ruotsia.`
-
-**分析：**-n 与 -t 已经区分了两个人，句子仍然清楚。但如果两个动词形式相同（例如都用 -mme），省略就会产生歧义，此时保留代词更好。
-
-**结论：**代词省略是“可选”，不是“必须”；写作时保留代词更稳妥，口语里省略更自然。
-
-</div>
-
-## 变位五步检查
-
-1. 看不定式是否以两个元音结尾 —— 是则属于第一类
-2. 去掉最后一个元音，得到词干（puhua → puhu-）
-3. 按人称加后缀：-n / -t / 长元音 / -mme / -tte / -vat（-vät）
-4. 检查第三人称单数是否已把词干末元音拉长
-5. 检查动词后的名词格：asua → -ssa/-ssä；puhua、opiskella、rakastaa → partitive
-
-### 课后练习自查清单
-
-- 表格里给出的那一格与我推出的形式是否一致（用已给格反推词干）
-- `olla` 一列是否写成 on / ovat 而不是 olen / olen
-- `he` 一列是否按元音和谐选了 -vat 或 -vät
-- 代词省略后句子是否仍然只有一个可能的解读
+1. **`hän` 短写或错加 `-vat`**：`hän puhu`（漏双写 `u`）和 `me puhuvat`（错把 `he` 尾给 `me`）是笔试高频扣分点。按人称顺序 **`-n / -t / 双写元音 / -mme / -tte / -vat(-vät)`** 逐项检查。
+2. **第一人称取干留双元音**：写成 `*minä puhuan` 是没有去掉词尾 `-a`。第一类动词必须先减掉最末元音才加 `-n`。
+3. **忽略前元音 `-vät` 和谐**：`kysyä`、`itkeä`、`etsiä` 在 `he` 一格用 **`-vät`**（`kysyvät, itkevät, etsivät`），而不能用 `-vat`。
+4. **错把 `itkeä` 当交替词**：记住 `tk` 辅音簇在芬兰语中不弱化，`itkeä → itken`（绝不写成 `*iten`）。
+5. **变位自查五步**：确认两元音词尾（T1）→ 去掉末元音得词干 → 检查 `k, p, t` 是否在 `1/2` 人称弱化 → 核查 `hän` 是否双写末元音（`olla` 用 `on / ovat`）→ 核对动词后格位（`asua` 用 `-ssa/-lla`，`puhua/opiskella` 用部分格）。

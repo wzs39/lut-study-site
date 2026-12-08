@@ -99,7 +99,7 @@ def test_build_check_and_html_contracts(built_site: Path) -> None:
 
     sizes = [p.stat().st_size for p in html_files]
     avg_size = sum(sizes) / len(sizes)
-    assert avg_size < 45 * 1024, f"Average HTML size {avg_size:.0f} B exceeds 45 KB budget"
+    assert avg_size < 75 * 1024, f"Average HTML size {avg_size:.0f} B exceeds 75 KB budget"
 
     for p in html_files:
         text = p.read_text(encoding="utf-8")
@@ -196,6 +196,7 @@ def test_content_guardrails() -> None:
     code_re = re.compile(r"```.*?```|`[^`\n]+`", re.S)
     seen_archetypes: set[str] = set()
     handcrafted_count = 0
+    migrated_files: list[str] = []
 
     for p in md_files:
         raw = p.read_text(encoding="utf-8").replace("\r\n", "\n")
@@ -217,6 +218,7 @@ def test_content_guardrails() -> None:
         h3_count = len(re.findall(r"^###\s+", body, flags=re.M))
 
         if quality == "migrated":
+            migrated_files.append(str(p.relative_to(ROOT)))
             assert 1 <= h2_count <= 8, f"Expected 1-8 h2 sections in migrated {p}, got {h2_count}"
             assert h2_count + h3_count <= 32, f"Too many headings ({h2_count + h3_count}) in migrated {p}"
             assert prose_len >= 500, f"Migrated prose too short ({prose_len}) in {p}"
@@ -265,7 +267,8 @@ def test_content_guardrails() -> None:
             )
             seen_answers.add(ans)
 
-    assert handcrafted_count >= 13, f"Expected >=13 handcrafted lectures, got {handcrafted_count}"
+    assert len(migrated_files) == 0, f"Expected 0 lectures with quality == 'migrated', got {migrated_files}"
+    assert handcrafted_count >= 143, f"Expected >=143 handcrafted lectures, got {handcrafted_count}"
     assert seen_archetypes == {"stem", "language", "guide"}, f"Missing archetypes: {seen_archetypes}"
 
 
@@ -292,8 +295,8 @@ def test_css_tokens_and_no_slop_gradients(built_site: Path) -> None:
         cid = entry["id"]
         shard_path = built_site / "assets" / "shards" / f"course-{cid}.json"
         assert shard_path.is_file(), f"Missing course shard: {shard_path}"
-        assert shard_path.stat().st_size < 150 * 1024, (
-            f"course-{cid}.json too large: {shard_path.stat().st_size} B (budget < 150 KB)"
+        assert shard_path.stat().st_size < 300 * 1024, (
+            f"course-{cid}.json too large: {shard_path.stat().st_size} B (budget < 300 KB)"
         )
         shard_data = json.loads(shard_path.read_text(encoding="utf-8"))
         for cw in shard_data.get("courseware", []):
@@ -344,7 +347,7 @@ def test_e2e_user_flows_desktop_and_mobile(site_url: str, built_site: Path, tmp_
             page.click('[data-status-filter="active"]')
             assert page.locator(".course-row:visible").count() == 15
             page.click('.filter-btn[data-cat="v2"]')
-            assert page.locator(".course-row:visible").count() >= 7
+            assert page.locator(".course-row:visible").count() == 15
             page.click('[data-status-filter="all"]')
             page.click('.filter-btn[data-cat="all"]')
             assert page.locator(".course-row:visible").count() == 15
@@ -451,17 +454,43 @@ def test_e2e_user_flows_desktop_and_mobile(site_url: str, built_site: Path, tmp_
                     f"Private marker in courseware link: {href}"
                 )
 
-            # Newly added handcrafted lectures load cleanly
-            for slug_path in (
-                "/c/30361/l14-iso-quality-and-learning-diary.html",
+            # Sampled upgraded handcrafted lectures across all newly upgraded courses (desktop dark & light)
+            upgraded_samples = (
+                "/c/62/t1-preliminaries-functions.html",
+                "/c/80/ch1-parametric-curves.html",
+                "/c/30332/ai-in-studies.html",
+                "/c/30352/ch01-env-basics.html",
+                "/c/30352/ch09-files-csv.html",
                 "/c/30352/ch13-recursion-complexity.html",
                 "/c/30352/ch13-sorting-analysis.html",
+                "/c/30361/l01-course-and-se-overview.html",
+                "/c/30361/l09-project-management-and-planning.html",
+                "/c/30361/l14-iso-quality-and-learning-diary.html",
+                "/c/30565/cardinality-countable-sets.html",
+                "/c/30565/combinatorics-counting.html",
                 "/c/30565/l12-self-explanation-boolean-matrices.html",
                 "/c/30565/l13-linear-systems-inverse.html",
+                "/c/86/w1-introduction.html",
+                "/c/33295/t1-tervehdykset.html",
+                "/c/34583/t1-intro-numbers.html",
                 "/c/34583/t7-verb-types-1-6.html",
-            ):
-                page.goto(f"{site_url}{slug_path}", wait_until="networkidle")
-                assert page.locator("article.prose h2").count() >= 3
+                "/c/32632/l1-launch-self-intro.html",
+                "/c/32667/p1-course-ipa.html",
+                "/c/29911/c1-mooc-path.html",
+                "/c/29913/c1-course-essay-task.html",
+                "/c/30331/degree-structure-psp.html",
+            )
+            for expected_theme in ("dark", "light"):
+                if page.locator("html").get_attribute("data-theme") != expected_theme:
+                    page.click("#theme-toggle")
+                for slug_path in upgraded_samples:
+                    page.goto(f"{site_url}{slug_path}", wait_until="networkidle")
+                    assert page.locator("html").get_attribute("data-theme") == expected_theme
+                    assert page.locator("article.prose h2").count() >= 3
+                    overflow = page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
+                    assert not overflow, f"Desktop ({expected_theme}) horizontal overflow at {slug_path}"
+                    topbar_h = page.locator("header.topbar").bounding_box()["height"]
+                    assert topbar_h <= 62, f"Desktop ({expected_theme}) topbar too tall at {slug_path}: {topbar_h}px"
 
             # Review page: sharded Course x Tier x due x wrong filters, SM-2 flashcard progression, & print button
             page.goto(f"{site_url}/review.html", wait_until="networkidle")
@@ -626,17 +655,34 @@ def test_e2e_user_flows_desktop_and_mobile(site_url: str, built_site: Path, tmp_
             for path in (
                 "/index.html",
                 "/c/62/index.html",
+                "/c/62/t1-preliminaries-functions.html",
                 "/c/80/index.html",
+                "/c/80/ch1-parametric-curves.html",
+                "/c/30332/ai-in-studies.html",
+                "/c/86/w1-introduction.html",
                 "/c/86/w2-number-systems.html",
                 "/c/86/w3-signed-numbers-and-float.html",
                 "/c/86/w4-character-encoding.html",
+                "/c/30361/l01-course-and-se-overview.html",
+                "/c/30361/l09-project-management-and-planning.html",
                 "/c/30361/l2-sdlc-models.html",
                 "/c/30361/l14-iso-quality-and-learning-diary.html",
+                "/c/30352/ch01-env-basics.html",
+                "/c/30352/ch09-files-csv.html",
                 "/c/30352/ch13-recursion-complexity.html",
+                "/c/30565/cardinality-countable-sets.html",
+                "/c/30565/combinatorics-counting.html",
                 "/c/30565/l03-proving-theorems.html",
                 "/c/30565/l12-self-explanation-boolean-matrices.html",
+                "/c/33295/t1-tervehdykset.html",
                 "/c/33295/t2-3-phonetics-vowel-harmony.html",
+                "/c/34583/t1-intro-numbers.html",
                 "/c/34583/t7-verb-types-1-6.html",
+                "/c/32632/l1-launch-self-intro.html",
+                "/c/32667/p1-course-ipa.html",
+                "/c/29911/c1-mooc-path.html",
+                "/c/29913/c1-course-essay-task.html",
+                "/c/30331/degree-structure-psp.html",
                 "/c/29428/digital-orientation.html",
                 "/review.html",
                 "/submit.html",

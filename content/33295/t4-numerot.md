@@ -1,379 +1,252 @@
 ---
-id: 33295/t4-numerot
-course_id: '33295'
-slug: t4-numerot
-chapter: 第 2 章 数字、国家与动词
+id: "33295/t4-numerot"
+course_id: "33295"
+slug: "t4-numerot"
+chapter: "第 2 章 数字、国家与动词"
 order: 3
-archetype: language
-quality: migrated
-title: Tunti 4 · 数字与部分格
-subtitle: Numbers, Counting and the Partitive
-tldr: 第四讲把“数字”和“部分格（partitiivi）”绑在一起教，这是芬兰语入门最聪明的一处安排：因为数字一出现，名词就必须变格
+archetype: "language"
+quality: "handcrafted"
+title: "Tunti 4 · 数字与部分格"
+subtitle: "Numbers, Counting and the Partitive"
+tldr: "掌握 0 至百万数字拼读、11–19 与 20–90 结构反差，以及数词后名词部分格规则。"
 prerequisites:
-- 已掌握「芬兰语 1」前面章节核心内容
+  - "已掌握芬兰语 29 个字母及“一音一字”长短音（kesto）拼读规律"
+  - "掌握元音和谐三区判定律（后元音 a/o/u 与前元音 ä/ö/y）"
+  - "了解问候语 hyvää huomenta 中部分格（partitiivi）的基本概念"
 outcomes:
-- 从 0 数到 100，说出 100、200、1000、10 000、1 000 000 的芬兰语形式
-- 把 25、34、61、89、132、517 这类数字拆成“十位 + 个位”连读
-- 在数字后正确使用单数 partitive（kaksi lasta、kolme vuotta、sata opiskelijaa）
-- 用 Mikä numero? / Kuinka monta? / Kuinka vanha? 提问并回答
-- 读出电话号码、价格与年份，并解释为什么这些场合的读法与普通数字不同
+  - "流利拼读与书写 0–100 基数词，以及 sata（百）、tuhat（千）、miljoona（百万）的数量变化"
+  - "准确拆解并区分 11–19（-toista）与 20–90（-kymmentä）的相反构词顺序"
+  - "在大于等于 2 的数词与 monta 后正确使用单数部分格（kaksi lasta, kolme vuotta）"
+  - "得体回答数量（Kuinka monta?）、年龄（Kuinka vanha?）、电话号码与商品价格问句"
 exam_points:
-- tier: must
-  title: 0–100 的读写法；11–19 的 toista 与 20–90 的 kymmentä
-  detail: 0–100 的读写法；11–19 的 toista 与 20–90 的 kymmentä；百千万的 partitive；Kuinka monta + partitive；Kuinka vanha 答 vuotta；电话号码逐位读。
-- tier: warn
-  title: 易错 1
-  detail: 13 与 30 混淆：kolmetoista（13）与 kolmekymmentä（30）。听写时抓 -toista / -kymmentä 这个尾巴。
-- tier: warn
-  title: 易错 2
-  detail: 数字后用 nominative：kaksi lapsi、kolme vuosi、monta opiskelija 全错。只要数词 ≥ 2，名词一律 partitive。
-- tier: warn
-  title: 易错 3
-  detail: 不规则 partitive 记不牢：vuosi → vuotta、lapsi → lasta、ihminen → ihmistä、ovi → ovea。这四个必须单独背，不能靠规则推。
-- tier: warn
-  title: 进阶
-  detail: 把数字练习做成“三层”：第一层只读数字；第二层加单位词（vuotta、euroa、opiskelijaa）；第三层放进完整句（Minulla on kaksi lasta.）。三层都顺了，数字才算过关。
+  - tier: "must"
+    title: "11–19（-toista）与 20–90（-kymmentä）构词顺序相反"
+    detail: "11–19 为“个位 + `toista`”（如 `13 = kolmetoista`），20–90 为“十位 + `kymmentä` + 个位”且**连写无空格无连字符**（如 `30 = kolmekymmentä`、`60 = kuusikymmentä`、`25 = kaksikymmentäviisi`）。听写最常考 `13 vs 30`、`16 vs 60` 对立。"
+  - tier: "must"
+    title: "数词 ≥ 2 及 monta 后，名词与百/千/百万一律用单数部分格"
+    detail: "`kaksi lasta`、`kolme vuotta`、`viisi opiskelijaa`、`monta järveä` 均为单数部分格，**不可用主格**（`*kaksi lapsi` ✗）也不可用复数。同理，`200 = kaksisataa`、`2000 = kaksituhatta`、`3 000 000 = kolme miljoonaa`。"
+  - tier: "warn"
+    title: "四个高频不规则部分格词干必须单独记"
+    detail: "`vuosi → vuotta`（年/岁）、`lapsi → lasta`（孩子）、`ihminen → ihmistä`（人）、`ovi → ovea`（门）。遇到 `Kuinka vanha?` 答 `Olen 21 vuotta.`；遇到 `Kuinka monta?` 均以 `Niitä on …` 作答。"
+  - tier: "warn"
+    title: "8 / 9 拼写与大数/小数标点习惯"
+    detail: "`kahdeksan`（8，后元音 `a`）与 `yhdeksän`（9，前元音 `ä`）不可混淆；芬兰语千位分隔用**空格**不用逗号（`10 000`），小数点反而用**逗号**（`4,50`）。"
+  - tier: "must"
+    title: "电话号码逐位读（0 = nolla），价格单位用部分格"
+    detail: "电话号码不按十位百位组合，必须逐位报读，0 读 `nolla`；商品总价 `4,50` 读作 `neljä euroa viisikymmentä senttiä`（简读 `neljä viisikymmentä`），`euroa / senttiä` 均取部分格。"
 practice:
-- id: q1
-  prompt: 写出芬兰语：25、34、61、89、132、1000、10 000。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: 25 `kaksikymmentäviisi`；34 `kolmekymmentäneljä`；61 `kuusikymmentäyksi`；89 `kahdeksankymmentäyhdeksän`；132 `sata kolmekymmentäkaksi`；1000 `tuhat`；10 000 `kymmenentuhatta`。
-- id: q2
-  prompt: 填空：`Minulla on kaksi ______ (lapsi).`；`Hän on 19 ______ (vuosi).`
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: '`kaksi lasta`（lapsi → lasta）；`19 vuotta`（vuosi → vuotta）。'
-- id: q3
-  prompt: 把 `monta` 后的名词改成正确形式：`monta opiskelija`、`monta järveä`、`monta ihminen`。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: '`monta opiskelijaa`、`monta järveä`、`monta ihmistä`。'
-- id: q4
-  prompt: 回答：`Kuinka monta tuolia luokassa on?`（12 把）
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: '`Niitä on kaksitoista.`（12 = kaksitoista，注意是 toista 而不是 kymmentä）。'
-- id: q5
-  prompt: 读出并写出：`4,50` 与电话号码 `040-123-4567`。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: '`4,50` = `neljä euroa viisikymmentä senttiä`；`040-123-4567` = `nolla neljä nolla yksi kaksi kolme neljä viisi kuusi seitsemän`。'
-- id: q6
-  prompt: 改错：`Minä olen kolmekymmentä vuosi.`
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: '`vuosi` → `vuotta`：`Minä olen kolmekymmentä vuotta.`'
+  - id: "q1"
+    prompt: "用芬兰语规范写出下列数字（复合数字注意连写与元音和谐）：`25`、`34`、`60`、`61`、`89`、`132`、`2000`、`10 000`。"
+    hint: "20–99 连写为一词不加空格和连字符；百位、千位在系数 ≥ 2 时自身须变部分格 `sataa` / `tuhatta`。"
+    answer: "`25` = `kaksikymmentäviisi`；`34` = `kolmekymmentäneljä`；`60` = `kuusikymmentä`；`61` = `kuusikymmentäyksi`；`89` = `kahdeksankymmentäyhdeksän`；`132` = `sata kolmekymmentäkaksi`；`2000` = `kaksituhatta`；`10 000` = `kymmenentuhatta`。"
+  - id: "q2"
+    prompt: "完成句子并说明名词格位：`Minulla on kaksi ______ (lapsi).` / `Hän on 19 ______ (vuosi).` / `Huoneessa on monta ______ (ihminen).`"
+    hint: "先检查 `lapsi`、`vuosi`、`ihminen` 的辅音词干部分格变体，数词 ≥ 2 和 `monta` 后均接单数部分格。"
+    answer: "`kaksi lasta`、`19 vuotta`、`monta ihmistä`。这三词均属辅音词干部分格（`-ta/-tä`），不能写成主格或简单加 `-a`。"
+  - id: "q3"
+    prompt: "按部分格构成规律将括号中的词填入 `Kuinka monta ... on?`：`tuoli`（椅子）、`pöytä`（桌子）、`ovi`（门）、`huone`（房间）、`järvi`（湖）。"
+    hint: "`tuoli` 保留 `i`；`ovi` 与 `järvi` 属于 `-i → -e-` 词；`-e` 结尾的 `huone` 接 `-tta/-ttä`。"
+    answer: "`tuolia`、`pöytää`、`ovea`（`i→e`）、`huonetta`（`-e` 词加 `-tta`）、`järveä`（`i→e` + 前元音 `-ä`）。"
+  - id: "q4"
+    prompt: "用完整句回答问题：\n(1) `Kuinka monta tuolia luokassa on?`（13 把）\n(2) `Kuinka vanha sinä olet?`（30 岁）"
+    hint: "注意区分 `13`（`-toista`）与 `30`（`-kymmentä`）；“有……个”用 `Niitä on …` 回答。"
+    answer: "(1) `Niitä on kolmetoista.`（13 为 `kolmetoista`）。(2) `Minä olen kolmekymmentä vuotta.`（30 为 `kolmekymmentä`，单位词 `vuotta` 取部分格）。"
+  - id: "q5"
+    prompt: "用芬兰语写出以下两组信息的完整读法：价格 `4,50 €` 与电话号码 `040-123-4567`。"
+    hint: "价格的欧元、欧分用部分格；电话号码不凑整十整百，逐位报读，0 读 `nolla`。"
+    answer: "价格：`neljä euroa viisikymmentä senttiä`（日常简读 `neljä viisikymmentä`）。电话：`nolla neljä nolla yksi kaksi kolme neljä viisi kuusi seitsemän`。"
+  - id: "q6"
+    prompt: "改错并说明理由：`*Minulla on kolme miljoona euro, ja veljeni on kuusitoista vuosi.`"
+    hint: "逐一检查 `miljoona`、`euro`、`vuosi` 前面是否都有大于 1 的数词。"
+    answer: "改正为 `Minulla on kolme miljoonaa euroa, ja veljeni on kuusitoista vuotta.`（`kolme` 使 `miljoona` 变 `miljoonaa` 且 `euro` 变 `euroa`；`16` 后 `vuosi` 变不规则部分格 `vuotta`）。"
 glossary:
-- en: nolla
-  zh: 零
-  note: 0; also used when reading phone numbers digit by digit.
-- en: yksi
-  zh: 一
-  note: 1; the base of yksitoista, yksitoista.
-- en: kymmenen
-  zh: 十
-  note: 10; partitive kymmentä is used in 20–90.
-- en: toista
-  zh: （第二个十）
-  note: Partitive of toinen; used in 11–19.
-- en: sata
-  zh: 一百
-  note: 100; partitive sataa in 200.
-- en: tuhat
-  zh: 一千
-  note: 1000; partitive tuhatta in 2000.
-- en: miljoona
-  zh: 一百万
-  note: 1 000 000; partitive miljoonaa.
-- en: partitiivi
-  zh: 部分格
-  note: Case used after numerals ≥ 2.
-- en: Kuinka monta?
-  zh: 多少个？
-  note: 'Always followed by a partitive: Kuinka monta opiskelijaa?'
-- en: Kuinka vanha?
-  zh: 多大年纪？
-  note: 'Answer: Olen 32 vuotta.'
-- en: vuosi → vuotta
-  zh: 年／岁
-  note: Irregular partitive, extremely frequent.
-- en: lapsi → lasta
-  zh: 孩子
-  note: 'Partitive used after numbers: kaksi lasta.'
-- en: ihminen → ihmistä
-  zh: 人
-  note: Partitive ihmistä.
-- en: Mikä numero?
-  zh: 几号？
-  note: Mikä numero tämä on? — Se on …
-- en: puhelinnumero
-  zh: 电话号码
-  note: Read digit by digit.
-- en: vuonna
-  zh: 在……年
-  note: 'Essive of vuosi: Minä vuonna?'
-- en: sentti
-  zh: 欧分
-  note: Partitive senttiä in prices.
-- en: euro
-  zh: 欧元
-  note: Partitive euroa in prices.
-- en: Niitä on …
-  zh: 有……个
-  note: Answer frame for Kuinka monta.
-- en: bingo
-  zh: 宾果
-  note: Number-listening game used in class.
+  - en: "nolla"
+    zh: "零（0）"
+    note: "读电话号码时每个 0 均读作 nolla"
+  - en: "yksitoista / kaksitoista"
+    zh: "十一 / 十二"
+    note: "个位 + toista，用于 11–19（toinen 的部分格“第二个十”）"
+  - en: "kaksikymmentä / kuusikymmentä"
+    zh: "二十 / 六十"
+    note: "个位 + kymmentä（kymmenen 的部分格），用于 20–90"
+  - en: "kahdeksan / yhdeksän"
+    zh: "八 / 九"
+    note: "注意元音和谐区别：8 含后元音 -an，9 含前元音 -än"
+  - en: "sata / tuhat / miljoona"
+    zh: "一百 / 一千 / 一百万"
+    note: "系数 ≥ 2 时自身变部分格：kaksisataa, kaksituhatta, kolme miljoonaa"
+  - en: "partitiivi"
+    zh: "部分格"
+    note: "表示不完整或未穷尽的量；数词 ≥ 2 与 monta 后强制使用单数部分格"
+  - en: "Kuinka monta …? / Montako …?"
+    zh: "有多少……？"
+    note: "后接单数部分格（Kuinka monta opiskelijaa?），常用 Niitä on … 回答"
+  - en: "Kuinka vanha sinä olet?"
+    zh: "你多大了？"
+    note: "回答 Olen … vuotta. 或复合词形式 Olen 25-vuotias."
+  - en: "vuosi → vuotta"
+    zh: "年 / 岁"
+    note: "高频不规则辅音词干部分格；“在某年”用样格 vuonna"
+  - en: "lapsi → lasta"
+    zh: "孩子"
+    note: "数字后用单数部分格 kaksi lasta；问“有没有孩子”用复数 lapsia"
+  - en: "ihminen → ihmistä"
+    zh: "人"
+    note: "-nen 结尾词干变为 -s- + -tä（ihmistä）"
+  - en: "ovi → ovea"
+    zh: "门"
+    note: "原生 -i 词干变 e 后加 -a；同理 järvi → järveä"
+  - en: "puhelinnumero"
+    zh: "电话号码"
+    note: "读法与中文相似，必须逐位报读单个数字"
+  - en: "euroa / senttiä"
+    zh: "欧元 / 欧分（部分格）"
+    note: "用于价格与金额读法（4,50 = neljä euroa viisikymmentä senttiä）"
 sources:
-- file: 05_Tunti 4/1_NumerotUusi.pptx
-  pages: slide 1–2
-  note: 0–10 的十个基数词
-- file: 05_Tunti 4/1_NumerotUusi.pptx
-  pages: slide 3
-  note: 11–19 的 toista 结构
-- file: 05_Tunti 4/1_NumerotUusi.pptx
-  pages: slide 4–5
-  note: 20–90 的 kymmentä 结构与组合数字 25 / 34 / 61 / 89
-- file: 05_Tunti 4/1_NumerotUusi.pptx
-  pages: slide 6
-  note: 100 sata / 200 kaksisataa / 1000 tuhat / 10 000 kymmenentuhatta / miljoona
-- file: 05_Tunti 4/2_NUMEROT.pdf
-  pages: p2–p5
-  note: 四个数字问句：Mikä numero、Montako、Kuinka vanha、puhelinnumero
-- file: 05_Tunti 4/3_PUHU PARILLE.html
-  pages: 全篇
-  note: 11 个名词的 Kuinka monta 练习（tuolia、opiskelijaa、pöytää、ovea、järveä、ihmistä 等），是 partitive 形式的集中训练
-- file: 05_Tunti 4/4_KUUNTELE JA KIRJOITA Mikä luku_.html
-  pages: 全篇
-  note: 七道听力题：年份、年龄、教龄、芬兰独立年、拉赫蒂建城年
-- file: 05_Tunti 4/5_Numerot, bingo.docx
-  pages: 全篇
-  note: 22 个数字的宾果听写清单（0–1000）
-- file: （跳过）
-  pages: —
-  note: 宾果卡片空白表格本身为课堂活动用纸，无语言点
-- file: （拓展）
-  pages: —
-  note: 4.6 的 partitive 四种构成法是从课件例词（tuolia、ovea、järveä、ihmistä、vuotta、lasta）归纳出的规则化表述，课件只给例词不给规则
+  - file: "05_Tunti 4\\1_NumerotUusi.pptx"
+    pages: "slide 1–6"
+    note: "0–10、11–19 (-toista)、20–90 (-kymmentä)、百千万及复合数字拼写"
+  - file: "05_Tunti 4\\2_NUMEROT.pdf"
+    pages: "p1–p5"
+    note: "Mikä numero?、Kuinka monta?、Kuinka vanha? 与电话号码四大数字句型"
+  - file: "05_Tunti 4\\3_PUHU PARILLE.html"
+    pages: "全文"
+    note: "11 个常见名词在 Kuinka monta ... on? 句型中的部分格训练"
+  - file: "05_Tunti 4\\4_KUUNTELE JA KIRJOITA Mikä luku_.html"
+    pages: "全文"
+    note: "年份（vuonna）与年龄（vuotta）听力数字辨析"
+  - file: "05_Tunti 4\\5_Numerot, bingo.docx"
+    pages: "全文"
+    note: "0–1000 听力辨音与宾果实战词表"
 ---
 
-### 4.1 零到十：十个必须脱口而出的词
+## 1. 基数词 0–10 与 11–19 / 20–90 构词分界
 
-| 数字 | Suomi | 读音提示 |
-| --- | --- | --- |
-| 0 | nolla | 重音在 nol- |
-| 1 | yksi | y 是前元音 |
-| 2 | kaksi |  |
-| 3 | kolme |  |
-| 4 | neljä | ä 结尾，别读成 nelja |
-| 5 | viisi | 长 ii |
-| 6 | kuusi | 长 uu；也是“云杉” |
-| 7 | seitsemän | ä 结尾 |
-| 8 | kahdeksan | 注意 h 与 k 的顺序 |
-| 9 | yhdeksän | ä 结尾 |
-| 10 | kymmenen | 双写 mm |
+芬兰语全部基数词都以 `0–10` 这 11 个基础词为零件拼装而成。熟练拼读它们的长短音和元音和谐，是听写数字不丢分的前提：
 
-这一组必须做到“看到就念、听到就写”，因为后面所有数字都是在它们上面拼装的。特别容易写错的是 `kahdeksan`（8）与 `yhdeksän`（9）：两者都是“h + 辅音”的结构，不能写成 kahdeksan 之外的形式。
+| 数字 | 芬兰语 | 拼读与易错提醒 | 数字 | 芬兰语 | 拼读与易错提醒 |
+|---|---|---|---|---|---|
+| `0` | `nolla` | 双写 `ll`，电话号码读作 `nolla` | `6` | `kuusi` | 长元音 `uu`（同名异义指“云杉”） |
+| `1` | `yksi` | 前元音 `y` 撮唇读如拼音 `ü` | `7` | `seitsemän` | 末尾是前元音 `ä` |
+| `2` | `kaksi` | 短音干脆 | `8` | `kahdeksan` | 注意 `h+d`，后元音 **`a`** 结尾 |
+| `3` | `kolme` | — | `9` | `yhdeksän` | 注意 `h+d`，前元音 **`ä`** 结尾 |
+| `4` | `neljä` | 前元音 `ä` 结尾，勿读作 `a` | `10` | `kymmenen` | 双写 `mm`，前元音词 |
+| `5` | `viisi` | 长元音 `ii` 读满两拍 | — | — | — |
 
-### 4.2 十一到十九：toista 结构
+### 11–19 与 20–90 的结构反差
 
-| 数字 | Suomi | 拆解 |
-| --- | --- | --- |
-| 11 | yksitoista | yksi + toista |
-| 12 | kaksitoista | kaksi + toista |
-| 13 | kolmetoista | kolme + toista |
-| 14 | neljätoista | neljä + toista |
-| 15 | viisitoista | viisi + toista |
-| 16 | kuusitoista | kuusi + toista |
-| 17 | seitsemäntoista | seitsemän + toista |
-| 18 | kahdeksantoista | kahdeksan + toista |
-| 19 | yhdeksäntoista | yhdeksän + toista |
+从 `11` 跨越到 `20` 时，芬兰语的词序发生**方向反转**：
 
-`toista` 是 `toinen`（第二）的 partitive，字面意思是“第二个十”，即“十以上的第二段”。所以 11–19 的结构是“个位 + toista”，**个位在前**。
+| 区间 | 构词公式 | 核心词源与含义 | 实例 |
+|---|---|---|---|
+| **11–19** | **个位 + `toista`** | `toista` 是 `toinen`（第二）的部分格，意为“处于第二个十中” | `11 yksitoista`、`13 kolmetoista`、`16 kuusitoista`、`19 yhdeksäntoista` |
+| **20–90** | **个位 + `kymmentä`** | `kymmentä` 是 `kymmenen`（十）的部分格，意为“若干个十” | `20 kaksikymmentä`、`30 kolmekymmentä`、`60 kuusikymmentä`、`90 yhdeksänkymmentä` |
+| **21–99** | **十位词 + 个位**（连写） | 标准书写**全部连成一词**，既不加空格也不加连字符 | `25 kaksikymmentäviisi`、`34 kolmekymmentäneljä`、`61 kuusikymmentäyksi`、`89 kahdeksankymmentäyhdeksän` |
 
-英文表述：Numbers 11–19 are formed as unit + *toista* (partitive of *toinen*, “the second [ten]”), e.g. *yksitoista* = eleven.
+<figure class="diagram">
+<svg viewBox="0 0 640 215" width="640" height="215" role="img" aria-label="11至19与20至90构词反差及数词后部分格结构图">
+  <rect x="8" y="8" width="624" height="199" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+  <rect x="24" y="24" width="286" height="80" rx="6" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.5"/>
+  <text x="167" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="var(--warn)">11–19：个位在前 + toista</text>
+  <text x="167" y="70" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">13 = kolmetoista · 16 = kuusitoista</text>
+  <text x="167" y="91" text-anchor="middle" font-size="11" fill="var(--muted)">听写抓尾巴：-toista 落在十几</text>
+  <rect x="330" y="24" width="286" height="80" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="473" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent)">20–99：十位 (-kymmentä) + 个位连写</text>
+  <text x="473" y="70" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">30 = kolmekymmentä · 60 = kuusikymmentä</text>
+  <text x="473" y="91" text-anchor="middle" font-size="11" fill="var(--muted)">25 = kaksikymmentäviisi（整词无空格）</text>
+  <rect x="24" y="120" width="592" height="72" rx="6" fill="var(--surface-alt)" stroke="var(--line)" stroke-width="1.2"/>
+  <text x="320" y="144" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">数词 ≥ 2（及 monta）后面的名词格铁律：单数部分格（Partitiivi）</text>
+  <text x="130" y="172" text-anchor="middle" font-size="12" fill="var(--accent)">1 → yksi lapsi（主格）</text>
+  <text x="340" y="172" text-anchor="middle" font-size="12" font-weight="600" fill="var(--warn)">2+ → kaksi lasta / 19 vuotta</text>
+  <text x="530" y="172" text-anchor="middle" font-size="12" fill="var(--ink)">百千 → 200 kaksisataa</text>
+</svg>
+<figcaption>图 1：十几（-toista）与几十（-kymmentä）构词对比及数词后的单数部分格约束</figcaption>
+</figure>
 
-> **顺序不能颠倒**：英语说 thirteen（3 + 10），芬兰语也是“个位 + toista”，看起来一致；但 20 以上的结构完全相反（十位 + 个位）。所以 13 =kolmetoista，而 30 =kolmekymmentä，两个词只差后半段，听写时必须听清-toista还是-kymmentä。
+## 2. 百、千、百万与芬兰语数字标点规范
 
-### 4.3 二十到九十：kymmentä 结构
+当数词达到 `100`、`1000`、`1 000 000` 以上时，若前面出现 `2` 及以上的倍数，**“百/千/百万”本身就充当被计数的名词**，因此同样要变成单数部分格：
 
-| 数字 | Suomi | 拆解 |
-| --- | --- | --- |
-| 20 | kaksikymmentä | kaksi + kymmentä |
-| 30 | kolmekymmentä | kolme + kymmentä |
-| 40 | neljäkymmentä | neljä + kymmentä |
-| 50 | viisikymmentä | viisi + kymmentä |
-| 60 | kuusikymmentä | kuusi + kymmentä |
-| 70 | seitsemänkymmentä | seitsemän + kymmentä |
-| 80 | kahdeksankymmentä | kahdeksan + kymmentä |
-| 90 | yhdeksänkymmentä | yhdeksän + kymmentä |
+| 数量 | 芬兰语 | 结构解析 |
+|---|---|---|
+| `100` | `sata` | 单独成词（主格） |
+| `200` | `kaksisataa` | `kaksi` + `sataa`（`sata` 的部分格，连写） |
+| `517` | `viisisataa seitsemäntoista` | `viisi` + `sataa` + `seitsemäntoista`（百位与十位间有空格） |
+| `1000` | `tuhat` | 单独成词（主格） |
+| `2000` / `10 000` | `kaksituhatta` / `kymmenentuhatta` | `tuhat` 的部分格是 **`tuhatta`**（`10 000` 亦可分写为 `kymmenen tuhatta`） |
+| `1 000 000` | `miljoona` | 单独成词 |
+| `3 000 000` | `kolme miljoonaa` | `miljoona` 变部分格 `miljoonaa`（百万级单位词与系数分写） |
 
-`kymmentä` 是 `kymmenen`（十）的 partitive，字面“若干个十”。所以整组是“个位 + kymmentä”，**十位在前**，与英语一致，与 11–19 相反。
+> **标点陷阱提醒**：芬兰语书写大数字以**空格**作为千位分隔（`10 000`、`1 000 000`），而把**逗号**专门留作小数点（如价格 `4,50` 欧元）。书写两位数如 `89` 时规范写作 `kahdeksankymmentäyhdeksän`，排版换行出现的连字符不是词内符号。
 
-英文表述：Multiples of ten are formed as unit + *kymmentä* (the partitive of *kymmenen*); compound numbers are written as one word, e.g. *kaksikymmentäviisi* = 25.
+## 3. 数词后的部分格（Partitiivi）与四型词尾变化
 
-组合数字直接连写，中间不加空格：
+在芬兰语中，只要数量大于 `1`（即 `≥ 2`）或者使用不定数量词 `monta`（许多），后面紧跟的名词就**必须使用单数部分格（`partitiivi`）**，而绝不用复数也不保留主格。其背后的语义逻辑是：数字只切出整体类别中的“若干个体”，并未将整个概念穷尽，属于“部分定量”。
 
-| 数字 | Suomi | 拆解 |
-| --- | --- | --- |
-| 25 | kaksikymmentäviisi | 20 + 5 |
-| 34 | kolmekymmentäneljä | 30 + 4 |
-| 61 | kuusikymmentäyksi | 60 + 1 |
-| 89 | kahdeksankymmentäyhdeksän | 80 + 9 |
+| 数量结构 | 正确写法 | 常见错误 | 核心原因 |
+|---|---|---|---|
+| `1` + 名词 | `yksi lapsi` / `yksi vuosi` | — | 数量为 1 时名词保持词典主格 |
+| `2` + 名词 | `kaksi lasta` | `*kaksi lapsi` / `*kaksi lapset` | 数词 ≥ 2 强制要求单数部分格 |
+| `3` + 名词 | `kolme vuotta` | `*kolme vuosi` | `vuosi` 的部分格是不规则形 `vuotta` |
+| `monta` + 名词 | `monta opiskelijaa` | `*monta opiskelija` | `monta` 本身即为 `moni` 的部分格，后仍接单数部分格 |
+| `100` + 名词 | `sata ihmistä` | `*sata ihminen` | `sata` 也属于 ≥ 2 的数量词 |
 
-课件里 89 写成 `kahdeksankymmentä-yhdeksän`，那个连字符只是排版换行用的，正式书写不加连字符。
+<details class="deep-dive" markdown="1">
+<summary>深水推导：单数部分格三型词尾判定与高频不规则词干（vuosi, lapsi, ihminen, ovi）</summary>
 
-### 4.4 百、千、百万
+判断任何名词的单数部分格，按以下三步顺序检查词干末尾（同时结合元音和谐）：
 
-| 数字 | Suomi | 说明 |
-| --- | --- | --- |
-| 100 | sata | 单独一个词 |
-| 200 | kaksisataa | kaksi + sataa（partitive） |
-| 1000 | tuhat | 单独一个词 |
-| 2000 | kaksituhatta | kaksi + tuhatta（partitive） |
-| 10 000 | kymmenentuhatta | kymmenen + tuhatta |
-| 1 000 000 | miljoona | 单独一个词 |
-| 3 000 000 | kolme miljoonaa | miljoona 要变 partitive |
+1. **第一类：词干以单个短元音（非 `-e`）结尾 → 加 `-a / -ä`**：
+   - `talo → taloa`、`opiskelija → opiskelijaa`、`pöytä → pöytää`、`tuoli → tuolia`（新词 `-i` 保留 `i`）。
+   - **原生 `-i → -e-` 变形组**：部分芬兰原生 `-i` 结尾双音节词须先把 `i` 改为词干 `e`，再加 `-a / -ä`：如 **`ovi → ovea`**（门）、**`järvi → järveä`**（湖）、`suomi → suomea`（芬兰语）。
+2. **第二类：词干以 `-e` 结尾 → 加 `-tta / -ttä`**：
+   - 词典形以 `-e` 结尾的名词（多为昔日辅音词干残留）直接接双写 `tt`：`huone → huonetta`（房间）、`perhe → perhettä`（家庭）。
+3. **第三类：词干以辅音、长元音或双元音结尾 → 加 `-ta / -tä`**：
+   - 单音节长元音/双元音词：`maa → maata`、`työ → työtä`。
+   - **四组必背高频不规则/辅音词干**：
+     - **`vuosi → vuotta`**（年/岁：词干 `vuot-` + `-ta`）
+     - **`lapsi → lasta`**（孩子：词干 `las-` + `-ta`）
+     - **`ihminen → ihmistä`**（人：`-nen` 词一律变为 `-s-` + `-ta/-tä`，同理 `kysymys → kysymystä`）
+     - **`vesi → vettä`**（水：词干 `vet-` + `-tä`）
 
-规律很清楚：**百位、千位、百万位上的数词本身也要用 partitive**（`sataa`、`tuhatta`、`miljoonaa`），因为它们前面有大于 1 的数词。这和 4.5 讲的名词规则是同一条。
-
-芬兰语写大数用空格分组（10 000），不用逗号；小数用逗号（4,50）。这与中文、英文的习惯都不同，读写时要注意。
-
-### 4.5 数字后的格：为什么必须是 partitive
-
-规则：**数词 2 及以上，后面的名词（以及“百/千/百万”本身）用单数 partitive。**
-
-| 结构 | 正确 | 错误 | 说明 |
-| --- | --- | --- | --- |
-| 2 + 名词 | kaksi lasta | kaksi lapsi | lapsi → lasta |
-| 3 + 名词 | kolme vuotta | kolme vuosi | vuosi → vuotta |
-| 5 + 名词 | viisi opiskelijaa | viisi opiskelija | opiskelija → opiskelijaa |
-| monta + 名词 | monta kysymystä | monta kysymys | kysymys → kysymystä |
-| 100 + 名词 | sata opiskelijaa | sata opiskelija | 同样用 partitive |
-
-为什么？因为 partitive 表示“不完整的、未界定的量”。`kaksi lasta` 说的是“两个孩子（作为一个数量）”，而不是“全部的孩子”——数量本身没有把“孩子”这个集合穷尽，所以用部分格。
-
-英文表述：After numerals of two and above, the counted noun stands in the singular partitive, because the quantity is bounded but the referent is not exhaustively measured.
-
-> **必考**：Kuinka monta ...?后面永远接 partitive：Kuinka monta opiskelijaa、Kuinka monta järveä、Kuinka monta ihmistä。答句同样用 partitive：Niitä on kaksikymmentäviisi.
-
-### 4.6 partitive 的四种构成法
-
-| 类型 | 词尾 | 例子 | 规律 |
-| --- | --- | --- | --- |
-| a 型 | -a / -ä | talo → taloa；tyttö → tyttöä | 词干后加 a/ä，按元音和谐 |
-| i 型（-i 结尾） | -a / -ä（i 保留） | tuoli → tuolia；järvi → järveä | 部分 -i 词要把 i 变 e 再加 a/ä |
-| e 型（-e 结尾） | -tta / -ttä | huone → huonetta；perhe → perhettä | 词干直接加 -tta/-ttä |
-| 辅音词干型 | -ta / -tä | vuosi → vuotta；lapsi → lasta；ihminen → ihmistä | 词干本身变化，再加 ta/tä |
-
-最实用的四个高频词单独记：`vuosi → vuotta`（年/岁）、`lapsi → lasta`（孩子）、`ihminen → ihmistä`（人）、`ovi → ovea`（门）。这四个词在数字问答里出现频率最高，也最容易错。
-
-再看几组课堂原句里的 partitive：`tuolia`（椅子）、`opettajaa`（老师）、`pöytää`（桌子）、`läppäriä`（笔记本电脑）、`ikkunaa`（窗户）、`ovea`（门）、`ministeriä`（部长）、`presidenttiä`（总统）、`järveä`（湖）、`ihmistä`（人）。这些正是 `Kuinka monta ... on?` 练习里的十一个名词。
-
-### 4.7 数字问句四型
-
-| 问句 | 含义 | 答句模板 |
-| --- | --- | --- |
-| Mikä numero tämä on? | 这是几号？ | Se on … |
-| Kuinka monta … on? | 有多少……？ | Niitä on … |
-| Kuinka vanha sinä olet? | 你多大了？ | Olen … vuotta. |
-| Mikä on sinun puhelinnumero? | 你的电话号码是多少？ | Minun numero on … |
-
-`Kuinka monta` 后面跟 partitive（`monta` 本身就是 `moni` 的 partitive）；`Kuinka vanha` 后面跟 nominative，因为问的是“多大”这一属性；答句 `Olen 32 vuotta` 里的 `vuotta` 是 partitive，因为 32 大于 1。
-
-`Mikä numero tämä on?` 与 `Mikä on sinun puhelinnumero?` 都用 `mikä`（什么/哪个），不用 `kuka`（谁）——数字是“物”，不是“人”。
-
-### 4.8 电话、价格与年份的读法
-
-电话号码**逐位读**，不按“几十几”读：`3-5-8-5-0-5-9-9-2-1-3-8` 读成 `kolme viisi kahdeksan viisi nolla …`。0 读 `nolla`。
-
-价格用“欧元 + 欧分”：`4,50` 读 `neljä (euroa) viisikymmentä (senttiä)`，课件简写为 `neljä viisikymmentä`。注意 `euroa`、`senttiä` 都是 partitive，因为金额是“量”。
-
-英文表述：Telephone numbers are read digit by digit (*nolla* for 0), while prices are read as euros plus cents, both units standing in the partitive because they express an amount.
-
-年份用 `Minä vuonna …?`（在哪一年）或 `Milloin …?`（什么时候）提问。`vuonna` 是 `vuosi` 的 essive（作为某年）。
-
-> **听力题的做法**：课件KUUNTELE JA KIRJOITA: Mikä luku?有七道题，全部是“听数字写答案”：老师的出生年、年龄、丈夫年龄、妹妹年龄、教龄、芬兰独立年、拉赫蒂建城年。做题时先写下“听到的每个数”，再判断问的是年份还是年龄，最后补单位词（vuotta/vuonna）。
-
-### 4.9 本讲错误清单
-
-- 把 13 写成 `kolmekymmentä`（那是 30），或把 30 写成 `kolmetoista`（那是 13）
-- 数字后误用 nominative：`kaksi lapsi` ✗、`kolme vuosi` ✗
-- 把 `kahdeksan` 写成 `kahdeksän`（8 是后元音词，用 a）
-- 电话号码按“几十几”读（应逐位读）
-- 把 `monta` 后面的名词写成 nominative：`monta opiskelija` ✗
-- 在 `miljoona` 前用 nominative：`kolme miljoona` ✗（应为 `miljoonaa`）
-
-> **部分格词尾三型速查**：部分格（partitive）三种词尾：①**-a/-ä**（词干以短元音收尾且非 `-e`：*kissa → kissaa*，*kirja → kirjaa*，部分 `-i` 词变 `e` 如 *ovi → ovea*）；②**-ta/-tä**（词干以辅音、或长元音/双元音收尾，如 *vesi → vettä*、*maa → maata*、*kyytiä*）；③**-tta/-ttä**（词干以 `-e` 结尾：*huone → huonetta*、*perhe → perhettä*）。判断顺序：先看词干收尾（辅音/单音节长元音？`-e`？还是普通短元音？），再看元音和谐。数字后面永远跟部分格单数：*kaksi kirjaa*。
-
-### 原版 PPT 图片（Numerot 数字 PPT）
-
-> **PPT 原图**：以上图片提取自NumerotUusi.pptx的内嵌媒体（已过滤主题装饰小图），文字要点在上方知识精讲中。
-
-## 典型例题与解析
+</details>
 
 <div class="worked-example" markdown="1">
-<div class="example-label">例 1 读 132 与 517</div>
+<div class="example-label">例题 · 课堂 Kuinka monta 十一词部分格实战与大数拼装</div>
 
-**132** = `sata kolmekymmentäkaksi`。拆解：`sata`（100）+ `kolmekymmentä`（30）+ `kaksi`（2）。
+将下列词组译为规范芬兰语，并核对部分格形态：
 
-**517** = `viisisataa seitsemäntoista`。拆解：`viisi` + `sataa`（partitive，因为 5 大于 1）+ `seitsemäntoista`（17）。
-
-**要点：**百位用 partitive `sataa`；十位与个位直接连写；整句里百位与十位之间可以有停顿，但书写不加逗号。
+1. **“132 名学生”**：`sata kolmekymmentäkaksi opiskelijaa`（`opiskelija` 短元音 `a` 结尾 → 加 `-a` 得 `opiskelijaa`）。
+2. **“517 张桌子”**：`viisisataa seitsemäntoista pöytää`（`500` 中 `sata` 变部分格 `sataa`；`pöytä` 含前元音 `ö, ä` → 加 `-ä` 得 `pöytää`）。
+3. **“24 扇门、12 扇窗、1000 个湖泊、5 个人”**：`kaksikymmentäneljä ovea`（`ovi → ovea`）、`kaksitoista ikkunaa`（`ikkuna → ikkunaa`）、`tuhat järveä`（`järvi → järveä`）、`viisi ihmistä`（`ihminen → ihmistä`）。
 
 </div>
 
+## 4. 四类高频数字问句：数量、年龄、电话与价格
+
+| 提问目标 | 标准问句 | 答句核心结构 | 关键语法辨析 |
+|---|---|---|---|
+| **号码 / 编号** | `Mikä numero tämä on?` | `Se on viisi.` | 疑问词用 `mikä`（物），不用 `kuka`（人） |
+| **数量多少** | `Kuinka monta tuolia on?` / `Montako … on?` | `Niitä on kaksitoista.` | `Kuinka monta` 后名词必须部分格；答句以 `Niitä on` 开头 |
+| **询问年龄** | `Kuinka vanha sinä olet?` | `Olen 32 vuotta.` / `Olen 32-vuotias.` | `vuotta` 为部分格；若刚满 **1 岁**，日常说 `Olen yksivuotias.` 或 `Olen vuoden vanha.`（不直接说 `*Olen yksi vuosi`） |
+| **电话号码** | `Mikä on sinun puhelinnumero?` | `Minun numero on 040 123 4567.` | **逐位报读**单个数字（`nolla neljä nolla...`），不构成“数量”所以不用部分格 |
+| **价格 / 年份** | `Paljonko tämä maksaa?` / `Minä vuonna?` | `4,50`（`neljä euroa viisikymmentä senttiä`） | 货币单位 `euroa / senttiä` 用部分格；年份如 `1917` 用样格 `vuonna 1917`（读年份多按 `tuhat yhdeksänsataa seitsemäntoista`） |
+
 <div class="worked-example" markdown="1">
-<div class="example-label">例 2 年龄问答里的 partitive</div>
+<div class="example-label">例题 · 听力与日常问答中的年龄、年份与价格分辨</div>
 
-**问：**`Kuinka vanha sinä olet?`
+在听力与阅读测试中，数字常搭配时间或金额出现，做题时须先锁定**问的是年龄、年份还是价格**：
 
-**答：**`Minä olen 32 vuotta.`
-
-**分析：**`vuotta` 是 `vuosi` 的 partitive，因为 32 大于 1。若说“我一岁”，则用 nominative：`Olen yksi vuosi`（实际口语常说 `Olen yksivuotias`）。
-
-**延伸：**问别人年龄可以不加代词：`Kuinka vanha hän on?`；回答 `Hän on 19 vuotta.`
+- **年龄问答**：`— Kuinka vanha hän on?` → `— Hän on 19 vuotta.`（`yhdeksäntoista vuotta`，unit 用部分格 `vuotta`）。
+- **年份定位**：`— Minä vuonna Suomi itsenäistyi?`（芬兰哪年独立？）→ `— Vuonna 1917.`（用样格 `vuonna` 表示“在……年”，`1917` = `tuhat yhdeksänsataa seitsemäntoista`）。
+- **结账报价**：`— Yhteensä 4,50.` → 读作 **`neljä euroa viisikymmentä senttiä`**（或简读 `neljä viisikymmentä`）。其中整数 `4` 同样大于 `1`，故 `euro` 必须用部分格 `euroa`。
 
 </div>
 
-<div class="worked-example" markdown="1">
-<div class="example-label">例 3 Kuinka monta + partitive 的十一个名词</div>
+## 5. 高频错题纠偏与读数检查清单
 
-`Kuinka monta tuolia on?`（多少把椅子）→ `tuoli → tuolia`。
-
-`Kuinka monta opiskelijaa on?` → `opiskelija → opiskelijaa`。
-
-`Kuinka monta pöytää on?` → `pöytä → pöytää`。
-
-`Kuinka monta ikkunaa on?` → `ikkuna → ikkunaa`。
-
-`Kuinka monta ovea on?` → `ovi → ovea`（i 变 e）。
-
-`Kuinka monta järveä on?` → `järvi → järveä`。
-
-`Kuinka monta ihmistä Suomessa on?` → `ihminen → ihmistä`。
-
-**规律：**-a/-ä 型最多；-i 结尾常要把 i 换成 e 再加 ä；`ihminen` 这类 -nen 词要整词变形。
-
-</div>
-
-<div class="worked-example" markdown="1">
-<div class="example-label">例 4 价格与电话号码</div>
-
-**价格：**`Yhteensä 4,50.` 读 `neljä (euroa) viisikymmentä (senttiä)`。
-
-**电话：**`Minun numero on 3-5-8-5-0-5-9-9-2-1-3-8.` 逐位读 `kolme viisi kahdeksan viisi nolla viisi yhdeksän yhdeksän kaksi yksi kolme kahdeksan`。
-
-**要点：**价格里的单位词用 partitive（量），电话号码逐位读（不构成“数量”，所以不涉及 partitive 规则）。两者都要求把 0 读成 `nolla`。
-
-</div>
-
-## 读一个数字的四步
-
-1. 先分段：百位 / 十位 / 个位
-2. 百位、千位、百万位本身用 partitive（sataa、tuhatta、miljoonaa）
-3. 十位用 -kymmentä，11–19 用 -toista
-4. 后面接的名词用单数 partitive（lasta、vuotta、opiskelijaa）
-
-### 数字题检查清单
-
-- 11–19 是否用了 toista，20–90 是否用了 kymmentä
-- 8 与 9 是否写成 kahdeksan / yhdeksän（不是 kahdeksän）
-- 大于 1 的数词后，名词是否已变 partitive
-- 电话号码是否逐位读、0 是否读 nolla
-- 价格里 euroa / senttiä 是否用了 partitive
+1. **`13` 与 `30`、`16` 与 `60` 听写混位**：听清后缀是 `-toista`（11–19，个位在前）还是 `-kymmentä`（20–90，十位在前）。例如 `16` 是 `kuusitoista`，`60` 是 `kuusikymmentä`。
+2. **数词后忘记变部分格**：`*kolme vuosi`、`*kaksi lapsi`、`*monta opiskelija` 均为必扣分错误，务必先检查是否属于 `vuotta / lasta / ihmistä / ovea` 四大高频变体。
+3. **百千百万系数忘记变格**：`100` 是 `sata`，`200` 必须是 `kaksisataa`；`1000` 是 `tuhat`，`2000` 必须是 `kaksituhatta`；`3 000 000` 必须是 `kolme miljoonaa`。
+4. **电话号码按“几十几”串读**：把 `040` 读成 `*neljäkymmentä` 不符合芬兰习惯，必须逐位清晰读作 `nolla neljä nolla`。
+5. **交卷四步快检**：确认 `-toista` vs `-kymmentä` 无误 → 检查 `kahdeksan / yhdeksän` 元音和谐 → 核查 ≥ 2 数词及 `monta` 后的单数部分格 → 检查电话逐位读与价格 `euroa / senttiä` 部分格。

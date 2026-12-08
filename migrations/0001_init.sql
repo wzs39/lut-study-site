@@ -117,5 +117,5 @@ CREATE TABLE IF NOT EXISTS site_settings (
 
 INSERT OR IGNORE INTO site_settings (key, value, updated_at) VALUES
   ('passcode_enabled', '0', '2026-12-08T00:00:00.000Z'),
-  ('r2_baseline_bytes', '688905642', '2026-12-08T00:00:00.000Z'),
+  ('r2_baseline_bytes', '706562055', '2026-12-08T00:00:00.000Z'),
   ('r2_uploads_bytes', '0', '2026-12-08T00:00:00.000Z');

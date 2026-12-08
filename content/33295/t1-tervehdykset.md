@@ -1,349 +1,275 @@
 ---
-id: 33295/t1-tervehdykset
-course_id: '33295'
-slug: t1-tervehdykset
-chapter: 第 1 章 入门：问候、字母与近况
+id: "33295/t1-tervehdykset"
+course_id: "33295"
+slug: "t1-tervehdykset"
+chapter: "第 1 章 入门：问候、字母与近况"
 order: 1
-archetype: language
-quality: migrated
-title: Tunti 1 · 问候、姓名与告别
-subtitle: Greetings, Introductions and Goodbyes
-tldr: 这是 K200DJ96 的第一讲，也是整门课的“社交启动包”
+archetype: "language"
+quality: "handcrafted"
+title: "Tunti 1 · 问候、姓名与告别"
+subtitle: "Greetings, Introductions and Goodbyes"
+tldr: "掌握书面语与口语人称切换、时段问候 hyvää 部分格、自我介绍句型及礼貌应答配对。"
 prerequisites:
-- 已掌握「芬兰语 1」前面章节核心内容
+  - "无需芬兰语基础；熟悉基础拉丁字母认读即可"
+  - "能区分正式书面作业与日常校园口语两种交际场景"
 outcomes:
-- 用五到六种说法打招呼，并判断哪种适合课堂、哪种只适合朋友之间
-- 用书面与口语两套说法介绍自己的名字，并在同一段话里不混搭
-- 对“初次见面”与“告别”分别给出得体的回应（Hauska tavata – Samoin；Nähdään – Näkemiin）
-- 在“递东西、道谢、道歉、道晚安”四类场景里选出正确的固定搭配
-- 听出对方用的是书面语还是口语，并把一句书面自我介绍改写成口语版
+  - "得体选用 Hei / Moi / Terve 等招呼语与四类时段问候（Hyvää huomenta! 等）"
+  - "分别用书面标准语（kirjakieli）和口语（puhekieli）介绍姓名并保持全文语体一致"
+  - "准确完成初次见面（Hauska tavata! — Samoin!）与告别（Nähdään! / Näkemiin!）应答"
+  - "在递物、道谢、道歉、祝贺与道晚安场景中选出正确固定搭配"
 exam_points:
-- tier: must
-  title: 七种招呼语与四种时段问候；三种自我介绍句式；Hauska tavata – Samoin
-  detail: 七种招呼语与四种时段问候；三种自我介绍句式；Hauska tavata – Samoin；五种告别语的区别；“反应选择”五组固定搭配（Tässä kukka → Kiitos，Nähdään → Näkemiin，Hyvää yötä → Nuku hyvin）。
-- tier: warn
-  title: 易错 1
-  detail: partitive 漏写：hyvä huomenta、hyvä päivää 都是错的，必须是 hyvää。这是本讲丢分最多的一处。
-- tier: warn
-  title: 易错 2
-  detail: 书面与口语混搭：Minä oon、Mä olen、Minun nimi on（应为 Nimeni on 或 Mun nimi on）都属于混搭。
-- tier: warn
-  title: 易错 3
-  detail: 回应方向搞反：Kiitos 与 Ole hyvä 是一对；Anteeksi 与 Ei se mitään 是一对；Hyvää yötä 与 Nuku hyvin 是一对，不能交叉使用。
-- tier: warn
-  title: 进阶
-  detail: 把整段自我介绍做成“两列对照卡”：左列写书面版，右列写口语版，逐句对齐。考试口试允许口语，但写作必须书面；能自由切换才是真的掌握，而不是背两套互不相干的句子。
+  - tier: "must"
+    title: "时段问候的形容词必须用部分格 hyvää"
+    detail: "早上好、白天好、晚上好、晚安分别写作 `Hyvää huomenta!`、`Hyvää päivää!`、`Hyvää iltaa!`、`Hyvää yötä!`。形容词 `hyvä` 须随名词变部分格 `hyvää`，写成 `*hyvä huomenta` 属于语法错误。"
+  - tier: "must"
+    title: "笔试反应配对五组核心句型"
+    detail: "`Tässä kukka, ole hyvä! → Kiitos!`；`Minä olen Mikko. → Hauska tutustua!`；`Nähdään! → Näkemiin!`（考试多选仅此项为告别语，日常朋友间亦可回 `Nähdään!`）；`Mitä kieltä sinä puhut? → Englantia.`；`Hyvää yötä! → Nuku hyvin!`"
+  - tier: "must"
+    title: "书面语（kirjakieli）与口语（puhekieli）不可在同一句混搭"
+    detail: "书面用 `minä olen / nimeni on / sinä olet`，口语用 `mä olen / mä oon / mun nimi on / sä oot`。写作业与笔试默认书面语，`*Minä oon Anna` 或 `*Mä olen nimeni` 均属语体混搭。"
+  - tier: "warn"
+    title: "芬兰语疑问句不颠倒主谓语序"
+    detail: "疑问词放句首，后面保持“主语 + 动词”常规语序：`Kuka sinä olet?`（正确）而非 `*Kuka olet sinä?`。该语序原则贯穿全课所有特殊疑问句。"
+  - tier: "warn"
+    title: "区分 Nähdään!、Näkemiin! 与 Hyvästi!"
+    detail: "`Hei hei!` / `Moi moi!` 通用告别；`Nähdään!` 表示“回头见”；`Näkemiin!` 较正式礼貌；`Hyvästi!` 仅用于长期分离或文学语境的“永别”，日常切勿误用。"
 practice:
-- id: q1
-  prompt: 填空：`______ huomenta!`（早上好）与 `______ yötä!`（晚安）中缺的是同一个词，写出它并说明为什么用这个格。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: '`Hyvää`。问候语的形容词必须用 partitive，因为整句是“祝你拥有好的早晨”这类祝愿结构；`hyvä` 是 nominative，不能直接修饰 partitive 的 `huomenta`。'
-- id: q2
-  prompt: 把 `Minä olen Liisa. Nimeni on Liisa.` 改写成口语版（两句都要改）。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: '`Mä oon Liisa. Mun nimi on Liisa.`。改写点：`Minä`→`Mä`、`olen`→`oon`、`Nimeni`→`mun nimi`。'
-- id: q3
-  prompt: 选择正确反应：`Anteeksi, että olen myöhässä.` → A) `Ei se mitään!` B) `Samoin!` C) `Ole hyvä!`
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: A。对方在道歉（“抱歉我迟到了”），正确反应是“没关系”。`Samoin` 回应祝愿，`Ole hyvä` 是递东西或回应道谢。
-- id: q4
-  prompt: 翻译成芬兰语（书面）：“你好！我叫 Wang Zishuo。很高兴见到你。”
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: '`Hei! Minä olen Wang Zishuo. Hauska tavata!`。注意姓在前还是名在前不影响语法；`Hauska tavata` 不需要主语。'
-- id: q5
-  prompt: 改错：`Hyvä päivää! Minä oon Wang.`（两处错误，说明理由）
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: 两处：`Hyvä päivää` → `Hyvää päivää`（partitive）；`oon` 是口语，与前面的书面 `Hyvää päivää` 混搭，应统一为 `olen`。
+  - id: "q1"
+    prompt: "填空并解释格位变化：`______ huomenta!`（早上好）与 `______ yötä!`（晚安）空白处应填什么词？为什么不能填 `hyvä`？"
+    hint: "时段问候省略了“祝你拥有……”的动词，保留了部分格（partitiivi）作祝愿结构。"
+    answer: "均填 `Hyvää`。`hyvää` 是形容词 `hyvä` 的部分格（partitiivi），与后面同样处于部分格的 `huomenta` / `yötä` 保持格一致，整句字面为“（祝你有）美好的早晨/夜晚”。"
+  - id: "q2"
+    prompt: "将书面自我介绍 `Minä olen Liisa. Nimeni on Liisa.` 改写为日常口语版（`puhekieli`），并说明修改的三处对应关系。"
+    hint: "口语中 `minä → mä`、`olen → oon`，名词上的所有格后缀 `-ni` 替换为前置口语属格代词 `mun`。"
+    answer: "改写为 `Mä oon Liisa. Mun nimi on Liisa.`（第一句也常见 `Mä olen Liisa.` 或省去主语 `Oon Liisa.`）。三处变化：`Minä → Mä`、`olen → oon`、`Nimeni → Mun nimi`。"
+  - id: "q3"
+    prompt: "情景反应选择：`Anteeksi, että olen myöhässä.`（抱歉我迟到了。）应如何回应？\nA) `Ei se mitään!`  B) `Samoin!`  C) `Ole hyvä!`"
+    hint: "区分道歉回应、祝愿回应与递物/致谢回应三组不同功能。"
+    answer: "选 **A) `Ei se mitään!`**（没关系）。`Samoin!` 用于回应 `Hauska tavata!` 或 `Mukavaa päivää!` 等祝愿；`Ole hyvä!` 用于递东西或回应 `Kiitos!`。"
+  - id: "q4"
+    prompt: "用标准书面语（`kirjakieli`）写出两段话：(1) 打招呼、自我介绍“我叫 Matti”、说“很高兴认识你”；(2) 礼貌告别。"
+    hint: "书面语保持 `Minä olen ...` 或 `Nimeni on ...`，初次见面用 `Hauska tavata!`，正式告别用 `Näkemiin!`。"
+    answer: "(1) `Hei! Minä olen Matti. Hauska tavata!`（或 `Nimeni on Matti.`，对方回应 `Samoin!`）。(2) `Näkemiin!`（若确定还会再见，朋友之间可用 `Nähdään!` 或 `Hei hei!`）。"
+  - id: "q5"
+    prompt: "找出并改正句子中的两处错误：`*Hyvä päivää! Minä oon Anna.`"
+    hint: "检查时段问候形容词的格位，以及主语代词与动词是否属于同一语体。"
+    answer: "改正为 `Hyvää päivää! Minä olen Anna.`。错误一：`Hyvä` 未随 `päivää` 变为部分格 `Hyvää`；错误二：书面主语 `Minä` 与口语动词 `oon` 混搭，书面语应统一为 `olen`。"
 glossary:
-- en: tervehdys
-  zh: 问候
-  note: A greeting. Hei! Moi! Terve!
-- en: hei
-  zh: 嗨／你好
-  note: The most neutral greeting; doubled hei hei = goodbye.
-- en: moi
-  zh: 你好
-  note: Very common everyday greeting. Moi moi! = bye.
-- en: Minä olen …
-  zh: 我是……
-  note: Standard way to introduce yourself. Minä olen Anna.
-- en: Nimeni on …
-  zh: 我的名字是……
-  note: nimi + possessive suffix -ni.
-- en: Kuka sinä olet?
-  zh: 你是谁？
-  note: Question word first, no inversion.
-- en: Hauska tavata!
-  zh: 很高兴见到你
-  note: 'Reply: Samoin! (likewise).'
-- en: Samoin
-  zh: 同样／我也是
-  note: Standard reply to good wishes or to Hauska tavata.
-- en: Näkemiin!
-  zh: 再见（正式）
-  note: Polite goodbye, neutral in tone.
-- en: Nähdään!
-  zh: 回头见
-  note: Implies you will meet again; informal.
-- en: Hyvää huomenta!
-  zh: 早上好
-  note: Partitive hyvää + huomenta.
-- en: Hyvää yötä!
-  zh: 晚安
-  note: 'Reply: Nuku hyvin!'
-- en: Ole hyvä!
-  zh: 给你／不客气
-  note: Used when handing something over and as a reply to thanks.
-- en: Kiitos!
-  zh: 谢谢
-  note: The single most appreciated polite word in Finnish.
-- en: Anteeksi!
-  zh: 对不起／打扰一下
-  note: Used both to apologise and to attract attention.
-- en: Ei se mitään!
-  zh: 没关系
-  note: Reply to an apology.
-- en: Onneksi olkoon!
-  zh: 祝贺你
-  note: Fuller form of Onnea!
-- en: kirjakieli
-  zh: 书面标准语
-  note: Standard written Finnish taught in exams.
-- en: puhekieli
-  zh: 口语
-  note: 'Spoken Finnish: mä, sä, oon, mun.'
-- en: hyvästi
-  zh: 永别
-  note: Farewell, used for long separations.
+  - en: "tervehdys"
+    zh: "问候"
+    note: "名词，如 Hei! Moi! Terve! 均为常用问候语"
+  - en: "kirjakieli"
+    zh: "标准书面语"
+    note: "教材、笔试与正式文书使用的规范语体（minä olen, nimeni）"
+  - en: "puhekieli"
+    zh: "日常口语"
+    note: "日常对话高频缩略形式（mä oon, sä oot, mun nimi）"
+  - en: "Hyvää huomenta!"
+    zh: "早上好！"
+    note: "形容词与名词均用部分格；简略可说 Huomenta!"
+  - en: "Hyvää päivää!"
+    zh: "日安！/ 你好！"
+    note: "白天通用礼貌问候，并非仅限下午"
+  - en: "Hyvää iltaa! / Hyvää yötä!"
+    zh: "晚上好！/ 晚安！"
+    note: "晚安常用回应为 Nuku hyvin!（睡个好觉！）"
+  - en: "Minä olen … / Nimeni on …"
+    zh: "我是…… / 我的名字是……"
+    note: "书面自我介绍；口语用 Mä oon … / Mun nimi on …"
+  - en: "Kuka sinä olet?"
+    zh: "你是谁？"
+    note: "疑问词在句首，主谓不倒装；口语 Kuka sä olet?"
+  - en: "Hauska tavata! / Hauska tutustua!"
+    zh: "很高兴见到你！/ 很高兴认识你！"
+    note: "标准回应 Samoin!（我也是/彼此）"
+  - en: "Nähdään! / Näkemiin!"
+    zh: "回头见！/ 再见！"
+    note: "Nähdään 偏熟人还会再见；Näkemiin 较正式中性"
+  - en: "Hyvästi!"
+    zh: "永别！"
+    note: "用于长期或永久分离，日常告别不用"
+  - en: "Ole hyvä!"
+    zh: "请 / 给你 / 不客气"
+    note: "递物时说，也可用于回应 Kiitos!"
+  - en: "Anteeksi! / Ei se mitään!"
+    zh: "对不起（打扰一下） / 没关系"
+    note: "轻量道歉口语也可用 Sori!；较重用 Olen pahoillani."
+  - en: "Onnea! / Onneksi olkoon!"
+    zh: "祝贺！/ 恭喜你！"
+    note: "用于生日、毕业或考试通过等喜事"
 sources:
-- file: 02_Tunti 1/1_Tervehtiminen, oma nimi ja muu.pdf
-  pages: p2
-  note: 七种招呼语 hei / heippa / moi / moikka / terve / tere / tervehdys
-- file: 02_Tunti 1/1_Tervehtiminen, oma nimi ja muu.pdf
-  pages: p3–p4
-  note: 自我介绍：书面 Minä olen / Nimeni on / Olen；口语 Mä olen / Mun nimi on / Oon
-- file: 02_Tunti 1/1_Tervehtiminen, oma nimi ja muu.pdf
-  pages: p5
-  note: Hauska tavata – Samoin
-- file: 02_Tunti 1/1_Tervehtiminen, oma nimi ja muu.pdf
-  pages: p6
-  note: 告别：hei hei / moikka / nähdään / näkemiin / hyvästi
-- file: 02_Tunti 1/2_Mitä sanot, tervehdykset.pdf
-  pages: 全篇
-  note: 情景图片题：按场景选恰当反应（图片本身未抽取，按课件标题与课后词汇表还原场景）
-- file: 02_Tunti 1/3_KOTITEHTÄVÄ 1（Sanasto, Tervehdykset-korjattu.docx）
-  pages: 全篇
-  note: 17 条问候与礼貌用语词汇表，含时段问候、道歉、祝贺、用餐
-- file: （跳过）
-  pages: —
-  note: 01_Info 课程结构页与“如何完成课程”页属于教务信息，无语言点，不进入讲义
-- file: （拓展）
-  pages: —
-  note: 1.1 的语体对照表在课件里是分散例句，此处整理成一张对照表；1.7 的称呼文化取自 14_Finnish culture 第 2–3 页，提前在此点出以便理解“为什么可以叫老师名字”
+  - file: "02_Tunti 1\\1_Tervehtiminen, oma nimi ja muu.pdf"
+    pages: "p1–p6"
+    note: "七种招呼语、书面与口语自我介绍对照、Hauska tavata 及五类告别语"
+  - file: "02_Tunti 1\\2_Mitä sanot, tervehdykset.pdf"
+    pages: "全文"
+    note: "情景问候与礼貌反应配对练习"
+  - file: "02_Tunti 1\\3_KOTITEHTÄVÄ 1\\intro\\Sanasto, Tervehdykset-korjattu.docx"
+    pages: "全文"
+    note: "17 条核心问候、道歉、祝贺与用餐礼貌词汇表"
+  - file: "14_Finnish culture_Suomen kulttuuri\\1_Finnish Culture1.pdf"
+    pages: "p2–p3"
+    note: "芬兰直呼名字文化、头衔使用习惯与守时礼貌准则"
+  - file: "15_Kokeet_Exams\\3_Finnish 1_2024.docx"
+    pages: "第 2 部分"
+    note: "笔试 MITÄ SINÄ SANOT? 反应选择五道真题"
 ---
 
-### 1.1 两套语体：kirjakieli 与 puhekieli
+## 1. 书面语（Kirjakieli）与口语（Puhekieli）的社交启动对照
 
-芬兰语的口语（puhekieli, spoken Finnish）与书面标准语（kirjakieli, standard Finnish）差别明显，而且差别正好落在最高频的词上：人称代词、`olla`（to be）的变形、以及所有格。课件第 3 页和第 4 页把同一批句子并列给出两套版本，这不是对错关系，而是语体选择关系。
+芬兰语最显著的入门特征在于**标准书面语（`kirjakieli`）**与**日常口语（`puhekieli`）**在最高频的人称代词、系动词 `olla`（是）以及所有格表达上明显分化。两种语体并非对错关系，而是交际场合的选择：笔试与正式写作必须使用书面语，校园日常对话和听力材料则大量使用口语。
 
-| 书面 kirjakieli | 口语 puhekieli | 中文 |
-| --- | --- | --- |
-| minä | mä | 我 |
-| sinä | sä | 你 |
-| hän | se | 他/她（口语直接用 se） |
-| me | me | 我们 |
-| te | te | 你们 |
-| he | ne | 他们 |
-| olen | oon | 我是 |
-| olet | oot | 你是 |
-| minun | mun | 我的 |
-| sinun | sun | 你的 |
-| nimeni | mun nimi | 我的名字 |
+| 语法项目 | 标准书面语（`kirjakieli`） | 日常口语（`puhekieli`） | 中文含义与说明 |
+|---|---|---|---|
+| **第一人称单数** | `minä` | `mä` | 我 |
+| **第二人称单数** | `sinä` | `sä` | 你 |
+| **第三人称单数** | `hän` | `se` | 他 / 她（口语常以 `se` 指代人，不带贬义） |
+| **复数人称代词** | `me / te / he` | `me / te / ne` | 我们 / 你们 / 他们 |
+| **动词 `olla`（我/你）** | `olen / olet` | `oon / oot` | 我是 / 你是（口语也常见 `mä olen`） |
+| **所有格代词** | `minun / sinun` | `mun / sun` | 我的 / 你的 |
+| **“我的名字”** | `nimeni` | `mun nimi` | 书面语将后缀 `-ni` 缀在名词词尾；口语用属格代词 `mun` + 原形 |
 
-注意最后一行：书面语把所有格后缀缀在名词上（`nimi` → `nimeni`），口语则用属格代词 `mun` + 名词基本形式 `nimi`，后缀消失。这正是第 10 讲 **genetiivi**（属格）与所有格后缀的伏笔：先在这里见一次“两套说法”，第 10 讲再解释后缀从哪来。
+> **语体一致性铁律**：同一句话或同一段自我介绍必须“选定一套用到底”。`*Minä oon Anna.`（书面主语 + 口语动词）或 `*Mä olen nimeni` 均属于典型的语体混搭，书面测验中会直接判错。
 
-英文表述：Finnish has a marked difference between standard written Finnish and colloquial spoken Finnish; the difference concentrates on personal pronouns, the verb *olla*, and possessive marking.
+<figure class="diagram">
+<svg viewBox="0 0 640 220" width="640" height="220" role="img" aria-label="芬兰语初次见面语体选择与对话流程示意图">
+  <rect x="8" y="8" width="624" height="204" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+  <rect x="22" y="24" width="156" height="58" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="100" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent)">1. 开场招呼</text>
+  <text x="100" y="68" text-anchor="middle" font-size="11" fill="var(--ink)">Hei! / Moi! / Huomenta!</text>
+  <line x1="178" y1="53" x2="198" y2="53" stroke="var(--line-strong)" stroke-width="1.8"/>
+  <rect x="200" y="20" width="222" height="68" rx="6" fill="var(--surface-alt)" stroke="var(--line)" stroke-width="1.5"/>
+  <text x="311" y="41" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">2. 语体锁定 · 报姓名</text>
+  <text x="311" y="59" text-anchor="middle" font-size="11" fill="var(--accent)">书面：Minä olen / Nimeni on …</text>
+  <text x="311" y="76" text-anchor="middle" font-size="11" fill="var(--warn)">口语：Mä oon / Mun nimi on …</text>
+  <line x1="422" y1="53" x2="442" y2="53" stroke="var(--line-strong)" stroke-width="1.8"/>
+  <rect x="444" y="24" width="174" height="58" rx="6" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.5"/>
+  <text x="531" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--warn)">3. 初识互礼</text>
+  <text x="531" y="68" text-anchor="middle" font-size="11" fill="var(--ink)">Hauska tavata! — Samoin!</text>
+  <rect x="24" y="114" width="592" height="80" rx="6" fill="var(--surface-alt)" stroke="var(--line)" stroke-width="1.2"/>
+  <text x="320" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">4. 告别分流（切勿混用）</text>
+  <text x="128" y="164" text-anchor="middle" font-size="12" font-weight="600" fill="var(--accent)">朋友 / 同窗：Moi moi! / Hei hei!</text>
+  <text x="330" y="164" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">近期再会：Nähdään!</text>
+  <text x="514" y="164" text-anchor="middle" font-size="12" font-weight="600" fill="var(--warn)">正式：Näkemiin!</text>
+  <text x="320" y="184" text-anchor="middle" font-size="11" fill="var(--muted)">注：Hyvästi! 意为“永别 / 长别”，日常校园告别不使用</text>
+</svg>
+<figcaption>图 1：芬兰语问候开场、双语体自我介绍锁定与告别层级路径</figcaption>
+</figure>
 
-> **不要混搭**：一句书面、一句口语最刺耳，例如Minä oon Anna与Mä olen Anna都属于“半对半错”。选一套用到底：写作、笔试默认书面；跟同学聊天可以全口语。听力材料里两种都会出现，所以两种都要能听懂。
+## 2. 招呼语与时段问候：为什么必须用 hyvää
 
-口语里 `hän` 常被 `se` 取代（`Se on Anna` = 她叫 Anna）。这不是不敬，而是口语常态；但书面语里用 `se` 指人会显得随便，写作时仍用 `hän`。
+### 2.1 日常招呼语的语体谱系
 
-### 1.2 打招呼：hei 家族的六个说法
+日常打招呼并非按语法选词，而是依据关系远近与正式程度排成一条连续谱：
 
-课件第 2 页给出七个招呼语，它们按“随意程度”排成一条线。选择依据不是语法，而是场合与关系远近。
+| 表达 | 中文 | 使用场合与语气 |
+|---|---|---|
+| `Hei!` / `Moi!` | 嗨！/ 你好！ | 最通用、最保险；校园对同学和直呼名字的老师均可使用 |
+| `Heippa!` / `Moikka!` | 嗨！ | 轻松随意，多用于熟人、朋友或年轻人之间 |
+| `Terve!` | 你好！ | 中性标准，略显稳重老派，熟人见面常用 |
+| `Tere!` | 你好！ | 借自爱沙尼亚语的轻松口语变体，仅用于非正式场合 |
+| `Tervehdys!` | 您好 / 致意 | 偏书面、幽默或邮件开头的正式问候 |
 
-| 表达 | 中文 | 使用场合 |
-| --- | --- | --- |
-| Hei! | 嗨／你好 | 中性，几乎任何场合 |
-| Heippa! | 嗨 | 轻松，朋友或熟人 |
-| Moi! | 你好 | 中性偏随意，芬兰最常用 |
-| Moikka! | 嗨 | 更随意，年轻人常用 |
-| Terve! | 你好 | 中性，略“老派”但仍是标准说法 |
-| Tere! | 你好 | 口语/方言化，来自 terve |
-| Tervehdys! | 致敬／您好 | 正式书面，邮件开头 |
+其中 `Hei` 与 `Moi` 具有“单说招呼、叠说告别”的功能：见面说 **`Hei!`** / **`Moi!`**，离开时说 **`Hei hei!`** / **`Moi moi!`**。
 
-`hei` 一个词身兼两职：见面说 `Hei!`，离开说 `Hei hei!`。判断依据是重复与语调：单说一次是招呼，说两次是告别。`moi` 同理（`Moi` / `Moi moi`）。
+### 2.2 按时段问候与部分格规则
 
-> **最保险的选择**：芬兰人日常最稳妥的是Moi!（见面）与Moi moi!（告别）。不确定语体时用它不会失礼；课堂里对老师用Hei或Moi都可以，因为芬兰人直呼名字、不用头衔（见 1.7）。
+| 完整写法 | 简略口语 | 中文 | 适用时段与回应 |
+|---|---|---|---|
+| `Hyvää huomenta!` | `Huomenta!` | 早上好 | 清晨至上午（约 10 点前） |
+| `Hyvää päivää!` | `Päivää!` | 日安 / 您好 | 白天通用（正式场合、商店、办公室内最常用，并非仅指下午） |
+| `Hyvää iltaa!` | `Iltaa!` | 晚上好 | 傍晚及夜间见面 |
+| `Hyvää yötä!` | `Yötä!` | 晚安 | 睡前告别；固定回应为 **`Nuku hyvin!`**（睡个好觉！） |
 
-### 1.3 按时段问候：为什么是 hyvää 而不是 hyvä
+四个时段问候中，`hyvää`（好的）和 `huomenta / päivää / iltaa / yötä` **全部处于部分格（`partitiivi`）**。因为省略了“祝你拥有……”的动作，留下表达祝愿量的部分格。绝对不能将主格 `hyvä` 直接放在部分格名词前写成 `*hyvä huomenta`。
 
-| 表达 | 中文 | 使用时段 |
-| --- | --- | --- |
-| Hyvää huomenta! / Huomenta! | 早上好 | 清晨到上午 |
-| Hyvää päivää! / Päivää! | 日安／你好 | 白天，正式场合常用 |
-| Hyvää iltaa! / Iltaa! | 晚上好 | 傍晚之后 |
-| Hyvää yötä! / Yötä! | 晚安 | 睡前告别 |
+<details class="deep-dive" markdown="1">
+<summary>深水推导：为什么祝愿语用部分格 hyvää，以及 Nimeni 与 Minun nimeni 的语体分工</summary>
 
-四种问候都用 `hyvää`，它是 `hyvä`（good）的 **partitiivi**（部分格）。字面意思是“（祝你拥有）好的早晨”，partitive 在这里承载“一部分／某种好的东西”的祝愿含义。省略 `hyvää` 后剩下 `Huomenta!`，形式仍然是 partitive，只是把祝愿词省掉了。
+1. **祝愿结构与部分格**：芬兰语在表达祝愿时，隐含动词 `Toivotan (sinulle) ...`（我祝愿你拥有……），期望对方得到的是“一段美好的时光（不可穷尽的量）”，因此修饰语 `hyvä` 必须与核心名词一起变为部分格 `hyvää huomenta`、`hyvää ruokahalua`（祝好胃口）。即使在口语中省掉 `hyvää` 只说 `Huomenta!`，名词本身的部分格词尾 `-ta` 依然保留。
+2. **自我介绍的三种所有格形式**：
+   - `Nimeni on Anna.`：标准书面语。后缀 `-ni` 已标明“我的”，可省略前面的 `minun`。
+   - `Minun nimeni on Anna.`：在正式书面或强调“我的（名字）”时同样完全合法，将在属格专题中展开双标规则。
+   - `Mun nimi on Anna.`（口语）与 `Minun nimi on Anna.`（中性书面/半口语）：用属格代词取代名词后缀 `-ni`，日常最自然。
 
-英文表述：The greeting adjective appears in the partitive case (*hyvää*), literally “good morning (to you)”. The shortened forms *Huomenta / Päivää / Iltaa / Yötä* keep the partitive ending but drop the adjective.
+</details>
 
-> **别写成 hyvä huomenta**：形容词必须跟着名词一起变格：hyvä+huomen→hyvää huomenta。同理hyvää päivää、hyvää iltaa、hyvää yötä。写成hyvä huomenta是把两个不同格的词硬拼在一起。
+## 3. 自我介绍、提问语序与告别层级
 
-两对固定搭配要记住：`Hyvää yötä!` 的回应是 `Nuku hyvin!`（睡个好觉）；`Hyvää ruokahalua!`（祝好胃口）的回应是 `Kiitos, samoin!`。这两对都出现在笔试的“反应选择”题里。
+### 3.1 自我介绍与疑问句不倒装原则
 
-### 1.4 自我介绍：三种书面句式与一条语序规则
+| 交际功能 | 标准书面语（`kirjakieli`） | 日常口语（`puhekieli`） | 语法要点 |
+|---|---|---|---|
+| **询问姓名/身份** | `Kuka sinä olet?` | `Kuka sä olet?` / `Kuka sä oot?` | 疑问词 `Kuka` 在句首，**主语 + 动词不倒装** |
+| **自报姓名（主语+是）** | `Minä olen Anna.` / `Olen Anna.` | `Mä olen Anna.` / `Mä oon Anna.` / `Oon Anna.` | 动词尾 `-n` 已标明第一人称，因此书面与口语均可省略主语代词 |
+| **自报姓名（我的名字）** | `Nimeni on Anna.` | `Mun nimi on Anna.` | 书面用 `-ni` 后缀；口语用 `mun` + 原形 `nimi` |
+| **初次见面** | `Hauska tavata!` / `Hauska tutustua!` | `Hauska tavata!` | 回应一律可用 **`Samoin!`**（我也是 / 彼此） |
 
-| 句式 | 语体 | 结构说明 |
-| --- | --- | --- |
-| Minä olen Anna. | 书面/中性 | 主语 + olla + 名字 |
-| Nimeni on Anna. | 书面 | nimi + 后缀 -ni（我的） |
-| Olen Anna. | 中性 | 省略主语，-n 已表明第一人称 |
-| Mä olen Anna. | 口语 | mä + olen |
-| Mä oon Anna. | 口语 | oon 是 olen 的口语形 |
-| Mun nimi on Anna. | 口语 | mun（属格）+ nimi 基本形式 |
+> **必考语序红线**：芬兰语特殊疑问句不进行主谓倒装。`Kuka sinä olet?` 正确，`*Kuka olet sinä?` 不自然。同理，第三人称问“他是谁？”为 `Kuka hän on?`，不可写成 `*Kuka on hän?`。
 
-问句是 `Kuka sinä olet?`（书面）或 `Kuka sä olet?`（口语）。注意 `olla` 的第二人称单数是 `olet`，结尾 `-t`；第三人称单数 `on` 没有任何后缀。
+### 3.2 五级告别语的精准区分
 
-英文表述：The question word comes first and the rest of the word order stays unchanged — *Kuka sinä olet?* not *Kuka olet sinä?* Finnish does not invert the subject and verb in questions.
-
-> **必考语序**：芬兰语疑问句不颠倒语序：Kuka sinä olet?正确，Kuka olet sinä?不自然。这条规则从本讲的Kuka sinä olet?一直用到第 5 讲的Mistä sinä olet kotoisin?、第 9 讲的Onko sinulla lapsia?和第 12 讲的口试。
-
-三种书面句式可以互相改写，但要注意：`Nimeni on Anna` 里的 `-ni` 已经是“我的”，所以不能再加 `minun`；写成 `Minun nimeni on Anna` 属于“双重标记”，口语里可以听到，标准书面语里通常只保留一种。
-
-### 1.5 初次见面与告别
-
-初次见面用 `Hauska tavata!`（Nice to meet you），回应 `Samoin!`（Likewise）。笔试选项里还出现 `Hauska tutustua!`，它与 `Hauska tavata!` 意思接近：`tavata` 强调“见到”，`tutustua` 强调“认识／结识”，两者都能用于第一次见面。
-
-| 告别表达 | 中文 | 使用场合 |
-| --- | --- | --- |
-| Hei hei! | 再见 | 通用 |
-| Moi moi! | 再见 | 通用，偏随意 |
-| Heippa! | 拜拜 | 随意 |
-| Moikka! | 拜拜 | 随意 |
-| Nähdään! | 回头见 | 朋友之间，暗示还会再见 |
-| Näkemiin! | 再见 | 礼貌、正式，或不确定再见 |
-| Hyvästi! | 永别了 | 长期分离，带文学色彩 |
-
-> **Nähdään 与 Näkemiin 不能互换**：Nähdään字面是“会被看见”，暗示不久再见面；Näkemiin是中性礼貌的告别，用于正式场合或不知何时再见。笔试第 3 题Nähdään!的选项只有 A) Hyvää huomenta! / B) Ole hyvä! / C) Näkemiin!，因此唯一符合告别语境的答案是 C) Näkemiin!；在日常朋友对话中，听到 Nähdään! 时通常用同级告别 Nähdään! 或 Hei hei! 回应更自然。
-
-`Näkemiin` 内部是“看见”的 illative 结构，字面“直到再看见”。不必背这个变格，只要记住它比 `Nähdään` 正式、比 `Hyvästi` 温和。
-
-### 1.6 礼貌用语：六组高频固定搭配
-
-| 芬兰语 | 中文 | 用法 |
-| --- | --- | --- |
-| Ole hyvä! | 给你／请／不客气 | 递东西；也可回应 kiitos |
-| Kiitos! | 谢谢 | 任何场合 |
-| Anteeksi! | 对不起／打扰一下 | 引起注意或道歉 |
-| Sori! | 抱歉 | 口语，轻量道歉 |
-| Anteeksi, että olen myöhässä. | 抱歉我迟到了 | 完整句，含 että 从句 |
-| Olen pahoillani. | 我很抱歉 | 较重的道歉 |
-| Ei se mitään! | 没关系 | 回应道歉 |
-| Onnea! | 恭喜 | 生日、考试通过 |
-| Onneksi olkoon! | 祝贺你 | 更完整的祝贺 |
-| Hyvää ruokahalua! | 祝好胃口 | 开饭前 |
-| Nuku hyvin! | 睡个好觉 | 回应 hyvää yötä |
-
-`Ole hyvä` 是双向的：递东西时说“给你”，别人道谢时也可说“不客气”。它和 `kiitos` 构成最小礼貌循环：`Ole hyvä! – Kiitos! – Ole hyvä!`。
-
-`Anteeksi, että olen myöhässä` 值得单独记：`että` 引导从句，“我迟到了”整句用现在时 `olen`，不用过去时。口语版是 `Anteeksi, että oon myöhässä`。
-
-> **必考反应配对（笔试第一部分）**：Tässä kukka, ole hyvä!→Kiitos!（不是 Ei se mitään）；Minä olen Mikko.→Hauska tutustua!；Nähdään!→Näkemiin!；Mitä kieltä sinä puhut?→Englantia.（不是 englantilainen 或 englannista）；Hyvää yötä!→Nuku hyvin!。
-
-### 1.7 称呼：为什么芬兰人可以直呼老师的名字
-
-芬兰人通常直呼名字（`etunimi`），对老师也一样，邮件写 `Moi Noora!` 完全正常。头衔 `herra`（先生）、`rouva`（夫人）、`neiti`（小姐）很少用，真用时也只跟姓：`herra Virtanen`、`rouva Lahti`。职位名可以跟姓：`professori Mattila`、`opettaja Kukkonen`。
-
-`rakas`、`kulta` 相当于英语 my beloved，绝不用于陌生人；对熟人滥用会显得越界。芬兰语的礼貌靠语气、表情与守时，而不是堆敬语；但 `kiitos` 一定要说，它是被高度重视的表达。
-
-英文表述：Finns address each other by first name, avoid titles, and express politeness through punctuality and tone rather than through honorifics.
-
-### 1.8 本讲错误清单
-
-- 把 `Hei!` 当万能词，告别时只说一次 —— 应为 `Hei hei!`
-- 把 `hyvä` 直接放在时段词前 —— 必须是 partitive `hyvää`
-- 对 `Nähdään!` 机械用正式的 `Näkemiin!` 回应 —— 日常对话中同级回应 `Nähdään!` 或 `Hei hei!` 更自然（注：2024 笔试第 3 题因另两项非告别语而选 C `Näkemiin!`）
-- 在书面作业里写 `mä`、`oon`、`mun` —— 这三种只出现在口语与听力材料
-- 自我介绍漏掉动词：`Minä Anna` ✗，必须写 `Minä olen Anna`
-- 把 `Hauska tavata` 当成问句回答 `Kiitos` —— 正确回应是 `Samoin`
-
-## 典型例题与解析
+| 告别语 | 语气与距离 | 适用场景与常见误区 |
+|---|---|---|
+| `Hei hei!` / `Moi moi!` | 中性友好 | 同学、熟人、店员告别最安全的选择 |
+| `Heippa!` / `Moikka!` | 轻松亲切 | 朋友之间口语告别 |
+| `Nähdään!` | 约定重逢 | 暗示“不久还会再见”（词源为“将被看见”），朋友间也常用 `Nähdään!` 回应 |
+| `Näkemiin!` | 礼貌正式 | 正式场合、服务场所或不确定何时再见时使用 |
+| `Hyvästi!` | 郑重长别 | 带有文学色彩的“永别 / 多年不见”，日常告别切勿误用 |
 
 <div class="worked-example" markdown="1">
-<div class="example-label">例 1 把书面自我介绍改写成口语版</div>
+<div class="example-label">例题 · 书面与口语自我介绍改写及问句语序纠偏</div>
 
-原句：`Minä olen Anna. Nimeni on Anna.`
+**任务**：将下面这段校园初次见面对话，由书面语完整改写为日常口语，并指出哪一处语序容易出错。
 
-**逐词：**`Minä`（我，书面）→ `Mä`；`olen`（我是）→ `oon`；`Nimeni`（我的名字 = nimi + -ni）→ `mun nimi`（属格代词 + 基本形式）。
+- **书面原句**：`— Hyvää huomenta! Kuka sinä olet?` → `— Huomenta! Minä olen Mikko. Nimeni on Mikko. Hauska tavata!` → `— Samoin!`
 
-**结果：**`Mä oon Anna. Mun nimi on Anna.`
+**逐项改写**：
 
-**要点：**改写只动三处——代词、olla、所有格。名词 `Anna` 不变，因为专有名词不加后缀。
+1. 时段问候保持 `Hyvää huomenta!` 或更随意的 `Huomenta! / Moi!`。
+2. 问句 `Kuka sinä olet?` 保持“疑问词 + 主语 + 动词”不倒装，把 `sinä` 换为 `sä`（动词也可缩为 `oot`）→ **`Kuka sä oot?`**（切勿倒装成 `*Kuka oot sä?`）。
+3. `Minä olen Mikko.` → **`Mä oon Mikko.`**；`Nimeni on Mikko.` → **`Mun nimi on Mikko.`**。
+4. 初识客套 `Hauska tavata! — Samoin!` 两种语体通用，无需改动。
 
 </div>
 
+## 4. 高频礼貌配对与芬兰称呼文化
+
+### 4.1 礼貌交际配对与功能表
+
+芬兰语的日常礼貌高度依赖固定短句配对，其中 `Ole hyvä!` 具有双向功能，既是递东西时的“给你 / 请”，也是回应 `Kiitos!` 时的“不客气”：
+
+| 场景触发句 | 中文含义 | 标准回应 | 语法与语用提示 |
+|---|---|---|---|
+| `Tässä kukka, ole hyvä!` | 这束花给你，请拿着！ | `Kiitos!` | 接收物品先说谢谢；回应 `Kiitos!` 可用 `Ole hyvä!` 或 `Ei kestä.` |
+| `Anteeksi!` / `Sori!` | 对不起 / 打扰一下 | `Ei se mitään!` | `Anteeksi` 既可道歉也可在人群中借过/引起注意；`Sori` 为轻量口语 |
+| `Anteeksi, että olen myöhässä.` | 抱歉我迟到了。 | `Ei se mitään!` | `että` 从句描述当前迟到状态，动词仍用现在时 `olen`（口语 `oon`） |
+| `Olen pahoillani.` | 我非常抱歉。 | `Ei se mitään.` | 语气较 `Anteeksi` 更正式沉重 |
+| `Onnea!` / `Onneksi olkoon!` | 恭喜！/ 祝贺你！ | `Kiitos!` | 用于生日、毕业或通过考试 |
+| `Hyvää ruokahalua!` | 祝用餐愉快！ | `Kiitos, samoin!` | 餐前礼貌用语 |
+| `Hyvää yötä!` | 晚安！ | `Nuku hyvin!` | 睡前专属配对，勿回 `Hyvää huomenta!` |
+
+### 4.2 称呼习惯：为什么对老师直呼其名
+
+在芬兰高校与日常社交中，无论对同学还是对教师（`opettaja`），通常**直接称呼名字（`etunimi`）**——写邮件给老师写 `Moi Noora!` 完全自然得体。传统头衔 `herra`（先生）、`rouva`（夫人）、`neiti`（小姐）极少使用，即使在极正式文书中出现也只搭配姓氏（如 `herra Virtanen`），而职业头衔（`professori Mattila`）亦配姓氏。此外，`rakas` / `kulta`（亲爱的/挚爱）仅限极亲密家人或伴侣，绝不可对陌生人或普通熟人使用。
+
 <div class="worked-example" markdown="1">
-<div class="example-label">例 2 分析一段初次见面的对话</div>
+<div class="example-label">例题 · 笔试反应选择题（Mitä sinä sanot?）五题全解</div>
 
-`— Hei! Minä olen Mikko.— Hei! Hauska tavata. Minä olen Liisa.— Samoin!`
+以下五题浓缩了考试“情景反应选择”题型的核心判分点：
 
-**逐句：**第一句 `Hei!` 是招呼，`Minä olen Mikko` 是标准自我介绍。第二句重复招呼 `Hei!`，再加 `Hauska tavata`（很高兴见到你）与自己的介绍。第三句 `Samoin!` 是“我也是／同样”，用来回应对方的 `Hauska tavata`。
-
-**语法点：**`Hauska tavata` 是固定短语，`tavata` 是动词原形（to meet），前面不加主语；整句相当于“（见到你）很高兴”。
+1. `Tässä kukka, ole hyvä!`（递花给对方）→ 选 **`Kiitos!`**（不可选 `Ei se mitään!`，后者只回应道歉）。
+2. `Minä olen Mikko.`（对方做自我介绍）→ 选 **`Hauska tutustua!`**（很高兴认识你；`Nähdään!` 是告别，`Tervetuloa!` 是“欢迎”）。
+3. `Nähdään!`（对方告别说“回头见”）→ 三选项为 `Hyvää huomenta!` / `Ole hyvä!` / `Näkemiin!` 时，选 **`Näkemiin!`**（唯一属于告别语的选项；若日常熟人对话，同级回 `Nähdään!` 或 `Hei hei!` 更自然）。
+4. `Mitä kieltä sinä puhut?`（问说哪种语言）→ 选 **`Englantia.`**（语言须用部分格 `-a`，排除国籍词 `englantilainen` 与来源格 `englannista`）。
+5. `Hyvää yötä!`（道晚安）→ 选 **`Nuku hyvin!`**（祝睡个好觉）。
 
 </div>
 
-<div class="worked-example" markdown="1">
-<div class="example-label">例 3 按场景选问候语</div>
+## 5. 本讲高频失分点与自查清单
 
-场景一：早上八点进教室，见到老师。**选** `Hyvää huomenta!` 或 `Huomenta!`，也可用 `Moi!`。
-
-场景二：晚上十点离开朋友家。**选** `Hyvää yötä!` 或 `Nähdään!`；对方回 `Nuku hyvin!` 或 `Nähdään!`。
-
-场景三：把咖啡递给同事。**选** `Ole hyvä!`；同事回 `Kiitos!`。
-
-**要点：**同一句“你好”在不同时段有不同形式，时段词本身已经包含了时间信息，不需要另外说 `aamulla`（在早上）。
-
-</div>
-
-<div class="worked-example" markdown="1">
-<div class="example-label">例 4 笔试“反应选择”五题全解</div>
-
-**1.** `Tässä kukka, ole hyvä!`（这是花，请拿着）→ **A) Kiitos!**。递东西后应道谢；`Ei se mitään` 是回应道歉的。
-
-**2.** `Minä olen Mikko.`（我是 Mikko）→ **A) Hauska tutustua!**（很高兴认识你）。`Nähdään` 是告别，`Tervetuloa` 是“欢迎”。
-
-**3.** `Nähdään!`（回头见）→ **C) Näkemiin!**（其余两项为早安与请/给你，非告别语；日常口语对话中也可同级回 `Nähdään!`）。
-
-**4.** `Mitä kieltä sinä puhut?`（你说什么语言）→ **A) Englantia.**。语言名要用 partitive（`englantia`）；`englantilainen` 是“英国人”，`englannista` 是“从英国”。
-
-**5.** `Hyvää yötä!`（晚安）→ **A) Nuku hyvin!**（睡个好觉）。
-
-</div>
-
-## 自我介绍五步检查
-
-1. 先定语体：考试写作 → 书面；口试/聊天 → 口语（选定后不换）
-2. 招呼语按时段选：huomenta / päivää / iltaa / yötä，形容词一律 partitive
-3. 报名字三选一：Minä olen X / Nimeni on X / Olen X（口语 Mä oon X / Mun nimi on X）
-4. 加一句 Hauska tavata，等对方回 Samoin
-5. 告别按关系远近选：Nähdään（还会见）/ Näkemiin（礼貌）/ Hyvästi（长期）
-
-### 礼貌用语配对记忆法
-
-- 递东西说 Ole hyvä，接东西说 Kiitos
-- 道歉说 Anteeksi，回应说 Ei se mitään
-- 睡前说 Hyvää yötä，回应说 Nuku hyvin
-- 祝贺说 Onnea / Onneksi olkoon，回礼说 Kiitos, samoin
+1. **漏掉 `hyvää` 的长元音**：将 `Hyvää huomenta!`、`Hyvää päivää!` 错写成 `*Hyvä huomenta!`。记住口诀：**“祝愿早午晚安，形容词尾巴一定双写 `ää`”**。
+2. **单双 `Hei` / `Moi` 混淆**：见面说一遍 `Hei!` / `Moi!`，告别时说两遍 `Hei hei!` / `Moi moi!`（或 `Moikka!` / `Nähdään!`）。
+3. **自我介绍漏掉系动词 `olla`**：受中文影响写成 `*Minä Anna.`，芬兰语必须带动词：**`Minä olen Anna.`** 或 **`Olen Anna.`**。
+4. **把 `Hauska tavata!` 当成致谢回答 `Kiitos!`**：初次见面的礼貌回应是 **`Samoin!`**（我也是），而非 `Kiitos!`。
+5. **交稿前五步自查**：确认语体统一（书面不混 `mä/oon/mun`）→ 检查 `hyvää` 双写 `ää` → 检查 `Kuka sinä olet?` 不倒装 → 核对五组礼貌固定回应 → 确认告别不用 `Hyvästi!`。

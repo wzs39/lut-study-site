@@ -1,324 +1,222 @@
 ---
 id: 30332/ai-generated-content
-course_id: '30332'
+course_id: "30332"
 slug: ai-generated-content
 chapter: 第 3 章 AI 生成内容与使用规范
 order: 5
 archetype: stem
-quality: migrated
+quality: handcrafted
 title: 第 5 讲 · 各类 AI 生成内容（音乐、图像、视频）
 subtitle: 'Content Produced by Various AIs: Music, Images and Video'
-tldr: 第 2–4 讲用的都是“学校批准的工具”
+tldr: 掌握 AI 内容发布的七条责任红线、M365 Copilot 的音乐插件限制与五要素出图技巧，以及视频算力成本模型。
 prerequisites:
-- 已掌握「学习工具与 AI」前面章节核心内容
+  - 已熟悉 M365 Copilot 网页版基本对话界面与数据隐私边界
+  - 理解个人学术输出须由本人承担审核责任的基本原则
 outcomes:
-- 列出使用 AI 生成内容时必须遵守的七条责任规则
-- 写出包含主体、风格、光线、背景、画幅五要素的图像提示词
-- 解释为什么视频生成比图像与音乐更贵、更慢
-- 判断某个工具是否允许商用或公开发布，并知道存疑时怎么做
+  - 逐条运用 AI 内容发布七大责任规则，准确规避版权近似、风格过度模仿与真实人物肖像侵权风险
+  - 阐明 LUT 版 M365 Copilot 不支持插件从而无法生成音乐的技术限制，并选用 Suno/Udio/Stable Audio 等替代方案
+  - 构建包含“主体、风格、光线、背景、画幅”五要素及否定约束的图像提示词，完成四维失真质检
+  - 从帧率（30 fps）、运动一致性、插帧放大与云端 GPU 计费角度量化解释视频生成高成本原因，制定分镜省额策略
 exam_points:
-- tier: must
-  title: “你对自己发布的内容负责”；七条责任规则；Copilot 能生成图像但不能生成音乐（不支持
-  detail: “你对自己发布的内容负责”；七条责任规则；Copilot 能生成图像但不能生成音乐（不支持插件）；图像提示五要素；视频难的三条原因；Runway 25 秒、Luma 8 段草稿、Pika 带水印。
-- tier: warn
-  title: 易错 1
-  detail: 以为 LUT Copilot 什么都能生成。它可以做图像，不能做音乐（无插件），也不在 Word/Excel 内。
-- tier: warn
-  title: 易错 2
-  detail: 直接模仿在世艺术家的风格。课件明确要求避免过度模仿他人风格。
-- tier: warn
-  title: 易错 3
-  detail: 把 AI 图当真实照片发布。课件禁止暗示 AI 内容是真实纪实证据。
-- tier: warn
-  title: 进阶
-  detail: 能用“帧数 × 候选数 × 分辨率”估算一次视频生成的算力成本，并据此选择方案。
+  - tier: must
+    title: 发布者第一责任原则与七条 AI 内容合规底线
+    detail: 核心铁律：**Remember that you are responsible for the content you publish!** 七条规则涵盖版权潜在雷同、透明不冒充原作、**避免过度模仿他人风格**、**真实人物肖像须获同意（consent）**、核查工具商用/公开发布许可、存疑时注明制作方式、严禁冒充或伪造纪实证据。
+  - tier: must
+    title: M365 Copilot 跨模态能力边界：可出图、不可做音乐
+    detail: LUT 官方提供的 M365 Copilot **支持在新建聊天中生成并下载图像**，但由于其**不支持插件（plugins）**，因此**不能直接创作音乐**，音乐生成须转向 Suno AI、Udio 或 Stable Audio 等专门工具。
+  - tier: must
+    title: AI 图像提示五要素结构与否定约束技巧
+    detail: 高质量图像提示词应明确写入五项要素：**Subject（主体）、Style（风格）、Lighting（光线）、Background（背景）、Orientation（画幅方向：portrait/landscape/square）**，并辅以“不要文字/人物”等排除条件减少失真返工。
+  - tier: must
+    title: AI 视频生成的三大高门槛成因与免费档额度边界
+    detail: 视频难且贵的三大原因：每秒需连续生成多帧（如 30 fps）并计算**运动一致性、插帧（interpolation）与放大（upscaling）**；云端按 **GPU 时间、内存与存储**计费极快耗尽额度；免费档限制严苛（如 Runway 仅测试 25 秒、Luma 草稿模式 8 段、Pika 带水印且限额）。
+  - tier: warn
+    title: 混淆“AI 平台合规声明”与“课程学术 AI 声明”或伪造真人肖像
+    detail: 视频平台上的“含 AI 生成内容”标签仅面向公众防误导，不能替代课程作业要求的 **Declaration of AI usage**；此外未经本人书面同意生成真实师友可识别头像并发布，直接触犯隐私与人格权红线。
 practice:
-- id: q1
-  prompt: 列出使用 AI 生成内容的七条责任规则，并指出哪两条与“公开发布”最相关。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: 七条见正文；与公开发布最相关的是“确认工具允许发布生成内容（有些限制商业或公开使用）”与“存疑时注明 AI 工具并说明制作方式”。
-- id: q2
-  prompt: 为一个“课程项目封面图”写提示词，必须包含主体、风格、光线、背景、画幅五要素。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: 示例：“A square illustration of a laptop and a stack of books on a desk, flat vector style, soft daylight from the left, plain light-grey background, square orientation, no text.”
-- id: q3
-  prompt: 解释为什么 10 秒 AI 视频比 10 张 AI 图像贵得多（至少三点）。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: ①帧数：30 fps × 10 s = 300 帧，需保证运动一致性与插帧；②算力与云计费：GPU 时间、内存、存储；③免费档限制：短片额度或水印；④重试成本：每次候选都要重新生成。
-- id: q4
-  prompt: LUT 的 M365 Copilot 能生成音乐吗？为什么？替代方案是什么？
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: 不能。M365 Copilot 不支持插件，因此 LUT 支持的 Copilot 无法创作音乐。替代：Suno、Udio、Stable Audio（课件列出的免费档工具），并用 AI 聊天写提示词与歌词。
-- id: q5
-  prompt: 你打算把 AI 生成的图用在公开博客上，需要依次确认哪四件事？
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: ①工具条款是否允许公开发布/商用；②是否含可识别真实人物（需同意）；③是否过度模仿他人风格；④是否需要标注“AI-generated”与声明工具。
+  - id: q1
+    prompt: 在准备将一张 AI 生成的校园海报图公开发布到学生活动网站之前，依据七条发布责任规则，你必须依次核查哪五项合规条件？
+    hint: 从工具许可条款、版权与风格模仿、真实人物肖像同意、是否构成纪实误导以及公开署名五个维度梳理。
+    answer: （1）**核查工具条款**：确认所用出图工具的当前许可是否允许公开发布（部分免费档禁止公开或商用）；（2）**排查版权与风格模仿**：确认画面未复制受版权保护的标识或过度模仿某位在世艺术家的标志性画风；（3）**真实人物同意审查**：确认图中不含可识别的真实教师、同学或公众人物面孔（若含必须事先取得书面同意 consent）；（4）**防误导核验**：确保配文不暗示这是现场实拍纪实照片；（5）**透明署名**：在图注标明 `"AI-generated image"` 及具体工具名称与制作方式。
+  - id: q2
+    prompt: LUT 的 M365 Copilot 能否直接为你生成一段 30 秒的工程演示片头配乐？请说明技术原因，并写出一个合规且可执行的替代制作方案（含提示词结构与歌词禁忌）。
+    hint: 回忆 Copilot 与插件的关系，对照 Suno AI / Udio / Stable Audio 替代清单以及版权歌词限制作答。
+    answer: 不能。因为 LUT 部署的 M365 Copilot **不支持插件（no plugins supported）**，无法直接合成音频音乐。**替代方案**：（1）先在 M365 Copilot 文本对话中构思与优化音乐提示词（按“风格 + 情绪 + 乐器 + 速度 + 结构”格式，如 `"calm ambient electronic, hopeful, soft piano and synth pads, 90 BPM, clear 3-second intro and gentle fade-out, instrumental"`）；（2）将提示词输入专业 AI 音乐工具（如 **Suno AI、Udio 或 Stable Audio** 的免费档）生成 2–3 个纯音乐或原创歌词版本（严禁把受版权保护的现成歌词作为输入）；（3）试听无缝循环、结尾淡出及人声压制效果，并在视频发布说明与课程声明中如实标注所用音乐工具。
+  - id: q3
+    prompt: 你需要为“软件工程课程项目报告封面”用 M365 Copilot 生成一张插画，要求构图留白以便叠加标题、不含错乱文字、适配横版 A4 顶部横幅。请用英文写出包含五要素与否定约束的完整提示词，并列出下载后必须检查的四类常见图像失真。
+    hint: 提示词须逐项涵盖 Subject、Style、Lighting、Background、Orientation；检查维度对照手部、文字、透视与物理一致性。
+    answer: 五要素提示词示例：`"A minimalist flat-vector illustration of a laptop, clean code blocks, and architectural blueprint nodes on a wooden desk (Subject), modern editorial flat vector style (Style), soft morning daylight from the upper left (Lighting), plain off-white background with generous empty space on the left for title overlay (Background), landscape orientation (Orientation). No text, no readable letters, no people, no logos."` **四维失真检查**：（1）**手部与肢体**（若含人物需查手指数量与关节自然度）；（2）**画面文字**（书脊、屏幕、标牌是否出现扭曲乱码）；（3）**几何透视**（桌沿、屏幕边框与建筑平行线是否畸变）；（4）**物理常识**（阴影朝向、物体接触悬浮与倒影是否矛盾）。
+  - id: q4
+    prompt: 某同学计划用文生视频工具直接生成一段 12 秒、30 fps 的高清动画作为作业全部画面，并打算为每个镜头抽卡 4 个候选版本。请定量计算所需总帧数规模，结合主流工具免费档限制解释为什么这种做法大概率失败，并给出更经济的分镜替代策略。
+    hint: 用“帧率 × 时长 × 候选倍率”计算基础图像帧数，并对比 Runway ML、Luma Labs 与 Pika 的免费额度特点。
+    answer: 帧数估算如下：单次生成 12 秒 × 30 fps = **360 帧**；生成 4 个候选版本即至少涉及 **1,440 帧**的连续生成、运动一致性维持、插帧（interpolation）与超分放大（upscaling），云端 GPU 时间与存储额度会迅速耗尽。**免费档对照**：如 Runway ML 仅支持测试一段约 25 秒片段、Luma Labs 草稿模式限 8 段免费视频、Pika 输出带水印且每日/每月额极少，全片重抽极易触发限额锁死。**分镜替代策略**：先编写 6–8 镜头分镜表，把 80% 静态解说或流程展示改用 **AI 高清静态图 + 剪辑推拉缩放 + 屏幕实录**完成，仅把最关键的 1–2 个不可替代动态镜头留给文生视频工具，并先跑 3 秒草稿验证运动连贯性再成片。
+  - id: q5
+    prompt: 某小组制作了一段宣传短片，内部包含了 AI 生成的片头音乐与背景配图。组长认为“我们在视频平台上传时已经勾选了平台提供的 AI-generated 内容标签，所以提交到 Moodle 课程作业时不用再写说明”。请指出该想法的逻辑漏洞。
+    hint: 区分“平台公众披露（面向观众防误导）”与“课程学术声明（面向教师评估个人能力与合规）”两个独立体系。
+    answer: 该想法混淆了**平台公众披露**与**课程学术诚信声明**两种完全不同的合规轨道。视频平台的 AI 标签旨在告知外部观众画面/音频非实拍或人工原创，避免虚假纪实误导；而课程提交时的 **Declaration of AI usage** 是为了向授课教师完整披露在作品研发过程中使用了何种工具、用于哪些环节以及作者如何完成了人工校验与创意整合。两者各自独立、互不替代，**面向公众的平台已标注不代表免除 Moodle 作业内的学术使用声明**。
 glossary:
-- en: generative AI
-  zh: 生成式 AI
-  note: AI that produces text, images, music or video.
-- en: copyright
-  zh: 版权
-  note: Legal protection of original works; AI output may resemble protected works.
-- en: intellectual property
-  zh: 知识产权
-  note: Rights over creations; style imitation can raise concerns.
-- en: consent
-  zh: 同意
-  note: Permission from a real person before generating their image.
-- en: free tier
-  zh: 免费档
-  note: A limited free plan, e.g. a few clips per day.
-- en: watermark
-  zh: 水印
-  note: A visible mark on free-tier outputs.
-- en: frame rate
-  zh: 帧率
-  note: Frames per second; 30 fps means 30 images per second.
-- en: motion consistency
-  zh: 运动一致性
-  note: Keeping objects coherent across frames.
-- en: interpolation
-  zh: 插帧
-  note: Generating intermediate frames between key frames.
-- en: upscaling
-  zh: 放大
-  note: Increasing resolution of generated frames.
-- en: GPU time
-  zh: GPU 时间
-  note: Computing time billed by cloud providers.
-- en: draft mode
-  zh: 草稿模式
-  note: A lower-quality mode that uses fewer credits.
-- en: orientation
-  zh: 画幅方向
-  note: Portrait, landscape or square.
-- en: impersonation
-  zh: 冒充
-  note: Presenting AI content as a real person or event.
-- en: plugin
-  zh: 插件
-  note: Add-on capability; M365 Copilot does not support plugins.
+  - en: Generative AI
+    zh: 生成式人工智能
+    note: 能够基于提示词合成全新文本、音频、图像或视频多模态内容的 AI 模型家族。
+  - en: Consent
+    zh: 本人知情同意
+    note: 使用生成工具合成真实人物可识别肖像前必须预先取得该当事人的明确许可。
+  - en: Intellectual Property & Style Imitation
+    zh: 知识产权与风格模仿
+    note: 提示词中刻意模仿在世艺术家标志性个人画风可能引发侵权与伦理争议。
+  - en: Plugin Restriction
+    zh: 插件支持限制
+    note: LUT M365 Copilot 因不支持外部插件而无法直接生成音乐，需借助专门音频平台。
+  - en: Orientation (Portrait / Landscape / Square)
+    zh: 画幅方向
+    note: 图像提示词核心要素之一，决定出图是竖屏、横屏还是正方形构图比例。
+  - en: Frame Rate (fps)
+    zh: 帧率
+    note: 每秒连续显示的图像帧数；30 fps 意味着 10 秒视频需连续维持 300 帧画面。
+  - en: Motion Consistency
+    zh: 运动一致性
+    note: AI 视频生成中确保主体外形、纹理与光影在连续帧之间不发生突变闪烁的核心难点。
+  - en: Interpolation & Upscaling
+    zh: 插帧与超分放大
+    note: 在关键帧之间补齐中间过渡帧并提升画面分辨率的高算力视频后处理步骤。
+  - en: Free Tier & Watermark
+    zh: 免费档额度与水印
+    note: 视频工具免费体验计划的典型限制，如总段数上限、时长截断及强行叠加平台水印。
+  - en: Dual-Track Disclosure
+    zh: 平台与课程双轨声明
+    note: 公开发布须遵守平台 AI 标注规范，课程提交同时须附交学术 AI 使用声明，不可相互替代。
 sources:
-- file: Lecture 5 Content produced by various AIs.pdf.txt
-  pages: p3
-  note: AI 生成内容的七条责任规则
-- file: Lecture 5 Content produced by various AIs.pdf.txt
-  pages: p4
-  note: Copilot 不支持插件、不能做音乐；Suno / Udio / Stable Audio
-- file: Lecture 5 Content produced by various AIs.pdf.txt
-  pages: p5
-  note: Copilot 可生成图像；提示五要素；五个有免费档的图像工具
-- file: Lecture 5 Content produced by various AIs.pdf.txt
-  pages: p6
-  note: Copilot 生成图像的操作：新 chat、提示词、下载、粘贴
-- file: Lecture 5 Content produced by various AIs.pdf.txt
-  pages: p7
-  note: 视频难的三条原因；Runway / Whisk / VEO / Luma / Pika 的免费条件
-- file: （跳过）
-  pages: p1、p8
-  note: 封面与结束空白页
-- file: （补充）
-  pages: —
-  note: 帧数估算（30 fps × 10 s = 300 帧）与合规检查表，属于基于原文事实的推算与操作化整理
+  - file: Lecture 5 Content produced by various AIs.pdf
+    pages: p3–p7
+    note: AI 内容发布七条责任红线、Copilot 音乐限制与生图五要素、图像/视频免费档工具清单及视频成本三大原因
 ---
 
-## 一、第一原则：你对自己发布的内容负责
+## 1. 发布者第一责任与七条合规红线
 
-课件开头只有一句加粗的话：**“Remember that you are responsible of the content you publish!”** 后面七条是它的展开，每条都对应一种真实风险。
+当学习工具从 Office 办公套件转向跨模态生成式 AI（音乐、图像、视频）时，往往会脱离校方受控软件生态进入第三方云服务。因此，本讲确立的第一条不可动摇的铁律是：**“你必须对自己公开发布的所有内容承担最终责任（Remember that you are responsible for the content you publish!）”**。
 
-1. AI 工具可能有意或无意地产出与他人受版权保护作品相似的内容；
-2. 不要把 AI 生成内容完全当作你自己的创作成果；要透明；
-3. 避免生成过度模仿他人风格的内容，这可能违反知识产权或伦理准则；
-4. 生成真实人物的图像要谨慎，同意（consent）与隐私规则仍然适用；
-5. 确认你使用的工具允许发布生成内容（有些工具限制商业或公开使用）；
-6. 存疑时，注明 AI 工具并说明内容是如何制作的；
-7. 绝不用 AI 生成内容误导、冒充他人，或暗示它是真实的纪实证据。
+围绕这一总原则，使用任何 AI 生成媒介产出时必须逐条遵守七项责任准则：
 
-> **两条最容易踩的线**：一是“风格模仿”——模仿某位在世艺术家的标志性风格并公开发布，风险高于“模仿一种通用风格”（如“扁平插画”）；二是“真实人物”——未经同意生成可识别的人像，即使不商用也可能侵犯人格权与隐私。
+1. **防范无意版权雷同**：AI 模型受训练语料影响，可能有意或无意地生成与他人受版权保护作品高度相似的构图、旋律或片段。
+2. **保持创作归属透明**：严禁将 AI 直接生成的多模态成品冒充为完全由个人独立创作的原始作品。
+3. **禁止过度模仿他人风格**：避免在提示词中指定模仿特定在世创作者或设计师的标志性风格（如点名某当代插画师），以免触犯知识产权或学术伦理准则；优先使用通用美学流派词汇（如“扁平矢量插画”）。
+4. **真实人物肖像须获同意（Consent）**：涉及生成任何真实可识别人物（如教师、同学、公众人物）的图像或音视频时，隐私权与知情同意规则完全适用；缺书面许可一律改用虚构人物或背影/剪影。
+5. **先审条款再出图（商用/公开界限）**：许多工具的免费档禁止商业使用甚至限制公开发布。**正确决策顺序是“先定用途（课堂内部 / 公开发布 / 商业用途）→ 核对平台许可条款 → 再投入时间生成”**，切忌先做出成品才发现条款禁止发布。
+6. **存疑时主动标注**：只要存在受众误判风险，务必在图注或说明中写明所使用的 AI 工具名称及制作方式（如 `AI-generated image via M365 Copilot, cropped by author`）。
+7. **绝不伪造纪实与冒充他人**：严禁用 AI 生成的内容误导他人、冒充他人身份发言，或暗示生成图像/视频是真实发生的纪实新闻或实验照片。
 
-### 1.1 三种用途，三种合规强度
+<details class="deep-dive" markdown="1">
+<summary>深水解析：为什么“通用风格描述”安全而“点名在世艺术家”高危？且看两种披露的本质差异</summary>
 
-同一张 AI 图，用在不同地方，风险不同：**课堂内部**（作业、小组讨论）风险最低；**公开发布**（博客、社团公众号、视频平台）要看工具条款与平台声明；**商用**（收费课程、外包项目、周边售卖）风险最高，必须确认许可证。
+美学风格本身（如“赛博朋克霓虹色调”“北欧极简木版画风”）属于公共艺术词汇；但一旦在提示词中点名模仿某位特定在世商业插画师或音乐人的专属风格（`"in the exact style of Artist X"`），模型往往会直接激活该作者受版权作品的局部特征拼贴，不仅在法律上极易构成侵权或不正当竞争，在高校设计伦理评审中也会被直接判定为越界。
 
-判断顺序是：先定用途，再选工具，最后才写提示词。反过来做（先生成再看能不能用）往往白做，因为工具条款不允许时，图再好看也不能发。
+同时务必区分**平台公众声明**与**课程学术声明**：视频平台或博客上的 `"AI-generated"` 标签旨在防止误导普通受众（对应第 7 条规则）；而作业提交时附带的 **Declaration of AI usage** 旨在向教师交代工程制作链路与个人智力贡献比例。两者目的不同、受体不同，在 YouTube 或社团公众号打过标签，绝不免除在 Moodle 交作业时提交课程声明的义务。
 
-## 二、AI 音乐：LUT 的 Copilot 做不了
+</details>
 
-课件给了一个具体限制：**M365 Copilot 不支持插件**，因此 LUT 支持的 M365 Copilot **不能创作音乐**。音乐要用专门的工具。
+## 2. AI 音乐生成：Copilot 插件限制与替代工作流
 
-课件列出 2025 年 12 月仍有免费档（free-tier）的选择：**Suno AI**、**Udio**、**Stable Audio**。使用建议是：先试、先探索，并用 AI 聊天来写**提示词与歌词**，这样结果质量更高。
+尽管 LUT 账号提供的 **M365 Copilot** 功能强大，但在音频领域存在一项明确的技术边界：**由于 M365 Copilot 不支持插件（plugins），校方支持的 Copilot 无法生成音乐**。若课程视频片头、播客背景或交互原型需要配乐，必须转向具备免费试用额度（free tier）的专门 AI 音频工具，典型代表包括 **Suno AI、Udio** 与 **Stable Audio**。
 
-实务提醒：用歌词生成功能时，注意不要直接提交受版权保护的歌词；发布到视频平台时，平台通常要求你声明使用了 AI 生成音乐。
+制作可用配乐的工程工作流讲究“先结构提示、再生成剪辑”：
 
-### 2.1 音乐用在哪儿、要多长
+- **提示词协作法**：可先用 M365 Copilot 文本对话辅助撰写音频提示词与原创歌词大纲，格式推荐 **`风格 + 情绪 + 核心乐器 + 速度（BPM） + 段落结构`**（例如 `"calm ambient electronic, hopeful, soft piano and warm synth pads, 90 BPM, 3-second clear intro, steady loop, smooth fade-out, instrumental"`），明确结构能防止音乐在第 10 秒突然剧烈转调。
+- **歌词版权红线**：切勿将他人受版权保护的现成歌词输入歌词生成框；用于伴奏的背景音轨宜提示为纯器乐（`instrumental`），避免人声旋律与讲解旁白冲突。
+- **三项合成试听检查**：音乐导入剪辑软件后必须用耳机与外放各测一遍——**音量压制**（背景乐一般低于人声旁白 15–20 dB 以不抢戏为准）、**循环接缝**（长视频循环拼接处是否出现“咔哒”断音）以及**结尾淡出**（最后 2–3 秒渐弱收尾，避免生硬截断）。
 
-课程里需要音乐的场合通常是视频片头、播客背景与演示过渡，长度多在 15–60 秒。生成时把“用途”写进提示词，比只写风格更有用：片头要“前 3 秒有记忆点、结尾可淡出”，背景要“无突出旋律、不抢人声”。
+## 3. AI 图像生成：M365 Copilot 五要素提示与失真排查
 
-拿到音乐后要试听三件事：循环是否无缝、音量是否盖过人声、有没有突然的鼓点打断讲述。任何一项不合格，就回去改提示词而不是在剪辑里硬修。
+与音乐不同，**LUT 官方提供的 M365 Copilot 明确支持生成并下载图像**。此外，主流具备免费体验额度的图像工具还包括 **Google Gemini (Nano Banana)、ChatGPT、Stable Diffusion、Bing Image Creator (DALL-E 3)** 与 **Flux AI**。
 
-### 2.2 歌词与提示词：先写结构再写词
+用 M365 Copilot 出图的标准流程为：开启一个新的对话（Start a new chat）→ 撰写结构化图像提示词 → 挑选满意变体下载至本地 → 核查并标注来源后嵌入报告或幻灯片。要让生成结果一次性精准匹配学术排版需求，提示词必须覆盖五大基本要素，并视情况补充**否定约束（Negative constraints）**：
 
-音乐提示词可以按“风格 + 情绪 + 乐器 + 速度 + 结构”写，例如“calm ambient electronic, hopeful, soft piano and pads, 90 BPM, intro–build–fade out”。结构写清楚，生成结果才不会在 10 秒内突然转调。
+| 提示要素 | 英文标签 | 可操作写法示例 | 学术排版实用技巧 |
+|---|---|---|---|
+| **主体** | **Subject** | `a clean architectural diagram of a solar microgrid` | 明确单一核心主体，避免一次塞入过多复杂人物与物体 |
+| **风格** | **Style** | `flat editorial vector illustration` / `realistic` / `HDR` | 避免出现任何在世艺术家姓名，优先采用通用渲染术语 |
+| **光线** | **Lighting** | `soft natural morning daylight from the left` / `studio lighting` | 统一全套报告配图的光源情绪；打印图避免高对比度大黑块 |
+| **背景** | **Background** | `plain light-grey studio background, empty space on left` | 为报告封面或 PPT 预设纯色留白区域，方便后续叠加标题文字 |
+| **画幅方向** | **Orientation** | `landscape`（横屏）/ `portrait`（竖屏）/ `square`（正方形） | 横幅封面务必指定 `landscape`，方形图标指定 `square` |
 
-需要歌词时，先把主题、叙事视角与押韵要求写给自己看，再让 AI 扩写；直接用受版权保护的歌词做输入，是明确不能做的事。
+拿到初版生成图后，执行**单变量迭代**（每次仅固定主体、微调光线或风格之一，并保留文件名与提示词日志），同时在放大至 100% 后逐项检查四类高频 AI 失真：**① 手部结构**（手指数量与关节弯曲方向）；**② 画面文字**（招牌、书脊、屏幕字迹常出现扭曲伪字符，最稳妥做法是在提示词要求 `no text` 后用 PPT/Word 后期叠加清晰矢量字）；**③ 几何透视**（桌沿、门窗平行线是否扭曲）；**④ 物理常识**（投影方向一致性、悬空物体与不合逻辑的镜面反射）。
 
-### 2.3 音乐与视频的合成：三个技术点
+## 4. AI 视频生成：算力成本模型、免费档对比与分镜策略
 
-把 AI 音乐放进视频，要处理三件事：**音量**（背景音乐通常比人声低 15–20 dB，具体以听感为准）、**循环**（30 秒音乐配 2 分钟视频要无缝循环，接缝处会有“咔哒”声）、**淡出**（结尾 2–3 秒渐弱，避免突然截断）。
+许多同学在课程媒体制作中会发现，生成几张高清图片只需数秒且几乎不限次数，而尝试生成一段几秒钟的视频却极快耗尽额度甚至排队数十分钟。这是因为**视频生成的工程复杂度与资源开销比静态图像高出数个数量级**，主要受三大物理与经济机制制约：
 
-这三点都不需要专业软件，剪辑工具里都有对应参数。做完用耳机与手机外放各听一遍：耳机能听出接缝，外放能听出人声是否被盖住。
+1. **帧率乘数与跨帧一致性计算**：标准流畅视频通常为 **30 fps（每秒 30 帧）**，即使一段短短 10 秒钟的视频也对应至少 **300 张连续图像**；模型不仅要画好单帧，还必须耗费高昂计算维持物体跨帧的**运动一致性（Motion consistency）**，并执行**插帧（Interpolation）**与**分辨率放大（Upscaling）**。
+2. **云端 GPU 时间与存储计费**：视频扩散或时序模型极度依赖云端昂贵的 GPU 算力时长、大显存与临时视频流存储，单次生成即产生显著现金成本。
+3. **严格的免费档额度与水印封锁**：主流工具在免费层级（free tier）普遍设置了严苛的试用天花板：
 
-## 三、AI 图像：LUT 的 Copilot 可以做
+| 视频工具 | 免费档典型条件与限制 | 适用课程作业策略 |
+|---|---|---|
+| **Runway ML** | 提供单段约 **25 秒** 免费测试额度 | 留给最核心、全片唯一不可替代的动态开场镜头 |
+| **Luma Labs** | **草稿模式（Draft mode）** 可免费生成约 **8 段**视频 | 先用草稿模式低成本验证镜头运镜与运动连贯性 |
+| **Google Gemini Whisk / VEO** | 按平台当前分配的免费生成配额体验 | 适合结合高质量参考图生成短促可控的局部动态切片 |
+| **Pika** | 每日/每月额度有限且成品**自动带有平台水印** | 仅适合内部概念原型演示，带水印画面不宜用于正式汇报封面 |
 
-课件明确：**LUT 支持的 M365 Copilot 可以创建图像**。要做出想要的图，提示词要尽可能清楚地描述场景，包含五类细节：
+<details class="deep-dive" markdown="1">
+<summary>深水解析：算一笔视频生成帧算力账，以及“80/20 静态分镜混合剪辑法”</summary>
 
-| 要素 | 英文 | 示例 |
-| --- | --- | --- |
-| 主体 | Subject | a person, an object, a landscape |
-| 风格 | Style | realistic, cinematic, HDR |
-| 光线 | Lighting | natural light, sunset, studio lighting |
-| 背景 | Background | forest, city, beach |
-| 画幅 | Orientation | portrait, landscape, square |
+设想一名学生需要为课程交付一段 10 秒的 30 fps 演示片段。单次成功渲染对应 `10 s × 30 fps = 300 帧`；实际创作中因主体变形、动作崩坏平均需抽卡重试 3–4 个候选版本，直接消耗 `900–1,200 帧` 级别的 GPU 推理开销，若叠加 2 倍插帧与 4K 超分，算力需求呈指数攀升——这正是为什么“免费额度试两次就见底”的根本原因。
 
-课件还列出 2025 年 12 月有免费档的其他图像工具：**Google Gemini 3 Nano Banana**、**ChatGPT**、**Stable Diffusion**、**Bing Image Creator（DALL-E 3）**、**Flux AI**。
+因此，在课程项目视频制作中，千万不要“边想边直接生成视频”，而应采用**“80/20 静态分镜混合剪辑法”**：先在纸面列出 6–8 个镜头的分镜表（镜号、时长、画面、运镜、素材来源），其中 80% 的解说画面用 **Copilot 生成高清静态配图 + 剪辑软件推拉缩放（Ken Burns 动效） + 清晰屏幕录屏**完成；仅将真正需要复杂流体或动态转场的 1–2 个镜头留给 Runway 或 Luma 先测 3 秒草稿、定稿后再拼接剪辑。
 
-用 Copilot 生成图像的操作：开始一个新的 M365 Copilot 聊天 → 写提示词（也可以让 AI 聊天帮你写提示词）→ 把图像下载到电脑 → 复制粘贴到演示、文档、聊天中。
+</details>
 
-1. 写清主体与用途（“用于课程报告封面，不要文字”）
-2. 补风格、光线、背景、画幅
-3. 生成 2–4 个变体，挑最接近的一个
-4. 检查手部、文字、透视等常见失真
-5. 下载并在文件名或图注里记录工具与提示词
+## 5. 跨媒介发布审计清单与实战演练
 
-### 3.2 迭代提示词：一次只改一个变量
-
-生成图像最常见的浪费是“一次改五个词，然后不知道是哪一句起了作用”。有效做法是固定主体与构图，只改一个变量：先只调风格，再只调光线，再只调画幅。每次保留文件名与提示词，最后能复现出满意的那一张。
-
-另一个技巧是先让 AI 聊天帮你把一句话扩成结构化提示词（主体、风格、光线、背景、画幅），再拿去生成；这比自己在生成框里反复试要快。
-
-### 3.3 图像失真的四类检查
-
-拿到图先按四类检查：**手部**（指头数量与关节方向）、**文字**（招牌、书脊、屏幕上的字）、**透视**（桌边、窗框是否平行）、**物理**（阴影方向、反射、物体接触）。四类里任何一类出错，缩略图可能看不出，放大就会被发现。
-
-课程报告里的图会被打印，所以还要检查对比度与留白：深色图在黑白打印时会糊成一块，浅色文字在白底上会消失。
-
-### 3.4 图像提示里的“不要什么”
-
-课件给的五要素是“要什么”，实践里还要写“不要什么”：不要文字、不要多余人物、不要品牌标志、不要特定艺术家风格。这些否定条件能显著减少返工，也降低误撞他人作品的风险。
-
-注意不同工具对否定条件的支持不同：有的用单独字段，有的只能写在提示词里。写之前先看该工具的说明，不要把某个工具的写法套到另一个工具上。
-
-## 四、AI 视频：为什么更贵、更慢
-
-课件专门解释“为什么生成视频不像其他 AI 任务那么容易”。原因有三层：
-
-1. **计算量大、复杂度高 → 迭代慢。**视频是每秒很多帧（30 fps = 每秒 30 张图）。生成一段 10 秒、分辨率尚可的片段，可能需要**数百张图**，还要处理运动一致性、插帧（interpolation）与放大（upscaling）。
-2. **云服务按 GPU 时间、内存与存储计费。**即使很短的片段也会很快耗尽免费额度。
-3. **免费档限制多。**工具通常只给每天或每月很少的短片额度，或者输出带水印。
-
-课件给出 2025 年 12 月可试的工具与各自的免费条件：**Runway ML**（可免费测试一段 25 秒视频）、**Google Gemini Whisk / VEO**、**Luma Labs**（草稿模式可免费用 8 段视频）、**Pika**（带水印、额度有限）。
-
-> **先算一笔账**：10 秒 × 30 fps = 300 帧；若分辨率提高、需要重试 3 次，就是上千帧的生成量。这解释了为什么“免费额度只够试两次”，也解释了为什么课程作业更适合用图像 + 剪辑，而不是全片文生视频。
-
-### 4.1 先写分镜，再决定要不要生成
-
-视频生成的额度很贵，所以顺序要反过来：先写 6–8 个镜头的分镜表（镜号、画面、时长、是否需要人物），再判断哪些镜头必须生成、哪些可以用静态图加运动、哪些可以用屏幕录制。通常只有 1–2 个镜头真的需要文生视频。
-
-- 镜号 / 画面描述 / 时长（秒）/ 运动方式（推、拉、摇、静）/ 素材来源（生成、拍摄、截图）
-- 先做 3 秒测试片段，确认风格与运动一致性再批量生成
-- 保留每次生成的提示词与版本号，便于替换单镜头
-
-### 4.2 免费额度的现实用法
-
-免费额度不适合“边想边试”，适合“想清楚再试”。可执行的策略是：先用静态图与文字把分镜定下来，只对最关键的 1–2 个镜头用视频生成；每个镜头只生成一次，失败就改分镜而不是反复抽卡。
-
-另外要预留“导出与拼接”的时间：生成只是素材，剪辑、配乐、字幕、导出往往比生成更花时间，而免费额度不覆盖这些。
-
-### 5.1 图注与署名的写法
-
-合规的做法不是“什么都不写”，而是写清楚。图注可以是一句：“Figure 3. Campus at dawn. AI-generated image (M365 Copilot), prompt: autumn lakeside campus, soft morning light; no real persons depicted.” 这一句同时交代了来源、工具与“不含真实人物”。
-
-如果图经过二次编辑（裁切、调色、拼接），在图注里补一句“cropped and colour-adjusted by the author”。透明度越高，被质疑时越容易解释。
-
-### 4.3 平台声明与课程声明的区别
-
-平台声明是给观众的：说明这条内容含 AI 生成元素，避免误导。课程声明是给评分的：说明你用了哪个系统、用在哪、你怎么核对。两者不能互相替代——在平台上标了，不等于作业里可以不写 Declaration of AI usage。
-
-同一份作品可能同时需要两种声明：视频发布到平台要标注，提交到 Moodle 要写课程声明。两者都做，才既合规又可评分。
-
-## 五、合规使用的一张检查表
-
-| 问题 | 若答“是” | 动作 |
-| --- | --- | --- |
-| 要公开发布或商用？ | 查工具条款是否允许 | 不允许就换工具，或只用于课堂内部 |
-| 含可识别的真实人物？ | 需要本人同意 | 改用虚构人物或侧影/背影 |
-| 明显模仿某位艺术家风格？ | 可能侵犯知识产权/伦理 | 改为通用风格描述 |
-| 可能被当成真实照片/记录？ | 误导风险 | 在图注写明“AI-generated image” |
-| 用了 AI 生成音乐/视频？ | 平台要求声明 | 在发布说明中标注工具 |
-
-## 典型例题与解析
+<figure class="diagram">
+<svg viewBox="0 0 680 230" width="100%" role="img" aria-label="多模态AI内容（音乐、图像、视频）选型与合规发布决策流">
+  <rect x="8" y="8" width="664" height="214" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+  <text x="24" y="34" font-size="13" font-weight="700" fill="var(--ink)">多模态 AI 内容生产与合规发布四步决策流（先定用途与条款，再入模态制作）</text>
+  <rect x="24" y="52" width="144" height="148" rx="7" fill="var(--warn-soft)" stroke="var(--warn)"/>
+  <text x="96" y="74" font-size="12" font-weight="700" text-anchor="middle" fill="var(--warn)">Step 1 · 用途与红线</text>
+  <text x="34" y="96" font-size="11" fill="var(--ink)">• 定场景：内部分析 /</text>
+  <text x="42" y="112" font-size="11" fill="var(--ink)">公开发布 / 商业用途</text>
+  <text x="34" y="132" font-size="11" fill="var(--ink)">• 查许可条款是否允许</text>
+  <text x="34" y="150" font-size="11" fill="var(--ink)">• 禁模仿在世作者画风</text>
+  <text x="34" y="168" font-size="11" fill="var(--ink)">• 真人肖像必取同意书</text>
+  <line x1="168" y1="126" x2="184" y2="126" stroke="var(--muted)" stroke-width="1.5"/>
+  <rect x="184" y="52" width="144" height="148" rx="7" fill="var(--surface-alt)" stroke="var(--line)"/>
+  <text x="256" y="74" font-size="12" font-weight="700" text-anchor="middle" fill="var(--accent)">Step 2 · 音频配乐</text>
+  <text x="194" y="96" font-size="11" fill="var(--ink)">⚠ M365 Copilot 不支持</text>
+  <text x="206" y="112" font-size="11" fill="var(--ink)">插件，无法直接作曲</text>
+  <text x="194" y="132" font-size="11" fill="var(--ink)">→ Suno / Udio /</text>
+  <text x="206" y="148" font-size="11" fill="var(--ink)">Stable Audio 免费档</text>
+  <text x="194" y="168" font-size="11" fill="var(--ink)">• 禁输入受版权保护歌词</text>
+  <rect x="342" y="52" width="152" height="148" rx="7" fill="var(--accent-soft)" stroke="var(--accent)"/>
+  <text x="418" y="74" font-size="12" font-weight="700" text-anchor="middle" fill="var(--accent)">Step 3 · 图像生成</text>
+  <text x="352" y="96" font-size="11" fill="var(--ink)">✓ M365 Copilot 可出图</text>
+  <text x="352" y="114" font-size="11" fill="var(--ink)">• 提示含五要素：主体/</text>
+  <text x="362" y="130" font-size="11" fill="var(--ink)">风格/光线/背景/画幅</text>
+  <text x="352" y="148" font-size="11" fill="var(--ink)">• 必加否定条件(no text)</text>
+  <text x="352" y="168" font-size="11" fill="var(--ink)">• 查手/字/透视/物理失真</text>
+  <rect x="508" y="52" width="148" height="148" rx="7" fill="var(--surface-alt)" stroke="var(--line)"/>
+  <text x="582" y="74" font-size="12" font-weight="700" text-anchor="middle" fill="var(--accent)">Step 4 · 视频与声明</text>
+  <text x="518" y="96" font-size="11" fill="var(--ink)">• 先定 6–8 镜分镜表</text>
+  <text x="518" y="114" font-size="11" fill="var(--ink)">• 30fps 高成本→仅关键</text>
+  <text x="528" y="130" font-size="11" fill="var(--ink)">1–2 镜用 Runway/Luma</text>
+  <text x="518" y="150" font-size="11" fill="var(--ink)">• 平台标签 ≠ 课程声明</text>
+  <text x="518" y="168" font-size="11" fill="var(--ink)">• 图注标明工具与改写</text>
+</svg>
+<figcaption>图 1：多模态 AI 工具的跨媒体适配边界、算力控制与双轨合规披露工作流</figcaption>
+</figure>
 
 <div class="worked-example" markdown="1">
-<div class="example-label">例 1 为课程报告封面生成一张配图（合规流程）</div>
+<div class="example-label">例题 · 制作带 AI 配乐与封面图的 60 秒课程项目宣传短片</div>
 
-**提示词：**“A wide-angle photograph of a Finnish lakeside campus in early autumn, soft morning light, realistic style, no people, no text, landscape orientation, space on the left for a title.”（主体 + 光线 + 风格 + 画幅 + 留白要求）。
-
-**生成后：**挑一张没有失真（手、文字、透视）的图；下载并把文件名写成 “cover_ai_copilot_v1.png”；在图注写 “Image generated with M365 Copilot (prompt: …)”。
-
-**合规检查：**不含真实人物；不模仿特定艺术家；用于课程报告（非商用）；已注明工具。
-
-**若要用在公开博客：**先确认工具条款允许公开发布，再决定是否使用。
+1. **合规前提锁定**：短片将在课堂内展示并可能上传至开放视频平台，因此选用工具须允许公开非商用发布；画面不出现真实师友面部与在世艺术家特定画风。
+2. **音乐合成与音量工程**：因 M365 Copilot 无法做音乐，先让 Copilot 协助编写英文提示词 `"uplifting minimal tech ambient, soft marimba and clean synth, 100 BPM, instrumental, smooth fade-out"`，投入 **Stable Audio** 或 **Suno AI** 生成 2 段备选并检查循环衔接无爆音，导出后在剪辑轨压低至比人声低 18 dB。
+3. **五要素出图 + 局部动效替代文生视频**：用 M365 Copilot 生成 3 张 `landscape` 横屏矢量场景图（加入 `no text` 约束），放大查验透视与物理阴影无误后，在剪辑软件中对静态图叠加缓慢推进（Zoom-in）与清晰矢量字幕，省下视频生成的全部付费额度。
+4. **双轨透明标注**：视频片尾字幕注明音乐与配图所用具体 AI 工具及提示词方向，并在 Moodle 提交的书面报告中另附 **Declaration of AI usage**。
 
 </div>
 
-<div class="worked-example" markdown="1">
-<div class="example-label">例 2 做 30 秒片头音乐（Copilot 做不了，换工具）</div>
+### 跨媒介生成前后自检清单
 
-**第 1 步：**确认 LUT 的 M365 Copilot 不支持插件，无法生成音乐——不要在这条路上耗时。
-
-**第 2 步：**从课件列出的免费档工具中选一个（Suno、Udio、Stable Audio），先用 AI 聊天写提示词：风格（如 “calm ambient electronic”）、情绪、时长、是否有鼓点、结尾是否淡出。
-
-**第 3 步：**生成 2–3 个版本，选一个；下载并记录工具与提示词。
-
-**第 4 步：**若视频要公开发布，按平台要求声明使用了 AI 生成音乐；不要使用受版权保护的现成歌词。
-
-</div>
-
-<div class="worked-example" markdown="1">
-<div class="example-label">例 3 估算一段 10 秒 AI 视频的成本</div>
-
-**计算：**30 fps × 10 s = **300 帧**；若生成 3 个候选版本，约 900 帧；若再做一次放大（upscaling）与插帧，实际计算量更高。
-
-**对照免费额度：**课件说 Runway ML 可免费测试一段 25 秒视频、Luma Labs 草稿模式可免费用 8 段、Pika 带水印且额度有限。
-
-**结论：**课程作业里，用“AI 图像 + 剪辑/转场 + 文字动画”通常比全片文生视频更可控；若必须用视频生成，先写分镜、只生成必要镜头、保留重试余量。
-
-</div>
-
-<div class="worked-example" markdown="1">
-<div class="example-label">例 4 可以用 AI 生成一位老师的形象做课程宣传吗？</div>
-
-**不能直接做。**课件明确：生成真实人物的图像要谨慎，同意与隐私规则仍然适用；也禁止用 AI 内容冒充他人或暗示其为真实记录。
-
-**可行做法：**改用虚构人物、背影/侧影、或纯图形化插画；若确实需要本人形象，先取得书面同意，并在图注说明“AI-generated illustration based on a photo used with permission”。
-
-**判断标准：**被生成的人看到这张图，会不会觉得被冒犯或被误导？会，就不要发。
-
-</div>
-
-## 生成前
-
-- 明确用途：课堂内部 / 公开发布 / 商用
-- 已读工具条款中关于发布与商用的限制
-- 提示词包含主体、风格、光线、背景、画幅
-- 不含可识别的真实人物（或已取得同意）
-- 没有过度模仿特定艺术家风格
-
-## 生成后
-
-- 检查失真：手部、文字、透视、多余肢体
-- 下载并命名，记录工具与提示词
-- 在图注写明 “AI-generated”
-- 公开发布前再次确认平台与工具的声明要求
-- 课程作业按需写入 Declaration of AI usage
+- [ ] **用途先于生成**：已明确“课堂内部 / 公开发布 / 商用”边界，并确认所选工具条款支持该用途
+- [ ] **人员与风格边界**：确认画面不含未授权真实人物面部，提示词未模仿特定在世艺术家签名风格
+- [ ] **提示完整度与质检**：出图包含五要素与否定约束；已放大检查手部、文字乱码、透视与光影物理一致性
+- [ ] **视频算力精打细算**：已先写分镜表再决定生成镜头，静态图混合剪辑优先，严防免费额度提前耗尽
+- [ ] **双轨声明完备**：图注或片尾已标明 `"AI-generated"` 工具来源，且 Moodle 作业内已按规定附上学术 AI 声明

@@ -1,322 +1,205 @@
 ---
-id: 34583/t10-partitive
-course_id: '34583'
-slug: t10-partitive
-chapter: 第 3 章 食物、格与部分格
+id: "34583/t10-partitive"
+course_id: "34583"
+slug: "t10-partitive"
+chapter: "第 3 章 食物、格与部分格"
 order: 10
-archetype: language
-quality: migrated
-title: 第 10 讲 · 部分格的构成与用法
-subtitle: 'The Partitive: Formation and Use'
-tldr: 第十讲是全课程语法上最重要的一讲
+archetype: "language"
+quality: "handcrafted"
+title: "第 10 讲 · 部分格的构成与用法"
+subtitle: "The Partitive: Formation and Use"
+tldr: "掌握部分格单数五规则与特例、复数构成、五大使用场景及部分格 vs 总格宾语判据。"
 prerequisites:
-- 已掌握「芬兰语 2」前面章节核心内容
+  - "掌握元音和谐判定规律（-a/-ä、-ta/-tä、-tta/-ttä 选择）"
+  - "熟悉第 8–9 讲可数/不可数食物分类及 -nen 的 -se- 词干变化"
 outcomes:
-- 按五条主规则为任意单数名词造出部分格，并处理 -nen、vesi、pieni 等特殊词
-- 按三条规律为常见名词造出部分格复数
-- 说出部分格五大用法：数词后、否定句、部分格动词后、monta 后、不可数名词
-- 区分「部分格宾语」与「总格宾语」在意义上的差别，并按语境选择
-- 把一个打乱的词串组成正确的芬兰语部分格句（考试固定题型）
+  - "运用五条主规则及 -nen / -si / i 脱落 / 人名特例构造任意单数名词的部分格"
+  - "按词尾规律（-ja / -eja / -ia / -ita / -sia）构造常见名词的部分格复数"
+  - "熟练掌握部分格五大硬触发场景，并在“部分格 vs 总格”宾语对立中准确选格"
+  - "按“语序不变、动词变位、宾语部分格”要求完成十一组复习造句"
 exam_points:
-- tier: must
-  title: 部分格单数五条规则 + -nen / vesi / pieni 特殊表、部分格复数三条规律
-  detail: 部分格单数五条规则 + -nen / vesi / pieni 特殊表、部分格复数三条规律、五大用法、部分格与总格的对立。造句与填空都会直接考。
-- tier: warn
-  title: 易错 1
-  detail: e 结尾忘加 -tta：huonea、perhea。
-- tier: warn
-  title: 易错 2
-  detail: 数词后接主格或复数：kaksi koirat。
-- tier: warn
-  title: 易错 3
-  detail: 把不可数名词写成总格：Juon maidon。
-- tier: warn
-  title: 易错 4
-  detail: 否定句忘部分格：En osta tietokone。
-- tier: warn
-  title: 进阶
-  detail: 能解释 -nen 词干 -se- 的机制（nainen → naise- → naista / naisen），并据此推出属格与部分格两种形式。
+  - tier: "must"
+    title: "部分格单数五规则 + 四类必背特例"
+    detail: "① 非 `e` 元音尾加 `-a/-ä`；② `e` 尾加 **`-tta/-ttä`**（`huonetta`）；③ `i` 尾加 `-a/-ä`（老词 `i→e`：`lehteä, järveä`）；④ 辅音尾加 **`-ta/-tä`**（`avainta`）；⑤ 单音节长元音/双元音短词加 **`-ta/-tä`**（`maata, teetä, työtä`）。特例：`-nen → -sta/-stä`；`vesi/vuosi → vettä/vuotta`；`pieni → pientä`；辅音人名加 `-i-a`（`Davidia`）。"
+  - tier: "must"
+    title: "部分格五大硬性触发条件"
+    detail: "① **数词 `2` 以上** + 单数（`kaksi koiraa`）；② **否定句**宾语（`ei osta tietokonetta`）；③ **部分格动词**（`rakastaa, auttaa, etsiä, katsoa, odottaa`）；④ **`monta`** + 单数（`monta koiraa`）；⑤ **不可数物质**（`juon vettä, haluan teetä`）。"
+  - tier: "must"
+    title: "部分格宾语 vs 总格宾语（-n）：syödä / juoda 语义对立"
+    detail: "动作**进行中 / 只吃喝部分**用部分格（`Syön omenaa`, `Juon maitoa`, `Katson elokuvaa`）；动作**整体完成且对象确定可数**才用总格 `-n`（`Syön omenan` 吃完整颗苹果，`Katson elokuvan` 看完整部电影）。不可数饮料通常只用部分格 `maitoa`。"
+  - tier: "warn"
+    title: "杜绝 e 尾漏 -tta、数词接复数及不可数用总格"
+    detail: "切勿写成 `huonea`（应为 `huonetta`）、`kaksi koirat`（应为 `kaksi koiraa`）或日常泛指喝水说 `Juon veden`（应为 `Juon vettä`）。"
 practice:
-- id: q1
-  prompt: 为下列词造部分格单数：`talo、huone、bussi、avain、vesi、nainen、pieni、David、työ`。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: taloa、huonetta、bussia、avainta、vettä、naista、pientä、Davidia、työtä。逐项核对：e → -tta；辅音 → -ta；-si 特殊；-nen → -sta；i 脱落；人名加 i。
-- id: q2
-  prompt: 为下列词造部分格复数：`koulu、tuoli、koira、kirja、huone、nainen`。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: kouluja、tuoleja、koiria、kirjoja、huoneita、naisia。注意 kirja → kirjoja 是 a → o + ja，koira → koiria 是 a → i + a。
-- id: q3
-  prompt: 把 11 组词串中的任意 5 组造成完整句子（语序不变）。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: 示例：`Minä autan naapuria.` / `Sinä syöt kanaa ja riisiä.` / `Juotko sinä olutta?` / `He rakastavat jäätelöä.` / `Sanna etsii avainta.`
-- id: q4
-  prompt: 翻译：「我没有车，但我有很多朋友，我每天喝咖啡、读报纸。」
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: '`Minulla ei ole autoa, mutta minulla on monta ystävää. Juon kahvia ja luen lehteä joka päivä.` 三个部分格：autoa（否定）、ystävää（monta 后单数）、kahvia 与 lehteä（不可数 / 部分动作）。'
-- id: q5
-  prompt: 判断该用部分格还是总格，并说明理由：`Katson (elokuva)`（正在看）/ `Ostan (leipä)`（买一整个）/ `Juon (maito)`（喝一些）。
-  hint: 紧扣题干关键条件，对照本讲定义或表格作答。
-  answer: 正在看 → 部分格 `elokuvaa`；买一整个 → 总格 `leivän`；喝一些 → 部分格 `maitoa`。
+  - id: "q1"
+    prompt: "写出下列 10 个词的部分格单数，并标明各自适用规则：`talo, huone, pankki, lehti, avain, työ, nainen, vesi, pieni, David`。"
+    hint: "区分一般 `-i` 词与固有 `i→e` 老词；`työ` 是单音节短词；`-nen` 变 `-sta`；`David` 为辅音结尾人名。"
+    answer: "`taloa`（规则一）、`huonetta`（规则二 `e→-tta`）、`pankkia`（规则三）、`lehteä`（规则三 `i→e`）、`avainta`（规则四辅音）、`työtä`（规则五短词）、`naista`（`-nen→-sta`）、`vettä`（`-si` 特例）、`pientä`（`i` 脱落）、`Davidia`（人名加 `-i-`）。"
+  - id: "q2"
+    prompt: "写出下列 6 个词的部分格复数：`koulu, tuoli, koira, kirja, huone, nainen`。"
+    hint: "记住 `o/ö/u/y → -ja`、`i → -eja`、`e → -ita`、`-nen → -sia`，并注意 `koira` 与 `kirja` 在 `a` 尾上的分化。"
+    answer: "`kouluja`、`tuoleja`、`koiria`（`a→i+a`）、`kirjoja`（`a→o+ja`）、`huoneita`、`naisia`。"
+  - id: "q3"
+    prompt: "按“语序不变、动词变位、宾语部分格”造句：(a) `Juoda – sinä – olut?` (b) `Tarja – ei ostaa – tietokone` (c) `Minä – ei kuunnella – musiikki` (d) `He – ei pelata – jalkapallo`。"
+    hint: "疑问句给动词加 `-ko`；`tietokone` 是 `e` 尾；`kuunnella`（T3）与 `pelata`（T4）在否定时均保留强级词干！"
+    answer: "(a) `Juotko sinä olutta?`；(b) `Tarja ei osta tietokonetta.`；(c) `Minä en kuuntele musiikkia.`（T3 逆向 `nn→nt`）；(d) `He eivät pelaa jalkapalloa.`（T4 否定光杆词干 `pelaa`）。"
+  - id: "q4"
+    prompt: "对比以下三对句子中括号名词该用部分格还是总格，并说明依据：(a) 正在看电影 vs 看完一整部 `Katson (elokuva)`；(b) 吃着部分面包 vs 买一整个面包 `Syön/Ostan (leipä)`；(c) 日常喝牛奶 `Juon (maito)`。"
+    hint: "询问“动作是否完成到终点”以及“对象是否可数且数量确定”。"
+    answer: "(a) 正在看 `Katson elokuvaa.`（未完成）vs 看完整部 `Katson elokuvan.`（总格）；(b) 吃些面包 `Syön leipää.` vs 买一整个 `Ostan leivän.`；(c) 喝牛奶 `Juon maitoa.`（不可数物质名词固定部分格）。"
+  - id: "q5"
+    prompt: "翻译：“我没有车，但我有很多朋友，我每天读报纸、喝咖啡。”"
+    hint: "否定拥有、名词前加 `monta`、持续动词 `lukea`（`lehti` 有 `i→e`）与不可数饮料均触发部分格单数。"
+    answer: "`Minulla ei ole autoa, mutta minulla on monta ystävää. Joka päivä luen lehteä ja juon kahvia.`"
 glossary:
-- en: partitiivi
-  zh: 部分格
-  note: The case of partial or indefinite quantity.
-- en: osa
-  zh: 部分
-  note: osa leipää = a piece of bread.
-- en: kaksi koiraa
-  zh: 两只狗
-  note: Numbers 2+ take the partitive singular.
-- en: ei ole koiraa
-  zh: 没有狗
-  note: A negative sentence always takes the partitive object.
-- en: Juon vettä
-  zh: 我喝水
-  note: Uncountable nouns stay in the partitive singular.
-- en: monta
-  zh: 许多
-  note: monta koiraa — partitive singular after monta.
-- en: huonetta
-  zh: 房间（部分格）
-  note: Words ending in -e take -tta/-ttä.
-- en: avainta
-  zh: 钥匙（部分格）
-  note: Words ending in a consonant take -ta/-tä.
-- en: naista
-  zh: 女人（部分格）
-  note: -nen words take -sta/-stä.
-- en: vettä
-  zh: 水（部分格）
-  note: 'Irregular: vesi → vettä.'
-- en: pientä
-  zh: 小的（部分格）
-  note: 'The i drops: pieni → pientä.'
-- en: porkkanoita
-  zh: 胡萝卜（部分格复数）
-  note: a → oita in the partitive plural.
-- en: tuoleja
-  zh: 椅子（部分格复数）
-  note: i → eja in the partitive plural.
-- en: koiria
-  zh: 狗（部分格复数）
-  note: a → ia in the partitive plural.
-- en: katsomista
-  zh: 看（动名词部分格）
-  note: -minen becomes -mista when it is an object.
-- en: kokonaisobjekti
-  zh: 总格宾语
-  note: 'Total object -n: Katson elokuvan = I watch the whole film.'
+  - en: "partitiivi"
+    zh: "部分格"
+    note: "核心含义：osa（一部分）、不定量、未完成或否定"
+  - en: "huonetta / venettä / tietokonetta"
+    zh: "e 结尾加 -tta/-ttä"
+    note: "perhe → perhettä, vaate → vaatetta"
+  - en: "lehteä / järveä / lahtea"
+    zh: "固有 -i 词 i→e 变化"
+    note: "不同于新词 bussi → bussia, pankki → pankkia"
+  - en: "avainta / lounasta / sormusta"
+    zh: "辅音结尾加 -ta/-tä"
+    note: "puhelin → puhelinta, selain → selainta"
+  - en: "maata / teetä / yötä / työtä"
+    zh: "单音节短词加 -ta/-tä"
+    note: "避免出现三个相同元音连写"
+  - en: "naista / punaista"
+    zh: "-nen 结尾变 -sta/-stä"
+    note: "源自 -se- 词干（naise- + -ta → naista）"
+  - en: "vettä / vuotta / kuutta"
+    zh: "-si 结尾旧词特例"
+    note: "vesi → vettä, vuosi → vuotta, kuukausi → kuukautta"
+  - en: "pientä / suurta / kuorta"
+    zh: "i 脱落加 -ta/-tä"
+    note: "pieni → pien- + -tä"
+  - en: "Davidia / Susania"
+    zh: "辅音结尾人名加 -i- + -a/-ä"
+    note: "Hamadia, Alexia, Martinia, Marjutia"
+  - en: "kaksi koiraa / monta koiraa"
+    zh: "数词 2+ 与 monta 接部分格单数"
+    note: "不可使用复数形式"
+  - en: "partitiiviverbit"
+    zh: "部分格动词"
+    note: "rakastaa, auttaa, etsiä, katsoa, odottaa, kuunnella, pelata"
+  - en: "kokonaisobjekti (-n)"
+    zh: "总格宾语"
+    note: "完整、有终点动作的可数宾语（Syön omenan.）"
 sources:
-- file: 10_Tunti 9/2_Nominatiivi, genetiivi ja partitiivi.pdf
-  pages: p4
-  note: 部分格定义、单数词尾 -a/-ä 与特殊 -ta/-tta、复数三条规律、五大用法（数词、否定、动词、monta、不可数）
-- file: 10_Tunti 9/4_KATSO videot Partitiivi.html
-  pages: 全篇 4 个视频任务
-  note: 四条教学视频主题：Minulla ei ole、Verbi + partitiivi、Numero + partitiivi、Ruoka + partitiivi
-- file: 10_Tunti 9/5_RuokaaJuomaa.pdf
-  pages: p1
-  note: 食品饮料的部分格对照表：vettä、maitoa、mehua、kahvia、teetä、limsaa、leipää、keittoa、salaattia、keksiä、pullaa、piirakkaa
-- file: 10_Tunti 9/6_Puhu parille Mitä syöt_ (partitiivi).html
-  pages: 全篇 4 问
-  note: 餐食问答中的部分格宾语：Syön leipää / jogurttia / salaattia / pizzaa
-- file: 10_Tunti 9/7_Partitiivin muodostus.docx
-  pages: 全篇 5 组 30 余词
-  note: 单数部分格五条规则与全部填空答案、-nen / -si / i 脱落 / 人名特殊表
-- file: 13_Kertaa/5_PartitiiviLauseita.docx
-  pages: 全篇 11 组
-  note: 造句题型：语序不变、动词变位、宾语部分格
-- file: 13_Kertaa/6_PartitiiviLauseitaVASTAUKSET.docx
-  pages: 全篇 11 句
-  note: 11 句标准答案，本讲义 10.7 节全部采用
-- file: （补充）
-  pages: 10.4、10.6
-  note: 复数部分格后两行与部分格/总格对立的系统解释属拓展，原文只给零散例句
-- file: （跳过）
-  pages: —
-  note: 空白练习表格与图片页
+  - file: "10_Tunti 9\\2_Nominatiivi, genetiivi ja partitiivi.pdf"
+    pages: "p4"
+    note: "部分格定义、复数三条规律与五大使用规则"
+  - file: "10_Tunti 9\\5_RuokaaJuomaa.pdf & 6_Puhu parille Mitä syöt_ (partitiivi).html"
+    pages: "全文"
+    note: "食物与饮品部分格词汇及餐食对话"
+  - file: "10_Tunti 9\\7_Partitiivin muodostus.docx"
+    pages: "全文 5 组 30 余词"
+    note: "部分格单数五条构成规则及特殊词尾完整词单"
+  - file: "13_Kertaa\\5_PartitiiviLauseita.docx & 6_PartitiiviLauseitaVASTAUKSET.docx"
+    pages: "全文 11 题"
+    note: "考试造句题型标准答案（语序不变 + 变位 + 部分格）"
 ---
 
-### 10.1 部分格到底表示什么
+## 1. 部分格单数的五条主规则与特例表
 
-材料用一句话概括：`Partitive case has a meaning 「part of」 something`，例 `（osa） leipää` = 一块 / 一些面包。所以部分格的核心语义是「一部分、不定量、未完成」。
+部分格（`partitiivi`）的语义核心是 **`osa`（一部分）**：表达“部分量、未完结的动作或否定缺席”。构造部分格单数只需看**主格词尾**：
 
-由此推出两条使用逻辑：
+| 规则类别 | 词尾条件 | 构成后缀 | 课件标准词例 |
+|---|---|---|---|
+| **规则一** | 元音结尾（`e` 与单音节短词除外） | **`+ -a / -ä`** | `kynä → kynää`, `auto → autoa`, `maito → maitoa`, `leipä → leipää`, `jäätelö → jäätelöä` |
+| **规则二** | 以 **`e`** 结尾 | **`+ -tta / -ttä`** | `vene → venettä`, `tietokone → tietokonetta`, `huone → huonetta`, `vaate → vaatetta`, `perhe → perhettä` |
+| **规则三** | 以 **`i`** 结尾 | **`+ -a / -ä`**（部分 **`i → e`**） | 新词/借词：`bussi → bussia`, `pankki → pankkia`, `lasi → lasia`, `äiti → äitiä`<br>固有老词 `i→e`：**`lehti → lehteä`**, **`järvi → järveä`**, **`lahti → lahtea`**, **`poski → poskea`** |
+| **规则四** | 辅音结尾 | **`+ -ta / -tä`** | `avain → avainta`, `puhelin → puhelinta`, `tulostin → tulostinta`, `lounas → lounasta`, `sormus → sormusta` |
+| **规则五** | 单音节短词（防三元音连写） | **`+ -ta / -tä`** | `maa → maata`, `tee → teetä`, `yö → yötä`, `työ → työtä` |
 
-1. **量上的一部分**：一块面包、一些水、两个鸡蛋 —— 都不是「全部」。
-2. **动作上未完成**：正在看、看着、看了一会儿 —— 动作没有走到终点。
+**四组必背特殊词尾（`Erikoiset tapaukset`）**：
 
-这两条逻辑覆盖了本讲所有用法。凡是句子里出现「不确定多少」或「没做完」，宾语几乎都用部分格。
+1. **`-nen` 结尾**：`-nen` 换成 `-se-` 后加 `-ta/-tä`，即 **`-sta / -stä`**——`punainen → punaista`、`nainen → naista`、`sininen → sinistä`、`virolainen → virolaista`。
+2. **`-si` 结尾旧词**：去掉 `-si` 变成 `-t-` 词干加 `-ta/-tä`——**`vesi → vettä`**、**`vuosi → vuotta`**、**`kuusi (6) → kuutta`**、**`kuukausi → kuukautta`**。
+3. **`i` 脱落词**：去掉末尾 `i` 直接加 `-ta/-tä`——**`pieni → pientä`**、**`suuri → suurta`**、**`kuori → kuorta`**。
+4. **辅音结尾人名**：先补 **`-i-`** 再加 `-a/-ä`——`David → Davidia`、`Hamad → Hamadia`、`Susan → Susania`、`Alex → Alexia`、`Mirjam → Mirjamia`、`Martin → Martinia`、`Marjut → Marjutia`。
 
-### 10.2 部分格单数：五条主规则
+## 2. 部分格复数与五大核心用法
 
-材料把构成规则按词尾分成五组，逐组给了大量填空例词。下面把规则与例词一并列出（例词即练习题的标准答案）：
+**部分格复数**由名词单数结尾决定：`o / ö / u / y` 尾加 **`-ja/-jä`**（`koulu → kouluja`，例外 `työ → töitä`）；`i` 尾多加 **`-eja/-ejä`**（`tuoli → tuoleja`, `bussi → busseja`）；`a` 尾双音节常分化为 **`-ia/-iä`**（`koira → koiria`）或 **`-o + ja`**（`kirja → kirjoja`, `kissa → kissoja`）；补充常见类推：`e` 尾作 **`-ita/-itä`**（`huone → huoneita`），`-nen` 尾作 **`-sia/-siä`**（`nainen → naisia`）。
 
-| 规则 | 条件 | 例词 → 部分格 | 说明 |
-| --- | --- | --- | --- |
-| 规则一 | 词尾是元音（e 除外） | kynä → kynää；auto → autoa；läppäri → läppäriä；kirja → kirjaa；kinkku → kinkkua；ruoka → ruokaa；maito → maitoa；leipä → leipää；pizza → pizzaa；jäätelö → jäätelöä；raha → rahaa | 直接加 -a / -ä；注意元音和谐 |
-| 规则二 | 词尾是 e | vene → venettä；tietokone → tietokonetta；huone → huonetta；vaate → vaatetta；perhe → perhettä | 加 -tta / -ttä |
-| 规则三 | 词尾是 i | bussi → bussia；pankki → pankkia；lasi → lasia；äiti → äitiä；lehti → lehteä；lahti → lahtea；poski → poskea；järvi → järveä | 一般加 -a/-ä；部分词 i → e 再加 -a/-ä |
-| 规则四 | 词尾是辅音 | avain → avainta；puhelin → puhelinta；tulostin → tulostinta；lounas → lounasta；sormus → sormusta；pakastin → pakastinta；selain → selainta | 加 -ta / -tä |
-| 规则五 | 短词（单音节） | maa → maata；tee → teetä；yö → yötä；työ → työtä | 加 -ta / -tä，避免出现三个相同元音 |
+日常与考试中遇到以下五大场景，宾语或名词**必须用部分格**：
 
-规则三的 i → e 需要单独注意：`lehti → lehteä`、`järvi → järveä`、`lahti → lahtea`、`poski → poskea`。这一变化属于固有老词词干的词汇特性，没有简单表面规则可替代查词（如同样含 `a` 的 `pankki → pankkia`、`lasi → lasia` 仍保留 `i`），建议将这组高频词直接成对记住。
+<figure class="diagram">
+<svg viewBox="0 0 640 230" width="640" height="230" role="img" aria-label="芬兰语部分格与总格宾语三维判别流程图">
+  <rect x="8" y="8" width="624" height="214" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+  <rect x="24" y="24" width="592" height="58" rx="6" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.5"/>
+  <text x="40" y="47" font-size="13" font-weight="700" fill="var(--warn)">硬性强制部分格（无论动作是否完成，100% 必选部分格）：</text>
+  <text x="38" y="68" font-size="11.5" fill="var(--ink)">① 否定句 (ei osta tietokonetta) ｜ ② 数词 2+/monta (kaksi koiraa) ｜ ③ 不可数 (vettä, kahvia)</text>
+  <rect x="24" y="96" width="286" height="110" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="167" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent)">未完成 / 持续动作 / 部分格动词</text>
+  <text x="40" y="144" font-size="12" fill="var(--ink)">• 部分格动词：rakastaa, auttaa, etsiä,</text>
+  <text x="40" y="162" font-size="12" fill="var(--ink)">  katsoa, odottaa, kuunnella, pelata</text>
+  <text x="40" y="186" font-size="11.5" font-weight="600" fill="var(--accent)">例：Syön omenaa.（正在吃/吃一部分）</text>
+  <rect x="330" y="96" width="286" height="110" rx="6" fill="var(--surface-alt)" stroke="var(--line-strong)" stroke-width="1.5"/>
+  <text x="473" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">整体完成且肯定可数 → 总格 (-n)</text>
+  <text x="346" y="144" font-size="12" fill="var(--ink)">• 动作抵达终点，对象整个被消费或看完</text>
+  <text x="346" y="162" font-size="12" fill="var(--ink)">• Ostan leivän.（买一整个面包）</text>
+  <text x="346" y="186" font-size="11.5" font-weight="600" fill="var(--ok)">例：Syön omenan.（把整颗苹果吃完）</text>
+</svg>
+<figcaption>图 1：部分格硬规则与“部分格（未完成/部分）vs 总格（完整完成）”双维判据</figcaption>
+</figure>
 
-规则五的存在是为了避免三个相同元音连排：`maa + a` 若写成 `maaa` 不可读，所以改用 `-ta` 得 `maata`。同理 `tee → teetä`、`yö → yötä`。
+## 3. 宾语对立精解与考试造句 11 题全解
 
-### 10.3 特殊词尾与例外
+`syödä`（吃）与 `juoda`（喝）是最容易对比出部分格与总格（`kokonaisobjekti`）差别的动词：说吃**单个完整可数食物**时用总格 `-n`（`Syön omenan.` 吃掉一颗苹果），而**正在吃、只吃一部分**或吃**不可数/不定数量食物**用部分格（`Syön omenaa.` / `Syön leipää.` / `Juon maitoa.`）。
 
-材料专门列了「Erikoiset tapaukset」（特殊情况），这些必须整块记：
+下表是《Kertaus》造句真题（`13_Kertaa/6_PartitiiviLauseitaVASTAUKSET.docx`）的**11 组标准答案与解题拆解**（要求：**语序不变、动词按人称变位、宾语用部分格**）：
 
-| 类型 | 例词 → 部分格 | 说明 |
-| --- | --- | --- |
-| -nen 结尾 | punainen → punaista；nainen → naista；sininen → sinistä；virolainen → virolaista | -nen 变 -sta / -stä |
-| -si 结尾的旧词 | vesi → vettä；vuosi → vuotta；kuusi（六）→ kuutta；kuukausi → kuukautta | 去掉 -si，按词干加 -ta/-ttä |
-| i 脱落 | pieni → pientä；suuri → suurta；kuori → kuorta | i 去掉后加 -ta/-tä |
-| 人名 | David → Davidia；Hamad → Hamadia；Susan → Susania；Alex → Alexia；Mirjam → Mirjamia；Martin → Martinia；Marjut → Marjutia | 辅音结尾的人名先加 -i- 再加 -a/-ä |
+| 给定词串 | 标准答案 | 动词类与宾语变化点 |
+|---|---|---|
+| `Minä – auttaa – naapuri` | `Minä autan naapuria.` | `auttaa` VT1 (`tt→t`)；`naapuri → naapuria` |
+| `Sinä – syödä – kana – ja – riisi` | `Sinä syöt kanaa ja riisiä.` | `syödä` VT2；不可数食物双宾语皆部分格 |
+| `Juoda – sinä – olut?` | `Juotko sinä olutta?` | 疑问词尾 `-ko`；辅音词尾 `olut → olutta` |
+| `He – rakastaa – jäätelö` | `He rakastavat jäätelöä.` | 情感动词 VT1；`jäätelö → jäätelöä` |
+| `Sanna – etsiä – avain` | `Sanna etsii avainta.` | `etsiä` VT1；辅音词尾 `avain → avainta` |
+| `Tarja – ei ostaa – tietokone` | `Tarja ei osta tietokonetta.` | 否定式 + `e` 尾规则二 `tietokonetta` |
+| `Te – katsoa – puhelin` | `Te katsotte puhelinta.` | `katsoa` VT1；辅音词尾 `puhelin → puhelinta` |
+| `Me – odottaa – bussi` | `Me odotamme bussia.` | `odottaa` VT1 (`tt→t`)；`bussi → bussia` |
+| `Minä – ei kuunnella – musiikki` | `Minä en kuuntele musiikkia.` | VT3 逆向 KPT（`nn→nt`）+ `musiikkia` |
+| `Te – lukea – lehti` | `Te luette lehteä.` | VT1（`k→∅`）+ 固有 `i→e`（`lehti → lehteä`） |
+| `He – ei pelata – jalkapallo` | `He eivät pelaa jalkapalloa.` | VT4 逆向光杆词干 `pelaa` + `jalkapalloa` |
 
--nen 结尾的规律与第 9 讲属格一致：`-nen` 的词在变格时整体换成 `-se-` 词干（nainen → naise-），部分格就是 `naista`，属格是 `naisen`。记住「-nen → -se-」这一个动作，两类格都能推。
+## 4. -nen 词干机制与常见错误清单
 
-人名规则值得单拎出来：`David` 结尾是辅音 d，直接加 -a 会得到不可读的 `Davida`？实际上芬兰语的处理是**先加 i**：`Davidia`、`Hamadia`、`Susania`。这与第 9 讲属格「辅音结尾加 i 再加 n」是同一个思路。
+<details class="deep-dive" markdown="1">
+<summary>深水推导：为什么 -nen 词尾能同时推出属格 naisen 与部分格 naista？</summary>
 
-### 10.4 部分格复数：三条主要规律
+所有以 `-nen` 结尾的芬兰语词（如 `nainen, punainen, suomalainen, katsominen`）在进入屈折格变化时，词尾 `-nen` 都会替换为历史词干 **`-se-`**：
 
-材料给出的是三条最常用规律，并强调「由主格结尾决定」：
+- **属格单数**：`naise- + -n → naisen`（动名词：`katsomisen`）。
+- **部分格单数**：`naise-` 在去掉元音 `e` 后接辅音 `-ta/-tä` → **`naista`**（动名词：`katsomista`）。
+- **其他格**：`naisessa, naiselle, naiseksi`；复数属格 `naisten`，复数部分格 `naisia`。记住 `-se-` 词干，可一次打通全部 `-nen` 词变格！
 
-| 主格词尾 | 部分格复数词尾 | 例词 |
-| --- | --- | --- |
-| o, ö, u, y | -ja / -jä | koulu → kouluja；työ → töitä（例外，见下）；halo → haloja |
-| i | -eja / -ejä | tuoli → tuoleja；bussi → busseja；pankki → pankkeja |
-| a, i, in | -ia / -iä | koira → koiria；kirja → kirjoja（a → o + ja）；kissa → kissoja |
-| e | -ita / -itä | huone → huoneita；vaate → vaatteita |
-| -nen | -sia / -siä | nainen → naisia；punainen → punaisia |
-
-材料原文只给了前三行（o/ö/u/y → -ja；i → -eja；a/i/in → -ia），后两行是同类词的类推结果，用来补齐实际会遇到的 `huoneita`、`naisia`。
-
-注意 `a → o + ja` 这一小步：`kirja → kirjoja`、`kissa → kissoja`、`koira → koiria`（这里 a 直接变 i + a）。同样是 a 结尾，词干不同结果不同，所以复数部分格也要按词记，遇到新词先查再写。
-
-### 10.5 部分格的五大用法
-
-材料列出的用法条目是这一讲最该背下来的清单，每条都配了例句：
-
-| 用法 | 例句 | 说明 |
-| --- | --- | --- |
-| ① 数词 + 具体名词 | kaksi koiraa；kolme munaa；kaksi porkkanaa | 2 以上接部分格**单数**，不是复数 |
-| ② 否定动词 + 具体名词 | Minulla ei ole koiraa.；Tarja ei osta tietokonetta. | 否定句宾语一律部分格 |
-| ③ 部分格动词 | Rakastan sinua.；Katson koiraa.；Etsin opettajaa. | 这类动词的宾语习惯用部分格 |
-| ④ monta（许多） | Monta koiraa. | monta 后面接部分格单数 |
-| ⑤ 不可数名词 | Juon vettä.；Haluan teetä. | 液体、粉末、物质用部分格 |
-
-第 ③ 条需要一份动词清单，材料在复习题里给了足够的样本：`auttaa`（帮助）、`rakastaa`（爱）、`etsiä`（找）、`katsoa`（看）、`odottaa`（等）、`kuunnella`（听）、`lukea`（读）、`pelata`（玩）、`ostaa`（买，否定时）、`syödä`（吃，部分时）。这些动词的共同点是：动作可以「没完」，或对象本身是「一部分」。
-
-第 ② 条的否定规则要连带注意主语：`Minulla ei ole koiraa` 里 `minulla` 不变，只有宾语变。而 `Tarja ei osta tietokonetta` 里 `tietokone → tietokonetta`，是 e 结尾加 -tta 的规则二。
-
-### 10.6 部分格宾语与总格宾语的对立
-
-这是芬兰语语法的核心机制，也是材料没有明说但反复示范的差别。看两组对照：
-
-| 句子 | 含义 | 宾语的格 |
-| --- | --- | --- |
-| Katson elokuvan. | 我要看完这部电影（整部）。 | 总格 -n |
-| Katson elokuvaa. | 我正在看电影（没看完）。 | 部分格 -a |
-| Ostan leivän. | 我买（一整个）面包。 | 总格 -n |
-| Ostan leipää. | 我买些面包。 | 部分格 -a |
-| Syön omenan. | 我把一个苹果吃掉。 | 总格 -n |
-| Syön omenaa. | 我在吃苹果（吃着一部分）。 | 部分格 -a |
-| Juon maidon. | 我把（那杯）牛奶喝完。 | 总格 -n |
-| Juon maitoa. | 我喝（一些）牛奶。 | 部分格 -a |
-
-判断口诀：**结果完整 → 总格；过程未完 / 数量不定 → 部分格**。此外三种情况**永远**用部分格：否定句、数词 2 以上、不可数名词。这三条是硬规则，不需要判断语感。
-
-> **最容易被扣分的地方**：把「我喝牛奶」写成Juon maidon。牛奶不可数，必须是Juon maitoa。同理Syön leipää（吃面包）比Syön leivän（吃掉一整个）更常用于日常描述。
-
-### 10.7 造句练习：语序不变、动词变位、宾语部分格
-
-材料的复习题给了 11 组词，要求「用语序不变、动词变位、宾语用部分格」造出句子。这正好是考试题型，下面给出全部标准答案并标注操作步骤：
-
-| 给定词 | 标准答案 | 关键操作 |
-| --- | --- | --- |
-| Minä – auttaa – naapuri | Minä autan naapuria. | auttaa 第一类，naapuri → naapuria |
-| Sinä – syödä – kana – ja – riisi | Sinä syöt kanaa ja riisiä. | syödä 第二类；两个宾语都部分格 |
-| Juoda – sinä – olut? | Juotko sinä olutta? | 疑问句动词加 -ko，olut → olutta |
-| He – rakastaa – jäätelö | He rakastavat jäätelöä. | rakastaa 第一类，he → -vat |
-| Sanna – etsiä – avain | Sanna etsii avainta. | etsiä 第一类，avain → avainta |
-| Tarja – ei ostaa – tietokone | Tarja ei osta tietokonetta. | 否定式 + e 结尾 -tta |
-| Te – katsoa – puhelin | Te katsotte puhelinta. | katsoa 第一类，puhelin → puhelinta |
-| Me – odottaa – bussi | Me odotamme bussia. | odottaa 第一类，bussi → bussia |
-| Minä – ei kuunnella – musiikki | Minä en kuuntele musiikkia. | kuunnella 第三类，musiikki → musiikkia |
-| Te – lukea – lehti | Te luette lehteä. | lukea 第一类，lehti → lehteä（i → e） |
-| He – ei pelata – jalkapallo | He eivät pelaa jalkapalloa. | pelata 第四类，否定 eivät pelaa |
-
-最后一行值得单独说明：`pelata` 属第四类，词干 `pelaa-`，否定式是 `eivät pelaa`（不是 `pelata`）。`jalkapallo → jalkapalloa` 是 o 结尾加 -a。
-
-1. 读词串，找出主语 → 定动词 → 判动词类型 → 变位
-2. 找出宾语，按规则造部分格（元音 / e / i / 辅音 / 短词）
-3. 检查是否否定句或数词，若是则确认部分格
-4. 检查语序与原文一致，疑问句记得给动词加 -ko/-kö
-
-### 10.8 常见错误汇总
-
-> **高频错误 1**：数词后接主格：kolme muna错，应为kolme munaa。
-
-> **高频错误 2**：e 结尾忘加 -tta：huonea错，应为huonetta。
-
-> **高频错误 3**：-nen 结尾按普通词处理：naista对，naisena式的类推错；punainen → punaista。
-
-> **高频错误 4**：不可数名词用总格：Juon maidon、Ostan leivän（若只想说「买些面包」）。
-
-> **终极自检**：写完宾语问一句：这个动作「做完了吗」「数量确定吗」。两个都是「是」才用总格，否则用部分格。
-
-> **宾语是部分格还是属格：一条判据**：宾语格选择看**动作是否及于「整体」**：整体完成 → 属格（*Syön omenan* 我把苹果吃完）；部分/进行/未完成 → 部分格（*Syön omenaa* 我正在吃苹果/吃一部分）。否定句宾语永远部分格（*En syö omenaa*）。数量词后的宾语也走部分格（*ostan kaksi kirjaa*）。考试题往往把「进行中」和「将完成」混排，先问完成度再选格。
-
-## 典型例题与解析
+</details>
 
 <div class="worked-example" markdown="1">
-<div class="example-label">例 1 给 huone、avain、vesi、punainen、pieni 造部分格，并说明各自适用哪条规则。</div>
+<div class="example-label">例题 · 购物清单部分格综合填空实战</div>
 
-**解：**huone → `huonetta`（规则二：e 结尾加 -tta）；avain → `avainta`（规则四：辅音结尾加 -ta）；vesi → `vettä`（特殊：-si 去掉，双写 t）；punainen → `punaista`（-nen → -sta）；pieni → `pientä`（i 脱落加 -tä）。
+考场填空：`Ostan kaupasta 3 ___ (muna), 2 ___ (porkkana), ___ (öljy), ___ (sokeri), ___ (jauho). Aion leipoa ___ (porkkanakakku).`
 
-**思路：**先看词尾类别，再查特殊表。`vesi` 与 `pieni` 不属五条主规则，必须靠记忆表。
+1. **数词后部分格单数**：`3 munaa`、`2 porkkanaa`（切忌加 `-t` 变复数）。
+2. **不可数原料部分格**：`öljyä`（前元音）、`sokeria`、`jauhoa`。
+3. **意图动词宾语**：`aion leipoa porkkanakakkua`（正在准备/打算烤制，使用部分格 `-a`）。
 
 </div>
 
 <div class="worked-example" markdown="1">
-<div class="example-label">例 2 把「我买了三个鸡蛋和两袋牛奶」译成芬兰语。</div>
+<div class="example-label">例题 · 部分格四大高发错句修正</div>
 
-**解：**`Ostin kolme munaa ja kaksi maitoa.` 若用现在时：`Ostan kolme munaa ja kaksi maitoa.`
-
-**要点：**数词 3 与 2 后面都接部分格单数（munaa、maitoa）。`maito` 本身不可数，部分格 `maitoa` 兼有「一些牛奶」的意思。
-
-</div>
-
-<div class="worked-example" markdown="1">
-<div class="example-label">例 3 比较 Luen kirjaa 与 Luen kirjan，说明语境差别。</div>
-
-**解：**`Luen kirjaa` = 我在读一本书（读着，没读完）；`Luen kirjan` = 我把这本书读完（读完或承诺读完）。
-
-**语法：**前者部分格宾语，后者总格宾语。回答「你在做什么」用前者；回答「你今天要完成什么」用后者。
+| 错误写法 | 错误类型 | 规范修正 |
+|---|---|---|
+| `Minulla on kaksi koirat.` | 数词 `2` 后误用主格复数 | `Minulla on kaksi koiraa.` |
+| `Tarja ei osta huonea / perhea.` | `e` 结尾词漏用 `-tta/-ttä` | `Tarja ei osta huonetta / perhettä.` |
+| `Luen lehtiä`（想表达“读一份报纸”） | 把 `lehti` 的 `i→e` 词干搞混 | `Luen lehteä.`（复数“读多份报刊”才是 `lehtiä`） |
+| `Juon maidon.`（平时习惯喝牛奶） | 不可数物质误用了总格 `-n` | `Juon maitoa.` |
 
 </div>
-
-<div class="worked-example" markdown="1">
-<div class="example-label">例 4 改错：Minä en osta tietokone. / Syön kaksi omenat. / Juon vesi.</div>
-
-**解：**三处都要部分格：`Minä en osta tietokonetta.`（否定）／`Syön kaksi omenaa.`（数词）／`Juon vettä.`（不可数）。
-
-**共性：**三条不同的规则指向同一个结果——部分格。考试里只要看到否定、数词、物质名词，先写部分格再考虑别的。
-
-</div>
-
-## 部分格操作清单
-
-### 造部分格单数五步
-
-1. 看词尾：元音（非 e）→ +a/-ä；e → +tta/-ttä；i → +a/-ä（部分 i→e）；辅音 → +ta/-tä；单音节短词 → +ta/-tä
-2. 查特殊表：-nen → -sta；vesi/vuosi/kuusi/kuukausi；pieni/suuri/kuori
-3. 人名辅音结尾先加 -i-（David → Davidia）
-4. 检查元音和谐：a/o/u 用后元音，ä/ö/y 用前元音
-
-### 判断用不用部分格三问
-
-1. 是否否定句？是 → 部分格
-2. 是否数词 2 以上或 monta？是 → 部分格单数
-3. 动作是否完成、数量是否确定？否 → 部分格；是 → 总格
