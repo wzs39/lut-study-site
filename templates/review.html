@@ -7,13 +7,18 @@
       <h1>考前速查与闪卡复习</h1>
       <p class="home-sub">共收录 {{ total_exam_points }} 条核心考点（必考 {{ must_count }} 条 · 易错 {{ warn_count }} 条）与 {{ total_practice }} 道自测题。</p>
     </div>
-    <button type="button" id="flashcard-launch" class="btn primary">开始闪卡抽查</button>
+    <div class="review-actions">
+      <button type="button" id="flashcard-launch" class="btn primary">开始闪卡抽查</button>
+      <button type="button" id="review-print-btn" class="btn">打印 A4 速查单</button>
+      <button type="button" class="btn" data-open-sync>云同步 / 备份</button>
+    </div>
   </header>
 
   <div class="review-filters" role="group" aria-label="考点筛选">
     <button type="button" class="filter-btn is-active" data-tier-filter="all" aria-pressed="true">全部考点 {{ total_exam_points }}</button>
     <button type="button" class="filter-btn" data-tier-filter="must" aria-pressed="false">仅看必考 {{ must_count }}</button>
     <button type="button" class="filter-btn" data-tier-filter="warn" aria-pressed="false">仅看易错 {{ warn_count }}</button>
+    <button type="button" class="filter-btn" data-tier-filter="due" aria-pressed="false">今日到期复习 <span id="due-count-badge" class="pill pill-muted">0</span></button>
     <button type="button" class="filter-btn" data-tier-filter="wrong" aria-pressed="false">我的错题与待重做</button>
   </div>
 
@@ -24,23 +29,10 @@
     {% endfor %}
   </div>
 
-  <p id="review-count" class="home-sub" role="status" style="margin-bottom:0.75rem;">显示全部 {{ total_exam_points }} 条考点</p>
+  <p id="review-count" class="home-sub" role="status">正在准备考点清单…</p>
   <p id="review-empty" class="home-sub" hidden>当前筛选条件下暂无匹配考点。</p>
 
-  <section class="review-list" aria-label="考点清单">
-    {% for item in exam_items %}
-    <article class="exam-item" data-tier="{{ item.tier }}" data-course-id="{{ item.course_id }}" data-lecture-id="{{ item.lecture_id }}">
-      <div class="exam-item-head">
-        <span class="tier-pill" data-tier="{{ item.tier }}">{{ '必考' if item.tier == 'must' else '易错' }}</span>
-        <span class="exam-item-title">{{ item.title }}</span>
-      </div>
-      <div class="exam-item-detail">{{ item.detail_html | safe }}</div>
-      <p class="home-sub" style="margin-top:0.4rem;">
-        <a href="{{ item.url }}">{{ item.course_name }} · {{ item.lecture_title }} →</a>
-      </p>
-    </article>
-    {% endfor %}
-  </section>
+  <section id="review-exam-list" class="review-list" aria-label="考点清单"></section>
 
   <section id="wrong-practice-list" class="review-list" hidden aria-label="错题与待重做列表"></section>
 

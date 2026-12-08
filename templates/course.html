@@ -9,7 +9,7 @@
   </nav>
 
   <header class="course-header">
-    <p class="home-sub">{{ course.code }} · {{ course.name_en }}</p>
+    <p class="home-sub">{{ course.code }} · {{ course.name_en }}{% if course.school %} · {{ course.school }}{% endif %}{% if course.term %} · {{ course.term }}{% endif %}</p>
     <h1>{{ course.name_zh }}</h1>
     <p class="home-sub">{{ course.summary }}</p>
     <p class="home-sub">共 {{ course.chapters_count }} 章 · {{ course.v2_lectures|length }} 讲{% if course.handcrafted_count > 0 %}（含 {{ course.handcrafted_count }} 篇精修样板）{% endif %} <span class="row-progress" data-course-progress="{{ course.id }}" data-v2-total="{{ course.v2_lectures|length }}"></span></p>
@@ -45,5 +45,22 @@
     </div>
     {% endfor %}
   </section>
+
+  <section id="community-chapters-section" class="lecture-section" hidden aria-label="同学补充笔记与资料">
+    <div class="section-header">
+      <h2>同学实时补充笔记与资料</h2>
+      <span class="pill pill-muted">站内直传</span>
+    </div>
+    <div id="community-chapters-list" class="community-list"></div>
+  </section>
+
+  <details id="courseware-hub" class="meta-drawer" data-course-id="{{ course.id }}" data-courseware-count="{{ course.courseware_count }}">
+    <summary>原始课件资料库（R2 直链 · {{ course.courseware_count }} 份）</summary>
+    <div class="drawer-body">
+      <div id="courseware-list" class="courseware-list">
+        <p class="home-sub">{% if course.courseware_count > 0 %}展开后加载本课 {{ course.courseware_count }} 份原始课件直链…{% else %}本课程暂无关联原始课件文件。{% endif %}</p>
+      </div>
+    </div>
+  </details>
 </main>
 {% endblock %}

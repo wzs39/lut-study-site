@@ -76,8 +76,23 @@ def site_url(built_site: Path):
 
 def test_build_check_and_html_contracts(built_site: Path) -> None:
     assert (built_site / "submit.html").is_file(), "Missing built submit.html"
+    assert (built_site / "course.html").is_file(), "Missing built dynamic course.html shell"
+    assert (built_site / "admin.html").is_file(), "Missing built admin.html shell"
+    assert (built_site / "review.html").is_file(), "Missing built review.html"
+    assert (built_site / "review.html").stat().st_size < 35 * 1024, (
+        f"review.html too large: {(built_site / 'review.html').stat().st_size} B (budget < 35 KB)"
+    )
+
     assert (built_site / "assets" / "submit-catalog.json").is_file(), "Missing submit-catalog.json"
+    assert (built_site / "assets" / "runtime-config.json").is_file(), "Missing runtime-config.json"
     assert (built_site / "assets" / "submit.js").is_file(), "Missing assets/submit.js"
+    assert (built_site / "assets" / "community.js").is_file(), "Missing assets/community.js"
+    assert (built_site / "assets" / "course-dynamic.js").is_file(), "Missing assets/course-dynamic.js"
+    assert (built_site / "assets" / "admin.js").is_file(), "Missing assets/admin.js"
+
+    # Legacy monolithic JSON assets must be retired
+    assert not (built_site / "assets" / "search-data.json").exists(), "Legacy search-data.json must not exist"
+    assert not (built_site / "assets" / "practice-data.json").exists(), "Legacy practice-data.json must not exist"
 
     html_files = sorted(built_site.rglob("*.html"))
     assert len(html_files) >= 150, f"Expected >=150 HTML files in dist/, got {len(html_files)}"
@@ -91,19 +106,54 @@ def test_build_check_and_html_contracts(built_site: Path) -> None:
         assert "待迁移" not in text, f"Found leftover placeholder '待迁移' in {p.relative_to(built_site)}"
         soup = BeautifulSoup(text, "html.parser")
         assert not soup.find("style"), f"Inline <style> found in {p.relative_to(built_site)}"
+
+        inline_scripts = [s for s in soup.find_all("script") if not s.get("src")]
+        assert len(inline_scripts) == 1, (
+            f"Expected exactly 1 anti-FOUC inline script in {p.relative_to(built_site)}, got {len(inline_scripts)}"
+        )
+        inline_bytes = len((inline_scripts[0].string or inline_scripts[0].get_text()).encode("utf-8"))
+        assert inline_bytes < 300, (
+            f"Inline script in {p.relative_to(built_site)} is {inline_bytes} B (>= 300 B)"
+        )
+
+        nav_links = soup.select("header.topbar .nav-link")
+        assert len(nav_links) == 3, (
+            f"Expected 3 .nav-link items in {p.relative_to(built_site)}, got {len(nav_links)}"
+        )
+
         assert soup.find("link", rel="stylesheet", href=re.compile(r"assets/app\.css$")), (
             f"Missing external app.css link in {p.relative_to(built_site)}"
         )
         assert soup.find("script", src=re.compile(r"assets/app\.js$"), defer=True), (
             f"Missing deferred app.js script in {p.relative_to(built_site)}"
         )
+        assert soup.find("script", src=re.compile(r"assets/community\.js$"), defer=True), (
+            f"Missing deferred community.js script in {p.relative_to(built_site)}"
+        )
+
         submit_script = soup.find("script", src=re.compile(r"assets/submit\.js$"))
-        if p.name == "submit.html":
+        if p == built_site / "submit.html":
             assert submit_script and submit_script.get("defer") is not None, (
                 "submit.html must load deferred assets/submit.js"
             )
         else:
             assert submit_script is None, f"submit.js should only load on submit.html, found in {p.relative_to(built_site)}"
+
+        dyn_script = soup.find("script", src=re.compile(r"assets/course-dynamic\.js$"))
+        if p == built_site / "course.html":
+            assert dyn_script and dyn_script.get("defer") is not None, (
+                "course.html must load deferred assets/course-dynamic.js"
+            )
+        else:
+            assert dyn_script is None, f"course-dynamic.js should only load on course.html, found in {p.relative_to(built_site)}"
+
+        admin_script = soup.find("script", src=re.compile(r"assets/admin\.js$"))
+        if p == built_site / "admin.html":
+            assert admin_script and admin_script.get("defer") is not None, (
+                "admin.html must load deferred assets/admin.js"
+            )
+        else:
+            assert admin_script is None, f"admin.js should only load on admin.html, found in {p.relative_to(built_site)}"
 
         # Reject literal HTML sup/sub leaked into <code> spans and literal backticks in .example-label
         for code_el in soup.find_all("code"):
@@ -222,13 +272,36 @@ def test_content_guardrails() -> None:
 def test_css_tokens_and_no_slop_gradients(built_site: Path) -> None:
     css = CSS_PATH.read_text(encoding="utf-8")
     assert "linear-gradient" not in css, "Forbidden linear-gradient in app.css"
+    assert "@media print" in css, "Missing @media print rules in app.css"
+    assert "@page" in css and "A4" in css, "Missing @page A4 print rule in app.css"
+
     assert (built_site / "assets" / "app.css").is_file()
     assert (built_site / "assets" / "app.js").is_file()
-    search_json = built_site / "assets" / "search-data.json"
-    practice_json = built_site / "assets" / "practice-data.json"
-    assert search_json.is_file()
-    assert search_json.stat().st_size < 600 * 1024, f"search-data.json too large: {search_json.stat().st_size} B"
-    assert practice_json.is_file()
+    search_core = built_site / "assets" / "search-core.json"
+    manifest_file = built_site / "assets" / "shards" / "manifest.json"
+    assert search_core.is_file(), "Missing assets/search-core.json"
+    assert search_core.stat().st_size < 80 * 1024, (
+        f"search-core.json too large: {search_core.stat().st_size} B (budget < 80 KB)"
+    )
+    assert manifest_file.is_file(), "Missing assets/shards/manifest.json"
+
+    manifest = json.loads(manifest_file.read_text(encoding="utf-8"))
+    courses = manifest.get("courses", [])
+    assert len(courses) == 15, f"Expected 15 courses in shards manifest, got {len(courses)}"
+    for entry in courses:
+        cid = entry["id"]
+        shard_path = built_site / "assets" / "shards" / f"course-{cid}.json"
+        assert shard_path.is_file(), f"Missing course shard: {shard_path}"
+        assert shard_path.stat().st_size < 150 * 1024, (
+            f"course-{cid}.json too large: {shard_path.stat().st_size} B (budget < 150 KB)"
+        )
+        shard_data = json.loads(shard_path.read_text(encoding="utf-8"))
+        for cw in shard_data.get("courseware", []):
+            rel = str(cw.get("rel", ""))
+            name = str(cw.get("name", ""))
+            assert not re.search(r"(?:^|/)submissions(?:/|$)|zishuo|004027128", rel + " " + name, re.I), (
+                f"Private path leaked into shard course-{cid}.json: {rel!r}"
+            )
 
     # Check key WCAG AA contrast pairs (>= 4.5:1)
     assert _contrast_ratio("#18181b", "#fafaf8") >= 12.0
@@ -240,16 +313,17 @@ def test_css_tokens_and_no_slop_gradients(built_site: Path) -> None:
 
 
 def test_e2e_user_flows_desktop_and_mobile(site_url: str, built_site: Path, tmp_path: Path) -> None:
-    search_data = json.loads((built_site / "assets" / "search-data.json").read_text(encoding="utf-8"))
-    practice_data = json.loads((built_site / "assets" / "practice-data.json").read_text(encoding="utf-8"))
-    assert search_data.get("items"), "search-data.json has no items"
-    assert len(practice_data.get("practice", [])) >= 100, "practice-data.json missing full-site practice items"
+    search_core = json.loads((built_site / "assets" / "search-core.json").read_text(encoding="utf-8"))
+    manifest = json.loads((built_site / "assets" / "shards" / "manifest.json").read_text(encoding="utf-8"))
+    assert search_core.get("items"), "search-core.json has no items"
+    total_practice = sum(int(c.get("practiceCount", 0)) for c in manifest.get("courses", []))
+    assert total_practice >= 100, f"Expected >= 100 practice cards across shards, got {total_practice}"
 
     with sync_playwright() as p:
         browser = p.chromium.launch()
         try:
             # 1. Desktop 1440x900
-            ctx = browser.new_context(viewport={"width": 1440, "height": 900})
+            ctx = browser.new_context(viewport={"width": 1440, "height": 900}, accept_downloads=True)
             page = ctx.new_page()
             errors: list[str] = []
             page.on("pageerror", lambda e: errors.append(str(e)))
@@ -261,18 +335,67 @@ def test_e2e_user_flows_desktop_and_mobile(site_url: str, built_site: Path, tmp_
             assert first_row.is_visible()
             box = first_row.bounding_box()
             assert box is not None and box["y"] < 900, f"Course row pushed below fold on desktop: {box}"
+            assert "HEBUT" in first_row.inner_text() or "LUT" in first_row.inner_text()
+            assert "2025-2026" in first_row.inner_text()
 
-            # Filter handcrafted courses
+            # Home status x category filters
+            page.click('[data-status-filter="archived"]')
+            assert page.locator(".course-row:visible").count() == 0
+            page.click('[data-status-filter="active"]')
+            assert page.locator(".course-row:visible").count() == 15
             page.click('.filter-btn[data-cat="v2"]')
-            assert page.locator('.course-row:visible').count() >= 7
+            assert page.locator(".course-row:visible").count() >= 7
+            page.click('[data-status-filter="all"]')
+            page.click('.filter-btn[data-cat="all"]')
+            assert page.locator(".course-row:visible").count() == 15
 
-            # Ctrl+K command palette
+            # Ctrl+K command palette (core + sharded exam/heading items)
             page.keyboard.press("Control+k")
             assert page.locator("#cmd-modal").evaluate("el => el.open")
             page.fill("#cmd-input", "补码")
-            page.wait_for_selector("#cmd-results a")
-            assert page.locator("#cmd-results a").count() >= 1
+            page.wait_for_function(
+                "() => document.querySelectorAll('#cmd-results a').length >= 1 && "
+                "Array.from(document.querySelectorAll('#cmd-results a')).some(a => a.textContent.includes('必考') || a.textContent.includes('易错') || a.textContent.includes('补码'))"
+            )
             page.keyboard.press("Escape")
+
+            # Offline Local JSON backup export + import merge in #sync-modal
+            page.click('[data-open-sync]')
+            assert page.locator("#sync-modal").evaluate("el => el.open")
+            with page.expect_download() as dl_info:
+                page.click("#backup-export-btn")
+            download = dl_info.value
+            assert download.suggested_filename.startswith("lut-study-backup-")
+            exported_path = tmp_path / "exported_backup.json"
+            download.save_as(str(exported_path))
+            exported_data = json.loads(exported_path.read_text(encoding="utf-8"))
+            assert "lectures" in exported_data and "practice" in exported_data
+
+            import_payload = {
+                "schema": "lut-v2-learning-1",
+                "version": 2,
+                "lectures": {
+                    "86/w2-number-systems": {
+                        "status": "review",
+                        "title": "第 2 周 · 数制与进制转换",
+                        "url": "c/86/w2-number-systems.html",
+                        "courseName": "计算机基础与数字逻辑",
+                        "updatedAt": 9999999999999,
+                    }
+                },
+                "practice": {},
+                "lastLecture": None,
+            }
+            import_file = tmp_path / "import_backup.json"
+            import_file.write_text(json.dumps(import_payload, ensure_ascii=False), encoding="utf-8")
+            page.set_input_files("#backup-import-input", str(import_file))
+            page.wait_for_function(
+                "() => (document.getElementById('backup-status')?.textContent || '').includes('已成功合并导入')"
+            )
+            stored_after_import = page.evaluate("() => window.LUTStore.readStore()")
+            assert stored_after_import["lectures"]["86/w2-number-systems"]["status"] == "review"
+            page.click('#sync-modal [data-close-modal]')
+            assert not page.locator("#sync-modal").evaluate("el => el.open")
 
             # Dark mode toggle
             assert page.locator("html").get_attribute("data-theme") == "light"
@@ -280,11 +403,18 @@ def test_e2e_user_flows_desktop_and_mobile(site_url: str, built_site: Path, tmp_
             assert page.locator("html").get_attribute("data-theme") == "dark"
             assert page.evaluate("localStorage.getItem('lut-v2-theme')") == "dark"
 
-            # Prev/Next lecture navigation in c/86 (w2 -> w3 -> w4 -> w3) & #read-progress
+            # Prev/Next lecture navigation in c/86 (w2 -> w3 -> w4 -> w3) & #read-progress & print/errata strip
             page.goto(f"{site_url}/c/86/w2-number-systems.html", wait_until="networkidle")
             page.locator(".lecture-pager a.is-next").click()
             page.wait_for_url("**/c/86/w3-signed-numbers-and-float.html")
             assert page.locator("html").get_attribute("data-theme") == "dark"
+            errata_href = page.locator("#errata-btn").get_attribute("href") or ""
+            assert "template=errata.yml" in errata_href
+            assert "lecture_id=86/w3-signed-numbers-and-float" in errata_href or "lecture_id=86%2Fw3-signed-numbers-and-float" in errata_href
+            page.evaluate("(() => { window.__printed = 0; window.print = () => { window.__printed += 1; }; })()")
+            page.click("#print-cheat-btn")
+            assert page.evaluate("window.__printed") == 1
+
             page.evaluate("window.scrollTo(0, 600)")
             page.wait_for_function("parseFloat(document.getElementById('read-progress').style.width || '0') > 0")
             page.click('[data-lecture-status="mastered"]')
@@ -303,9 +433,23 @@ def test_e2e_user_flows_desktop_and_mobile(site_url: str, built_site: Path, tmp_
             assert page.locator("#continue-bar").is_visible()
             assert "已掌握 1 / " in page.locator('[data-course-progress="86"]').inner_text()
 
-            # Course overview page (all lectures live, zero 待迁移)
+            # Course overview page + #courseware-hub R2 drawer
             page.goto(f"{site_url}/c/86/index.html", wait_until="networkidle")
             assert page.locator(".chapter-item a").count() >= 14
+            page.click("#courseware-hub summary")
+            page.wait_for_selector("#courseware-list .cw-item a")
+            cw_hrefs = page.eval_on_selector_all(
+                "#courseware-list .cw-item a.cw-name",
+                "els => els.map(e => e.getAttribute('href') || '')",
+            )
+            assert len(cw_hrefs) >= 10
+            for href in cw_hrefs:
+                assert href.startswith("https://pub-38a7790f275347929341e0a0a8d5f151.r2.dev/courseware/"), (
+                    f"Unexpected courseware R2 href: {href}"
+                )
+                assert not re.search(r"submissions|zishuo|004027128", href, re.I), (
+                    f"Private marker in courseware link: {href}"
+                )
 
             # Newly added handcrafted lectures load cleanly
             for slug_path in (
@@ -319,27 +463,45 @@ def test_e2e_user_flows_desktop_and_mobile(site_url: str, built_site: Path, tmp_
                 page.goto(f"{site_url}{slug_path}", wait_until="networkidle")
                 assert page.locator("article.prose h2").count() >= 3
 
-            # Review page: combined Course x Tier filters & flashcard modal
+            # Review page: sharded Course x Tier x due x wrong filters, SM-2 flashcard progression, & print button
             page.goto(f"{site_url}/review.html", wait_until="networkidle")
             assert page.locator(".review-course-filters [data-course-filter]").count() >= 10
-            total_exam = page.locator(".review-list .exam-item").count()
+            page.wait_for_function("() => document.querySelectorAll('#review-exam-list .exam-item').length >= 100")
+            total_exam = page.locator("#review-exam-list .exam-item").count()
             assert total_exam >= 100
+
             page.click('[data-course-filter="86"]')
-            assert page.locator('.review-list .exam-item[data-course-id="30361"]:visible').count() == 0
-            assert page.locator('.review-list .exam-item[data-course-id="86"]:visible').count() >= 10
+            page.wait_for_function(
+                "() => document.querySelectorAll('#review-exam-list .exam-item').length >= 10 && "
+                "document.querySelectorAll('#review-exam-list .exam-item[data-course-id=\"30361\"]').length === 0"
+            )
             page.click('[data-tier-filter="must"]')
-            assert page.locator('.review-list .exam-item[data-tier="warn"]:visible').count() == 0
-            assert page.locator('.review-list .exam-item[data-course-id="86"][data-tier="must"]:visible').count() >= 1
+            page.wait_for_function(
+                "() => document.querySelectorAll('#review-exam-list .exam-item[data-course-id=\"86\"][data-tier=\"must\"]').length >= 1 && "
+                "document.querySelectorAll('#review-exam-list .exam-item[data-tier=\"warn\"]').length === 0"
+            )
             page.click('[data-course-filter="33295"]')
             page.click('[data-tier-filter="warn"]')
-            assert page.locator('.review-list .exam-item[data-course-id="33295"][data-tier="warn"]:visible').count() >= 1
-            assert page.locator('.review-list .exam-item[data-course-id="86"]:visible').count() == 0
+            page.wait_for_function(
+                "() => document.querySelectorAll('#review-exam-list .exam-item[data-course-id=\"33295\"][data-tier=\"warn\"]').length >= 1 && "
+                "document.querySelectorAll('#review-exam-list .exam-item[data-course-id=\"86\"]').length === 0"
+            )
+
+            # Print button
+            page.evaluate("(() => { window.__revPrinted = 0; window.print = () => { window.__revPrinted += 1; }; })()")
+            page.click("#review-print-btn")
+            assert page.evaluate("window.__revPrinted") == 1
+
+            # Due & wrong filters
             page.click('[data-course-filter="all"]')
+            page.click('[data-tier-filter="due"]')
+            page.wait_for_selector("#wrong-practice-list .exam-item")
+            assert page.locator("#wrong-practice-list .exam-item").count() >= 1
             page.click('[data-tier-filter="wrong"]')
             page.wait_for_selector("#wrong-practice-list .exam-item")
             assert page.locator("#wrong-practice-list .exam-item").count() >= 1
 
-            # Flashcard modal opens and flips
+            # Flashcard modal opens, flips, and writes SM-2-lite interval/nextReviewAt
             page.click("#flashcard-launch")
             assert page.locator("#flashcard-modal").evaluate("el => el.open")
             page.wait_for_function("document.querySelector('#fc-prompt') && document.querySelector('#fc-prompt').textContent.trim().length > 0")
@@ -350,6 +512,13 @@ def test_e2e_user_flows_desktop_and_mobile(site_url: str, built_site: Path, tmp_
             page.click('#flashcard-modal [data-fc="answer"]')
             assert page.locator("#fc-answer").is_visible()
             page.click('#flashcard-modal [data-fc="mastered"]')
+            sm2_ok = page.evaluate(
+                """() => {
+                    const st = window.LUTStore.readStore();
+                    return Object.values(st.practice || {}).some(e => e && e.status === 'mastered' && e.reps >= 1 && e.intervalDays >= 1 && e.nextReviewAt > Date.now());
+                }"""
+            )
+            assert sm2_ok, "Flashcard mastered action did not persist SM-2-lite fields"
             page.click('#flashcard-modal [data-fc="close"] >> nth=1')
             assert not page.locator("#flashcard-modal").evaluate("el => el.open")
 
@@ -471,6 +640,8 @@ def test_e2e_user_flows_desktop_and_mobile(site_url: str, built_site: Path, tmp_
                 "/c/29428/digital-orientation.html",
                 "/review.html",
                 "/submit.html",
+                "/course.html",
+                "/admin.html",
             ):
                 mpage.goto(f"{site_url}{path}", wait_until="networkidle")
                 overflow = mpage.evaluate("document.documentElement.scrollWidth > window.innerWidth")

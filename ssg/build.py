@@ -33,12 +33,19 @@ TEMPLATES_DIR = ROOT / "templates"
 SRC_DIR = ROOT / "src"
 DIST_DIR = ROOT / "dist"
 UPLOADS_DIR = ROOT / "uploads"
+DATA_DIR = ROOT / "data"
+COURSEWARE_INDEX_FILE = DATA_DIR / "courseware-index.json"
 COURSES_FILE = ROOT / "courses.yaml"
+
+DEFAULT_R2_PUBLIC_BASE = "https://pub-38a7790f275347929341e0a0a8d5f151.r2.dev"
+DEFAULT_COURSEWARE_BASE_URL = f"{DEFAULT_R2_PUBLIC_BASE}/courseware"
+PRIVATE_PATH_RE = re.compile(r"(?:/|\\)submissions(?:/|\\)|zishuo|004027128", re.I)
 
 VALID_CATEGORIES = {"stem-cs", "stem-math", "lang", "guide"}
 VALID_ARCHETYPES = {"stem", "language", "guide"}
 VALID_TIERS = {"must", "warn"}
 VALID_QUALITIES = {"handcrafted", "migrated", "contributed"}
+VALID_STATUSES = {"active", "archived"}
 
 ALLOWED_ATTACHMENT_EXTENSIONS = frozenset(
     {
@@ -519,18 +526,68 @@ def validate_lecture_doc(
     return errors
 
 
-def load_courses(courses_path: Path = COURSES_FILE) -> list[dict[str, Any]]:
+def load_courses(courses_path: Path = COURSES_FILE, strict: bool = False) -> list[dict[str, Any]]:
     """Load and validate courses.yaml."""
     raw = yaml.safe_load(courses_path.read_text(encoding="utf-8"))
     courses = raw.get("courses", []) if isinstance(raw, dict) else []
     if not courses:
         raise ValueError(f"{courses_path}: no courses defined")
     for course in courses:
+        cid = course.get("id")
         if course.get("category") not in VALID_CATEGORIES:
-            raise ValueError(f"Invalid category for course {course.get('id')}: {course.get('category')}")
+            raise ValueError(f"Invalid category for course {cid}: {course.get('category')}")
         if course.get("archetype") not in VALID_ARCHETYPES:
-            raise ValueError(f"Invalid archetype for course {course.get('id')}: {course.get('archetype')}")
+            raise ValueError(f"Invalid archetype for course {cid}: {course.get('archetype')}")
+
+        term = str(course.get("term") or "").strip()
+        school = str(course.get("school") or "").strip()
+        status = str(course.get("status") or "").strip()
+
+        if strict:
+            if not term:
+                raise ValueError(f"Missing or empty 'term' for course {cid}")
+            if not school:
+                raise ValueError(f"Missing or empty 'school' for course {cid}")
+            if status not in VALID_STATUSES:
+                raise ValueError(f"Invalid or missing 'status' for course {cid}: {status!r}")
+        else:
+            if not status:
+                status = "active"
+            elif status not in VALID_STATUSES:
+                raise ValueError(f"Invalid 'status' for course {cid}: {status!r}")
+
+        course["term"] = term
+        course["school"] = school
+        course["status"] = status
     return sorted(courses, key=lambda c: int(c.get("order", 999)))
+
+
+def load_courseware_index(index_path: Path = COURSEWARE_INDEX_FILE) -> tuple[str, dict[str, list[dict[str, Any]]]]:
+    """Load R2 courseware index JSON if present and filter any private entries defensively."""
+    if not index_path.is_file():
+        return DEFAULT_COURSEWARE_BASE_URL, {}
+    raw = json.loads(index_path.read_text(encoding="utf-8"))
+    if not isinstance(raw, dict):
+        return DEFAULT_COURSEWARE_BASE_URL, {}
+    base_url = str(raw.get("baseUrl") or DEFAULT_COURSEWARE_BASE_URL).strip().rstrip("/")
+    by_course_raw = raw.get("byCourse") or {}
+    by_course: dict[str, list[dict[str, Any]]] = {}
+    if isinstance(by_course_raw, dict):
+        for cid, entries in by_course_raw.items():
+            if not isinstance(entries, list):
+                continue
+            safe_entries: list[dict[str, Any]] = []
+            for item in entries:
+                if not isinstance(item, dict):
+                    continue
+                rel = str(item.get("rel") or "")
+                item_id = str(item.get("id") or "")
+                name = str(item.get("name") or "")
+                if PRIVATE_PATH_RE.search(rel) or PRIVATE_PATH_RE.search(item_id) or PRIVATE_PATH_RE.search(name):
+                    continue
+                safe_entries.append(item)
+            by_course[str(cid)] = safe_entries
+    return base_url, by_course
 
 
 def load_lectures(valid_course_ids: set[str], content_dir: Path = CONTENT_DIR) -> tuple[dict[str, list[dict[str, Any]]], list[str]]:
@@ -784,13 +841,17 @@ def validate_rendered_pages(pages: dict[str, str], extra_assets: set[str]) -> li
     return errors
 
 
-def build_site(write_output: bool = True) -> tuple[dict[str, str], dict[str, Any], list[str]]:
-    """Compile all v2 pages, search index, and validate outputs."""
-    courses = load_courses(COURSES_FILE)
+def build_site(write_output: bool = True, check_mode: bool = False) -> tuple[dict[str, str], dict[str, Any], list[str]]:
+    """Compile all v2 pages, sharded search/review indexes, and validate outputs."""
+    try:
+        courses = load_courses(COURSES_FILE, strict=check_mode)
+    except ValueError as exc:
+        return {}, {}, [str(exc)]
     valid_ids = {str(c["id"]) for c in courses}
     lectures_by_course, content_errors = load_lectures(valid_ids, CONTENT_DIR)
     if content_errors:
         return {}, {}, content_errors
+    r2_base_url, courseware_by_course = load_courseware_index(COURSEWARE_INDEX_FILE)
 
     env = Environment(
         loader=FileSystemLoader(str(TEMPLATES_DIR)),
@@ -811,6 +872,7 @@ def build_site(write_output: bool = True) -> tuple[dict[str, str], dict[str, Any
         v2_lecs = lectures_by_course.get(cid, [])
         has_v2 = len(v2_lecs) > 0
         handcrafted_lecs = [l for l in v2_lecs if l.get("quality", "handcrafted") == "handcrafted"]
+        course_cw = courseware_by_course.get(cid, [])
         if has_v2:
             v2_courses_count += 1
             v2_lectures_total += len(v2_lecs)
@@ -826,6 +888,8 @@ def build_site(write_output: bool = True) -> tuple[dict[str, str], dict[str, Any
                 "v2_lectures": v2_lecs,
                 "handcrafted_lectures": handcrafted_lecs,
                 "handcrafted_count": len(handcrafted_lecs),
+                "courseware": course_cw,
+                "courseware_count": len(course_cw),
                 "chapters": build_course_chapters(course, v2_lecs),
             }
         )
@@ -853,103 +917,143 @@ def build_site(write_output: bool = True) -> tuple[dict[str, str], dict[str, Any
     lecture_tpl = env.get_template("lecture.html")
 
     exam_items: list[dict[str, Any]] = []
-    search_items: list[dict[str, Any]] = []
+    core_search_items: list[dict[str, Any]] = []
+    all_search_items: list[dict[str, Any]] = []
     practice_items: list[dict[str, Any]] = []
+    manifest_courses: list[dict[str, Any]] = []
+    course_shards: dict[str, dict[str, Any]] = {}
 
     for course in enriched_courses:
-        if not course["has_v2"]:
-            continue
         cid = course["id"]
-        search_items.append(
-            {
+        course_cw = course["courseware"]
+        course_exam_points: list[dict[str, Any]] = []
+        course_practice_items: list[dict[str, Any]] = []
+        course_shard_search: list[dict[str, Any]] = []
+
+        if course["has_v2"]:
+            course_search_entry = {
                 "type": "course",
                 "title": course["name_zh"],
                 "subtitle": f"{course['code']} · {course['name_en']}",
                 "url": f"c/{cid}/index.html",
                 "keywords": f"{cid} {course['code']} {course['name_en']} {course['summary']}",
             }
-        )
-        pages[f"c/{cid}/index.html"] = course_tpl.render(
-            page_title=f"{course['name_zh']} · LUT 讲义站 v2",
-            page_type="course",
-            root_rel="../../",
-            course=course,
-        )
+            core_search_items.append(course_search_entry)
+            all_search_items.append(course_search_entry)
 
-        v2_lecs = course["v2_lectures"]
-        for idx, lec in enumerate(v2_lecs):
-            rel_url = f"c/{cid}/{lec['slug']}.html"
-            prev_lec = v2_lecs[idx - 1] if idx > 0 else None
-            next_lec = v2_lecs[idx + 1] if idx + 1 < len(v2_lecs) else None
-
-            pages[rel_url] = lecture_tpl.render(
-                page_title=f"{lec['title']} · {course['name_zh']}",
-                page_type="lecture",
+            pages[f"c/{cid}/index.html"] = course_tpl.render(
+                page_title=f"{course['name_zh']} · LUT 讲义站 v2",
+                page_type="course",
                 root_rel="../../",
                 course=course,
-                lecture=lec,
-                page_rel_url=rel_url,
-                prev_lecture=prev_lec,
-                next_lecture=next_lec,
             )
 
-            search_items.append(
-                {
+            v2_lecs = course["v2_lectures"]
+            for idx, lec in enumerate(v2_lecs):
+                rel_url = f"c/{cid}/{lec['slug']}.html"
+                prev_lec = v2_lecs[idx - 1] if idx > 0 else None
+                next_lec = v2_lecs[idx + 1] if idx + 1 < len(v2_lecs) else None
+
+                pages[rel_url] = lecture_tpl.render(
+                    page_title=f"{lec['title']} · {course['name_zh']}",
+                    page_type="lecture",
+                    root_rel="../../",
+                    course=course,
+                    lecture=lec,
+                    page_rel_url=rel_url,
+                    prev_lecture=prev_lec,
+                    next_lecture=next_lec,
+                    repo="wzs39/lut-study-site",
+                )
+
+                lec_search_entry = {
                     "type": "lecture",
                     "title": lec["title"],
                     "subtitle": f"{course['name_zh']} · {lec['chapter']}",
                     "url": rel_url,
-                    "keywords": f"{lec.get('subtitle', '')} {lec['tldr']} {' '.join(lec.get('outcomes', []))}",
+                    "keywords": f"{lec.get('subtitle', '')} {lec['tldr']}".strip(),
                 }
-            )
+                core_search_items.append(lec_search_entry)
+                all_search_items.append(lec_search_entry)
 
-            for heading in lec["toc"]:
-                if heading["level"] != 2:
-                    continue
-                search_items.append(
-                    {
+                for heading in lec["toc"]:
+                    if heading["level"] != 2:
+                        continue
+                    heading_entry = {
                         "type": "heading",
                         "title": heading["text"],
                         "subtitle": f"{course['name_zh']} · {lec['title']}",
                         "url": f"{rel_url}#{heading['id']}",
-                        "keywords": heading["text"],
                     }
-                )
+                    course_shard_search.append(heading_entry)
+                    all_search_items.append({**heading_entry, "keywords": heading["text"]})
 
-            for pt in lec["exam_points"]:
-                exam_entry = {
-                    "tier": pt["tier"],
-                    "title": pt["title"],
-                    "detail_html": pt["detail_html"],
-                    "course_id": cid,
-                    "course_name": course["name_zh"],
-                    "lecture_id": lec["id"],
-                    "lecture_title": lec["title"],
-                    "url": f"{rel_url}#exam",
-                }
-                exam_items.append(exam_entry)
-                search_items.append(
-                    {
-                        "type": "exam",
+                for pt in lec["exam_points"]:
+                    exam_entry = {
+                        "tier": pt["tier"],
                         "title": pt["title"],
-                        "subtitle": f"{'必考' if pt['tier'] == 'must' else '易错'} · {course['name_zh']} · {lec['title']}",
+                        "detail_html": pt["detail_html"],
+                        "lecture_id": lec["id"],
+                        "lecture_title": lec["title"],
                         "url": f"{rel_url}#exam",
-                        "keywords": "",
                     }
-                )
+                    exam_items.append({**exam_entry, "course_id": cid, "course_name": course["name_zh"]})
+                    course_exam_points.append(exam_entry)
+                    all_search_items.append(
+                        {
+                            "type": "exam",
+                            "title": pt["title"],
+                            "subtitle": f"{'必考' if pt['tier'] == 'must' else '易错'} · {course['name_zh']} · {lec['title']}",
+                            "url": f"{rel_url}#exam",
+                            "keywords": "",
+                        }
+                    )
 
-            for q in lec["practice"]:
-                practice_items.append(
-                    {
+                for q in lec["practice"]:
+                    p_entry = {
                         "id": f"{lec['id']}/{q['id']}",
-                        "course": course["name_zh"],
                         "lecture": lec["title"],
                         "url": f"{rel_url}#{q['id']}",
                         "prompt": html_to_plain_text(q["prompt_html"]),
                         "hint": html_to_plain_text(q["hint_html"]),
                         "answer": html_to_plain_text(q["answer_html"]),
                     }
-                )
+                    practice_items.append({**p_entry, "course_id": cid, "course": course["name_zh"]})
+                    course_practice_items.append(p_entry)
+
+        c_must = sum(1 for item in course_exam_points if item["tier"] == "must")
+        c_warn = sum(1 for item in course_exam_points if item["tier"] == "warn")
+        compact_cw = [
+            {k: item[k] for k in ("rel", "name", "ext", "cat", "size") if k in item}
+            for item in course_cw
+        ]
+        manifest_courses.append(
+            {
+                "id": cid,
+                "code": course["code"],
+                "name_zh": course["name_zh"],
+                "name_en": course["name_en"],
+                "category": course["category"],
+                "term": course["term"],
+                "school": course["school"],
+                "status": course["status"],
+                "examCount": len(course_exam_points),
+                "mustCount": c_must,
+                "warnCount": c_warn,
+                "practiceCount": len(course_practice_items),
+                "coursewareCount": len(compact_cw),
+                "shardUrl": f"assets/shards/course-{cid}.json",
+            }
+        )
+        course_shards[cid] = {
+            "id": cid,
+            "code": course["code"],
+            "name_zh": course["name_zh"],
+            "exam_points": course_exam_points,
+            "practice": course_practice_items,
+            "search_items": course_shard_search,
+            "courseware": compact_cw,
+        }
 
     must_count = sum(1 for item in exam_items if item["tier"] == "must")
     warn_count = sum(1 for item in exam_items if item["tier"] == "warn")
@@ -973,12 +1077,25 @@ def build_site(write_output: bool = True) -> tuple[dict[str, str], dict[str, Any
         page_title="考前速查与闪卡复习 · LUT 讲义站 v2",
         page_type="review",
         root_rel="",
-        exam_items=exam_items,
         review_courses=review_courses,
         total_exam_points=len(exam_items),
         must_count=must_count,
         warn_count=warn_count,
         total_practice=len(practice_items),
+    )
+
+    course_dyn_tpl = env.get_template("course_dynamic.html")
+    pages["course.html"] = course_dyn_tpl.render(
+        page_title="课程详情 · LUT 讲义站 v2",
+        page_type="course-dynamic",
+        root_rel="",
+    )
+
+    admin_tpl = env.get_template("admin.html")
+    pages["admin.html"] = admin_tpl.render(
+        page_title="管理控制台 · LUT 讲义站 v2",
+        page_type="admin",
+        root_rel="",
     )
 
     submit_courses: list[dict[str, Any]] = []
@@ -994,6 +1111,9 @@ def build_site(write_output: bool = True) -> tuple[dict[str, str], dict[str, Any
                 "code": course["code"],
                 "name_zh": course["name_zh"],
                 "archetype": course["archetype"],
+                "term": course["term"],
+                "school": course["school"],
+                "status": course["status"],
                 "chapters": chapters_ordered,
             }
         )
@@ -1008,11 +1128,29 @@ def build_site(write_output: bool = True) -> tuple[dict[str, str], dict[str, Any
         repo="wzs39/lut-study-site",
     )
 
-    search_payload = {"items": search_items}
-    practice_payload = {"practice": practice_items}
+    search_core_payload = {"items": core_search_items}
+    manifest_payload = {
+        "version": 2,
+        "r2BaseUrl": r2_base_url,
+        "courses": manifest_courses,
+    }
+    runtime_config_payload = {
+        "apiBase": "",
+        "r2PublicBase": DEFAULT_R2_PUBLIC_BASE,
+        "coursewareBaseUrl": r2_base_url or DEFAULT_COURSEWARE_BASE_URL,
+        "turnstileSiteKey": "",
+        "githubRepo": "wzs39/lut-study-site",
+    }
 
-    # Verify HTML & relative asset paths (app.css / app.js / submit.js and uploads/* are expected assets).
-    known_assets = {"assets/app.css", "assets/app.js", "assets/submit.js"}
+    # Verify HTML & relative asset paths.
+    known_assets = {
+        "assets/app.css",
+        "assets/app.js",
+        "assets/submit.js",
+        "assets/community.js",
+        "assets/course-dynamic.js",
+        "assets/admin.js",
+    }
     if UPLOADS_DIR.is_dir():
         for upload_file in UPLOADS_DIR.rglob("*"):
             if not upload_file.is_file():
@@ -1023,8 +1161,26 @@ def build_site(write_output: bool = True) -> tuple[dict[str, str], dict[str, Any
             known_assets.add(f"uploads/{upload_file.relative_to(UPLOADS_DIR).as_posix()}")
 
     render_errors = validate_rendered_pages(pages, known_assets)
+
+    search_core_text = json.dumps(search_core_payload, ensure_ascii=False, separators=(",", ":")) + "\n"
+    shard_texts = {
+        cid: json.dumps(shard_data, ensure_ascii=False, separators=(",", ":")) + "\n"
+        for cid, shard_data in course_shards.items()
+    }
+    if check_mode:
+        review_bytes = len(pages["review.html"].encode("utf-8"))
+        if review_bytes >= 25 * 1024:
+            render_errors.append(f"review.html size {review_bytes} B exceeds 25 KB budget")
+        core_bytes = len(search_core_text.encode("utf-8"))
+        if core_bytes >= 80 * 1024:
+            render_errors.append(f"assets/search-core.json size {core_bytes} B exceeds 80 KB budget")
+        for cid, s_text in shard_texts.items():
+            s_bytes = len(s_text.encode("utf-8"))
+            if s_bytes >= 150 * 1024:
+                render_errors.append(f"assets/shards/course-{cid}.json size {s_bytes} B exceeds 150 KB budget")
+
     if render_errors:
-        return pages, {"items": search_items, "practice": practice_items}, render_errors
+        return pages, {"items": all_search_items, "core_items": core_search_items, "practice": practice_items}, render_errors
 
     if write_output:
         for rel_path, html_text in pages.items():
@@ -1034,13 +1190,37 @@ def build_site(write_output: bool = True) -> tuple[dict[str, str], dict[str, Any
 
         assets_dist = DIST_DIR / "assets"
         assets_dist.mkdir(parents=True, exist_ok=True)
-        (assets_dist / "search-data.json").write_text(
-            json.dumps(search_payload, ensure_ascii=False, separators=(",", ":")) + "\n",
+        for legacy_name in ("search-data.json", "practice-data.json"):
+            legacy_file = assets_dist / legacy_name
+            if legacy_file.exists():
+                legacy_file.unlink()
+
+        shards_dist = assets_dist / "shards"
+        shards_dist.mkdir(parents=True, exist_ok=True)
+        expected_shard_files = {f"course-{cid}.json" for cid in course_shards}
+        for existing_shard in shards_dist.glob("course-*.json"):
+            if existing_shard.name not in expected_shard_files:
+                existing_shard.unlink()
+
+        (shards_dist / "manifest.json").write_text(
+            json.dumps(manifest_payload, ensure_ascii=False, separators=(",", ":")) + "\n",
             encoding="utf-8",
             newline="\n",
         )
-        (assets_dist / "practice-data.json").write_text(
-            json.dumps(practice_payload, ensure_ascii=False, separators=(",", ":")) + "\n",
+        for cid, s_text in shard_texts.items():
+            (shards_dist / f"course-{cid}.json").write_text(
+                s_text,
+                encoding="utf-8",
+                newline="\n",
+            )
+
+        (assets_dist / "search-core.json").write_text(
+            search_core_text,
+            encoding="utf-8",
+            newline="\n",
+        )
+        (assets_dist / "runtime-config.json").write_text(
+            json.dumps(runtime_config_payload, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
             newline="\n",
         )
@@ -1054,6 +1234,9 @@ def build_site(write_output: bool = True) -> tuple[dict[str, str], dict[str, Any
             (SRC_DIR / "styles" / "app.css", assets_dist / "app.css"),
             (SRC_DIR / "scripts" / "app.js", assets_dist / "app.js"),
             (SRC_DIR / "scripts" / "submit.js", assets_dist / "submit.js"),
+            (SRC_DIR / "scripts" / "community.js", assets_dist / "community.js"),
+            (SRC_DIR / "scripts" / "course-dynamic.js", assets_dist / "course-dynamic.js"),
+            (SRC_DIR / "scripts" / "admin.js", assets_dist / "admin.js"),
         )
         for src_path, dst_path in asset_sources:
             if src_path.is_file():
@@ -1075,7 +1258,7 @@ def build_site(write_output: bool = True) -> tuple[dict[str, str], dict[str, Any
                 dst_upload.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(upload_file, dst_upload)
 
-    return pages, {"items": search_items, "practice": practice_items}, []
+    return pages, {"items": all_search_items, "core_items": core_search_items, "practice": practice_items}, []
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -1083,7 +1266,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--check", action="store_true", help="Validate Markdown schema, guardrails, and generated HTML.")
     args = parser.parse_args(argv)
 
-    pages, search_payload, errors = build_site(write_output=True)
+    pages, search_payload, errors = build_site(write_output=True, check_mode=args.check)
     if errors:
         for err in errors:
             print(f"[FAIL] {err}", file=sys.stderr)

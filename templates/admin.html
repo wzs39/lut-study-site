@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<main id="main-content" class="page-shell" tabindex="-1">
+  <nav class="breadcrumbs" aria-label="当前位置">
+    <a href="index.html">课程目录</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">管理控制台</span>
+  </nav>
+
+  <header class="course-header">
+    <h1>站点内容管理与配额面板</h1>
+    <p class="home-sub">审核同学新建课程、上传笔记与附件、讨论区评论及举报队列，并监控 R2 存储与每日上传配额。</p>
+  </header>
+
+  <form id="admin-auth-form" class="submit-form" novalidate>
+    <div class="submit-field">
+      <label for="admin-token-input">管理员令牌 (Admin Token)</label>
+      <input type="password" id="admin-token-input" name="token" autocomplete="off" required placeholder="输入 ADMIN_TOKEN 验证管理权限">
+    </div>
+    <div class="submit-actions">
+      <button type="submit" id="admin-login-btn" class="btn btn-primary">登录管理面板</button>
+      <button type="button" id="admin-logout-btn" class="btn" hidden>退出登录</button>
+    </div>
+    <p id="admin-auth-status" class="submit-status" role="status"></p>
+  </form>
+
+  <section id="admin-dashboard" class="admin-dashboard" hidden aria-label="管理控制台">
+    <div id="admin-quota-bar" class="admin-quota-card"></div>
+
+    <div class="admin-settings-bar">
+      <button type="button" id="admin-passcode-toggle" class="btn">切换班级投稿口令</button>
+      <span id="admin-passcode-status" class="home-sub" role="status"></span>
+    </div>
+
+    <div id="admin-feed-tabs" class="filter-bar" role="tablist" aria-label="审核队列分类">
+      <button type="button" class="filter-btn is-active" data-feed-tab="unreviewed" aria-pressed="true">待审核</button>
+      <button type="button" class="filter-btn" data-feed-tab="courses" aria-pressed="false">同学建课</button>
+      <button type="button" class="filter-btn" data-feed-tab="uploads" aria-pressed="false">投稿与附件</button>
+      <button type="button" class="filter-btn" data-feed-tab="comments" aria-pressed="false">讨论区评论</button>
+      <button type="button" class="filter-btn" data-feed-tab="reports" aria-pressed="false">举报队列</button>
+    </div>
+
+    <div id="admin-feed-list" class="admin-feed-list"></div>
+  </section>
+</main>
+{% endblock %}

@@ -38,8 +38,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python -X utf8 tools/ingest_note_issue.py --event-path "${{ github.event_path }}"
 
-      - name: Trigger GitHub Pages deploy
+      - name: Trigger Cloudflare Workers deploy
         if: success()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh workflow run deploy.yml --ref main
+        run: gh workflow run deploy-cloudflare.yml --ref main

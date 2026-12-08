@@ -7,18 +7,23 @@
 <script>(function(){try{var t=localStorage.getItem('lut-v2-theme');if(t==='dark'||t==='light'){document.documentElement.dataset.theme=t;}else if(matchMedia('(prefers-color-scheme:dark)').matches){document.documentElement.dataset.theme='dark';}}catch(e){}})();</script>
 <link rel="stylesheet" href="{{ root_rel }}assets/app.css">
 <script defer src="{{ root_rel }}assets/app.js"></script>
+<script defer src="{{ root_rel }}assets/community.js"></script>
 {% if page_type == 'submit' %}
 <script defer src="{{ root_rel }}assets/submit.js"></script>
+{% elif page_type == 'course-dynamic' %}
+<script defer src="{{ root_rel }}assets/course-dynamic.js"></script>
+{% elif page_type == 'admin' %}
+<script defer src="{{ root_rel }}assets/admin.js"></script>
 {% endif %}
 </head>
-<body data-root="{{ root_rel }}" data-page="{{ page_type }}"{% if lecture %} data-lecture-id="{{ lecture.id }}" data-lecture-title="{{ lecture.title }}" data-lecture-url="{{ page_rel_url }}" data-course-name="{{ course.name_zh }}"{% endif %}>
+<body data-root="{{ root_rel }}" data-page="{{ page_type }}"{% if course %} data-course-id="{{ course.id }}" data-course-name="{{ course.name_zh }}"{% endif %}{% if lecture %} data-lecture-id="{{ lecture.id }}" data-lecture-title="{{ lecture.title }}" data-lecture-url="{{ page_rel_url }}"{% endif %}>
 <a class="skip-link sr-only" href="#main-content">跳到正文</a>
 <header class="topbar">
   <div class="topbar-inner">
     <div class="topbar-brand-group">
       <a class="brand" href="{{ root_rel }}index.html">LUT 讲义站</a>
       <nav class="topbar-nav" aria-label="主导航">
-        <a class="nav-link" href="{{ root_rel }}index.html"{% if page_type in ('home', 'course', 'lecture') %} aria-current="page"{% endif %}>课程</a>
+        <a class="nav-link" href="{{ root_rel }}index.html"{% if page_type in ('home', 'course', 'lecture', 'course-dynamic') %} aria-current="page"{% endif %}>课程</a>
         <a class="nav-link" href="{{ root_rel }}review.html"{% if page_type == 'review' %} aria-current="page"{% endif %}>考前速查</a>
         <a class="nav-link" href="{{ root_rel }}submit.html"{% if page_type == 'submit' %} aria-current="page"{% endif %}>投稿笔记</a>
       </nav>
@@ -46,7 +51,76 @@
   <div class="modal-body">
     <label class="sr-only" for="cmd-input">搜索课程、讲义、考点或术语</label>
     <input id="cmd-input" type="search" placeholder="输入关键词：补码、IEEE 754、Waterfall、Sisu…" autocomplete="off" spellcheck="false">
+    <p id="cmd-status" class="modal-status" role="status"></p>
     <ul id="cmd-results" role="listbox"></ul>
+  </div>
+</dialog>
+
+<dialog id="sync-modal" class="modal" aria-label="学习进度云同步与备份">
+  <div class="modal-head">
+    <strong>学习进度同步与备份</strong>
+    <button type="button" class="icon-btn modal-close" data-close-modal aria-label="关闭同步弹窗">关闭</button>
+  </div>
+  <div class="modal-body sync-modal-body">
+    <section class="sync-section" aria-label="云端 Sync Key 同步">
+      <h3 class="sync-section-title">跨设备云端同步 (Sync Key)</h3>
+      <p id="sync-status" class="home-sub" role="status">正在检查云同步服务状态…</p>
+      <div class="sync-key-row">
+        <label class="sr-only" for="sync-key-input">Sync Key</label>
+        <input id="sync-key-input" type="text" placeholder="输入或生成 Sync Key（如 LUT-XXXX-XXXX-XXXX）" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="sync-actions">
+        <button type="button" id="sync-create-btn" class="btn">生成新 Key</button>
+        <button type="button" id="sync-pull-btn" class="btn">拉取并合并</button>
+        <button type="button" id="sync-push-btn" class="btn btn-primary">推送本地进度</button>
+      </div>
+      <div id="sync-qr-box" class="sync-qr-box" hidden aria-label="Sync Key 二维码"></div>
+    </section>
+
+    <section class="sync-section" aria-label="离线本地 JSON 备份">
+      <h3 class="sync-section-title">本地 JSON 文件备份（100% 离线可用）</h3>
+      <p class="home-sub">导出学习进度、错题与间隔复习记录为 JSON 文件，或从备份文件合并恢复。</p>
+      <div class="sync-actions">
+        <button type="button" id="backup-export-btn" class="btn">导出进度 JSON</button>
+        <label class="btn" for="backup-import-input">导入并合并 JSON</label>
+        <input id="backup-import-input" type="file" accept=".json,application/json" class="sr-only">
+      </div>
+      <p id="backup-status" class="submit-status" role="status"></p>
+    </section>
+  </div>
+</dialog>
+
+<dialog id="report-modal" class="modal" aria-label="举报不当内容">
+  <div class="modal-head">
+    <strong>举报不当内容</strong>
+    <button type="button" class="icon-btn modal-close" data-close-modal aria-label="关闭举报弹窗">关闭</button>
+  </div>
+  <div class="modal-body">
+    <form id="report-form" class="modal-form" novalidate>
+      <input type="hidden" id="report-target-type" name="target_type" value="">
+      <input type="hidden" id="report-target-id" name="target_id" value="">
+      <p id="report-target-label" class="home-sub"></p>
+      <div class="submit-field">
+        <label for="report-reason">举报原因 <span aria-hidden="true">*</span></label>
+        <select id="report-reason" name="reason" required>
+          <option value="spam">垃圾广告 / 无关灌水</option>
+          <option value="inaccurate">内容严重错误 / 误导</option>
+          <option value="copyright">疑似侵权 / 泄露私人文件</option>
+          <option value="harassment">人身攻击 / 不当言论</option>
+          <option value="malware">可疑链接 / 危险文件</option>
+          <option value="other">其他问题</option>
+        </select>
+      </div>
+      <div class="submit-field">
+        <label for="report-detail">补充说明（可选）</label>
+        <textarea id="report-detail" name="detail" rows="3" maxlength="500" placeholder="请简述具体问题…"></textarea>
+      </div>
+      <div id="report-turnstile" class="turnstile-slot"></div>
+      <p id="report-status" class="submit-status" role="status"></p>
+      <div class="submit-actions">
+        <button type="submit" id="report-submit-btn" class="btn btn-primary">提交举报</button>
+      </div>
+    </form>
   </div>
 </dialog>
 </body>

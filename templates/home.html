@@ -3,11 +3,23 @@
 {% block content %}
 <main id="main-content" class="page-shell" tabindex="-1">
   <header class="home-header">
-    <h1>课程讲义目录</h1>
-    <p class="home-sub">{{ total_courses }} 门课程 · {{ v2_lectures_count }} 讲已就绪（含 {{ handcrafted_total }} 篇深度精修样板）</p>
+    <div>
+      <h1>课程讲义目录</h1>
+      <p class="home-sub">{{ total_courses }} 门课程 · {{ v2_lectures_count }} 讲已就绪（含 {{ handcrafted_total }} 篇深度精修样板）</p>
+    </div>
+    <div class="home-actions">
+      <button type="button" class="btn" data-open-sync>云同步 / 备份</button>
+      <a class="btn btn-primary" href="submit.html?mode=new-course">新建课程 +</a>
+    </div>
   </header>
 
   <section id="continue-bar" class="continue-bar" hidden aria-label="继续上次学习"></section>
+
+  <div class="filter-bar" role="group" aria-label="课程状态筛选">
+    <button type="button" class="filter-btn is-active" data-status-filter="active" aria-pressed="true">在修课程</button>
+    <button type="button" class="filter-btn" data-status-filter="archived" aria-pressed="false">已归档</button>
+    <button type="button" class="filter-btn" data-status-filter="all" aria-pressed="false">全部学期</button>
+  </div>
 
   <div class="filter-bar" role="group" aria-label="课程分类筛选">
     <button type="button" class="filter-btn is-active" data-cat="all" aria-pressed="true">全部 {{ total_courses }}</button>
@@ -20,7 +32,7 @@
 
   <section class="course-ledger" aria-label="课程列表">
     {% for course in courses %}
-    <article class="course-row{% if course.handcrafted_count > 0 %} is-v2{% endif %}" data-course-id="{{ course.id }}" data-cat="{{ course.category }}" data-has-v2="{{ 'true' if course.handcrafted_count > 0 else 'false' }}">
+    <article class="course-row{% if course.handcrafted_count > 0 %} is-v2{% endif %}" data-course-id="{{ course.id }}" data-cat="{{ course.category }}" data-has-v2="{{ 'true' if course.handcrafted_count > 0 else 'false' }}" data-term="{{ course.term }}" data-school="{{ course.school }}" data-status="{{ course.status }}">
       <div class="course-row-main">
         <div class="course-row-title">
           <span class="course-code">{{ course.code }}</span>
@@ -31,7 +43,7 @@
           <span class="pill pill-muted">共 {{ course.v2_lectures|length }} 讲</span>
           <span class="row-progress" data-course-progress="{{ course.id }}" data-v2-total="{{ course.v2_lectures|length }}"></span>
         </div>
-        <p class="course-row-meta">{{ course.name_en }} · {{ course.chapters_count }} 章 {{ course.v2_lectures|length }} 讲 · {{ course.summary }}</p>
+        <p class="course-row-meta">{% if course.school %}{{ course.school }} · {% endif %}{% if course.term %}{{ course.term }} · {% endif %}{{ course.name_en }} · {{ course.chapters_count }} 章 {{ course.v2_lectures|length }} 讲 · {{ course.summary }}</p>
       </div>
       <div class="course-row-actions">
         {% if course.handcrafted_count > 0 %}
@@ -44,6 +56,7 @@
       </div>
     </article>
     {% endfor %}
+    <div id="dynamic-courses-mount"></div>
   </section>
 </main>
 {% endblock %}
