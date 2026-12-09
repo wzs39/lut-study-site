@@ -181,6 +181,24 @@ class MockR2Bucket {
     } as unknown as R2Object;
   }
 
+  async head(key: string): Promise<R2Object | null> {
+    const entry = this.objects.get(key);
+    if (!entry) return null;
+    return {
+      key,
+      size: entry.data.byteLength,
+      etag: 'mock-etag',
+      httpEtag: '"mock-etag"',
+      uploaded: new Date(),
+      version: '1',
+      checksums: { toJSON: () => ({}) },
+      storageClass: 'Standard',
+      httpMetadata: entry.httpMetadata ?? {},
+      customMetadata: entry.customMetadata ?? {},
+      writeHttpMetadata: () => {},
+    } as unknown as R2Object;
+  }
+
   async get(key: string): Promise<R2ObjectBody | null> {
     const entry = this.objects.get(key);
     if (!entry) return null;
@@ -839,5 +857,85 @@ describe('LUT Study Site v2 Worker API', () => {
     expect(await timingSafeEqual('abc-123', 'abc-123')).toBe(true);
     expect(await timingSafeEqual('abc-123', 'abc-124')).toBe(false);
     expect(await timingSafeEqual('short', 'much-longer-secret')).toBe(false);
+  });
+
+  it('supports HEAD on public read endpoints, /api/files/*, /api/llms.txt, and noindex on admin API', async () => {
+    const { call } = createTestHarness();
+    const authHeaders = { Authorization: 'Bearer super-secret-admin-token' };
+
+    const courseRes = await call('/api/courses', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        code: 'CS401',
+        name_zh: '智能体系统',
+        name_en: 'Agentic Systems',
+        category: 'stem-cs',
+        school: 'LUT',
+        term: '2026-2027',
+        summary: 'Bot & LLM discovery test course',
+        author: '测试同学',
+      }),
+    });
+    expect(courseRes.response.status).toBe(201);
+    const createdCourse = (await courseRes.response.json()) as { course: { id: string } };
+
+    const form = new FormData();
+    form.set('course_id', createdCourse.course.id);
+    form.set('chapter', '第 1 章');
+    form.set('title', 'Bot 可读取 PDF 讲义');
+    form.set('tldr', '包含公开下载直链');
+    form.set('body_md', '## 摘要\n\n允许爬虫与 Gemini 笔记本索引读取。');
+    form.append('files', new File([new Uint8Array([37, 80, 68, 70, 45])], 'guide.pdf', { type: 'application/pdf' }));
+    const upRes = await call('/api/uploads', { method: 'POST', body: form });
+    expect(upRes.response.status).toBe(201);
+    const upJson = (await upRes.response.json()) as { upload: { files: Array<{ url: string }> } };
+    const pdfUrl = upJson.upload.files[0].url;
+
+    for (const path of [
+      '/api/health',
+      '/api/courses',
+      `/api/courses/${createdCourse.course.id}/community`,
+      '/api/comments?target=86%2Fw1',
+    ]) {
+      const headRes = await call(path, { method: 'HEAD' });
+      expect(headRes.response.status).toBe(200);
+      expect(await headRes.response.text()).toBe('');
+      expect(headRes.response.headers.get('Access-Control-Allow-Origin')).toBe('*');
+      expect(headRes.response.headers.get('X-Robots-Tag')).toBe('all');
+    }
+
+    const headFileRes = await call(pdfUrl, { method: 'HEAD' });
+    expect(headFileRes.response.status).toBe(200);
+    expect(await headFileRes.response.text()).toBe('');
+    expect(headFileRes.response.headers.get('Content-Type')).toBe('application/pdf');
+    expect(headFileRes.response.headers.get('Content-Length')).toBe('5');
+    expect(headFileRes.response.headers.get('Accept-Ranges')).toBe('bytes');
+    expect(headFileRes.response.headers.get('Content-Disposition')).toMatch(/^inline;/);
+    expect(headFileRes.response.headers.get('X-Content-Type-Options')).toBe('nosniff');
+    expect(headFileRes.response.headers.get('Content-Security-Policy')).toBe('sandbox');
+    expect(headFileRes.response.headers.get('X-Robots-Tag')).toBe('all');
+    expect(headFileRes.response.headers.get('Access-Control-Allow-Origin')).toBe('*');
+
+    const llmsGet = await call('/api/llms.txt', { method: 'GET' });
+    expect(llmsGet.response.status).toBe(200);
+    expect(llmsGet.response.headers.get('Content-Type')).toBe('text/plain; charset=utf-8');
+    expect(llmsGet.response.headers.get('X-Robots-Tag')).toBe('all');
+    expect(llmsGet.response.headers.get('Access-Control-Allow-Origin')).toBe('*');
+    const llmsText = await llmsGet.response.text();
+    expect(llmsText).toContain('CS401');
+    expect(llmsText).toContain('智能体系统');
+    expect(llmsText).toContain('Bot 可读取 PDF 讲义');
+    expect(llmsText).toContain(`https://study.lut.example${pdfUrl}`);
+
+    const llmsHead = await call('/api/llms.txt', { method: 'HEAD' });
+    expect(llmsHead.response.status).toBe(200);
+    expect(await llmsHead.response.text()).toBe('');
+    expect(llmsHead.response.headers.get('Content-Type')).toBe('text/plain; charset=utf-8');
+    expect(llmsHead.response.headers.get('X-Robots-Tag')).toBe('all');
+
+    const adminFeed = await call('/api/admin/feed', { headers: authHeaders });
+    expect(adminFeed.response.status).toBe(200);
+    expect(adminFeed.response.headers.get('X-Robots-Tag')).toBe('noindex, nofollow');
   });
 });

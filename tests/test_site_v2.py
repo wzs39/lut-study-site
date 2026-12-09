@@ -9,6 +9,7 @@ import socketserver
 import subprocess
 import sys
 import threading
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import pytest
@@ -715,3 +716,101 @@ def test_e2e_user_flows_desktop_and_mobile(site_url: str, built_site: Path, tmp_
             mctx.close()
         finally:
             browser.close()
+
+
+def test_bot_crawler_and_llm_discovery_artifacts(built_site: Path) -> None:
+    robots_path = built_site / "robots.txt"
+    assert robots_path.is_file(), "Missing dist/robots.txt"
+    robots = robots_path.read_text(encoding="utf-8")
+    assert "Content-Signal: search=yes, ai-input=yes, ai-train=yes" in robots
+    assert "User-agent: *" in robots
+    assert "Allow: /" in robots
+    assert "Disallow: /admin.html" in robots
+    assert "Disallow: /api/admin/" in robots
+    for ua in (
+        "Googlebot",
+        "Google-Extended",
+        "GoogleOther",
+        "Google-NotebookLM",
+        "Google-GeminiNotebook",
+        "Google-CloudVertexBot",
+        "Gemini-Deep-Research",
+    ):
+        assert f"User-agent: {ua}" in robots, f"Missing User-agent stanza for {ua} in robots.txt"
+    assert "Sitemap: https://lut-study-site.lut-study-site.workers.dev/sitemap.xml" in robots
+
+    headers_path = built_site / "_headers"
+    assert headers_path.is_file(), "Missing dist/_headers"
+    headers_txt = headers_path.read_text(encoding="utf-8")
+    assert "/*" in headers_txt
+    assert "X-Robots-Tag: all" in headers_txt
+    assert "Access-Control-Allow-Origin: *" in headers_txt
+    assert "/admin\n" in headers_txt
+    assert "/admin.html" in headers_txt
+    assert "! X-Robots-Tag" in headers_txt
+    assert "X-Robots-Tag: noindex, nofollow" in headers_txt
+
+    sitemap_path = built_site / "sitemap.xml"
+    assert sitemap_path.is_file(), "Missing dist/sitemap.xml"
+    sitemap_root = ET.fromstring(sitemap_path.read_text(encoding="utf-8"))
+    ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    locs = [el.text.strip() for el in sitemap_root.findall(".//sm:loc", ns) if el.text]
+    assert "https://lut-study-site.lut-study-site.workers.dev/" in locs
+    assert "https://lut-study-site.lut-study-site.workers.dev/review.html" in locs
+    assert "https://lut-study-site.lut-study-site.workers.dev/llms.txt" in locs
+    assert not any("admin.html" in u for u in locs), "admin.html must not appear in sitemap.xml"
+
+    manifest = json.loads((built_site / "assets" / "shards" / "manifest.json").read_text(encoding="utf-8"))
+    courses = manifest.get("courses", [])
+    assert len(courses) == 15
+
+    llms_path = built_site / "llms.txt"
+    assert llms_path.is_file(), "Missing dist/llms.txt"
+    llms_txt = llms_path.read_text(encoding="utf-8")
+    assert "/api/llms.txt" in llms_txt
+    assert "https://pub-38a7790f275347929341e0a0a8d5f151.r2.dev/llms.txt" in llms_txt
+    assert not re.search(r"submissions|zishuo|004027128", llms_txt, re.I), "Private marker leaked into llms.txt"
+
+    lecture_locs = [
+        u for u in locs
+        if re.match(r"^https://lut-study-site\.lut-study-site\.workers\.dev/c/[^/]+/[^/]+\.html$", u)
+        and not u.endswith("/index.html")
+    ]
+    assert len(lecture_locs) >= 143, f"Expected >= 143 lecture URLs in sitemap.xml, got {len(lecture_locs)}"
+
+    for entry in courses:
+        cid = str(entry["id"])
+        assert f"https://lut-study-site.lut-study-site.workers.dev/c/{cid}/index.html" in locs
+        assert f"https://lut-study-site.lut-study-site.workers.dev/c/{cid}/all.md" in locs
+        assert f"c/{cid}/all.md" in llms_txt
+        assert entry["name_zh"] in llms_txt
+
+        bundle_path = built_site / "c" / cid / "all.md"
+        assert bundle_path.is_file(), f"Missing per-course markdown bundle: {bundle_path}"
+        bundle_txt = bundle_path.read_text(encoding="utf-8")
+        assert bundle_txt.strip()
+        assert entry["name_zh"] in bundle_txt
+        assert entry["code"] in bundle_txt
+        assert "\n## " in bundle_txt
+        if int(entry.get("coursewareCount", 0)) > 0:
+            assert f"https://pub-38a7790f275347929341e0a0a8d5f151.r2.dev/courseware/{cid}/" in bundle_txt
+        assert "<svg" not in bundle_txt.lower(), f"Raw <svg tag leaked into {bundle_path}"
+        assert not re.search(r"submissions|zishuo|004027128", bundle_txt, re.I), (
+            f"Private marker leaked into {bundle_path}"
+        )
+
+    home_soup = BeautifulSoup((built_site / "index.html").read_text(encoding="utf-8"), "html.parser")
+    home_robots = home_soup.find("meta", attrs={"name": "robots"})
+    assert home_robots and home_robots.get("content") == "index, follow"
+    home_alt = home_soup.find("link", attrs={"rel": "alternate", "href": "llms.txt"})
+    assert home_alt is not None, "index.html missing <link rel='alternate' href='llms.txt'>"
+
+    admin_soup = BeautifulSoup((built_site / "admin.html").read_text(encoding="utf-8"), "html.parser")
+    admin_robots = admin_soup.find("meta", attrs={"name": "robots"})
+    assert admin_robots and admin_robots.get("content") == "noindex, nofollow"
+
+    c86_soup = BeautifulSoup((built_site / "c" / "86" / "index.html").read_text(encoding="utf-8"), "html.parser")
+    c86_alt = c86_soup.find("link", attrs={"rel": "alternate", "href": "all.md"})
+    assert c86_alt is not None, "c/86/index.html missing <link rel='alternate' href='all.md'>"
+    c86_btn = c86_soup.find("a", attrs={"href": "all.md"})
+    assert c86_btn is not None, "c/86/index.html missing <a href='all.md'>"

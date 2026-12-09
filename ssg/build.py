@@ -11,7 +11,8 @@ import shutil
 import sys
 from pathlib import Path
 from typing import Any
-from urllib.parse import unquote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
+from xml.sax.saxutils import escape as xml_escape
 
 import markdown
 import yaml
@@ -39,6 +40,7 @@ COURSES_FILE = ROOT / "courses.yaml"
 
 DEFAULT_R2_PUBLIC_BASE = "https://pub-38a7790f275347929341e0a0a8d5f151.r2.dev"
 DEFAULT_COURSEWARE_BASE_URL = f"{DEFAULT_R2_PUBLIC_BASE}/courseware"
+SITE_PUBLIC_ORIGIN = "https://lut-study-site.lut-study-site.workers.dev"
 PRIVATE_PATH_RE = re.compile(r"(?:/|\\)submissions(?:/|\\)|zishuo|004027128", re.I)
 
 VALID_CATEGORIES = {"stem-cs", "stem-math", "lang", "guide"}
@@ -659,6 +661,7 @@ def load_lectures(valid_course_ids: set[str], content_dir: Path = CONTENT_DIR) -
             "quality": str(meta.get("quality", "handcrafted")),
             "contributor": str(meta.get("contributor", "")).strip(),
             "attachments": attachments,
+            "body_md": body,
             "body_html": body_html,
             "toc": toc,
             "exam_points": exam_points,
@@ -839,6 +842,377 @@ def validate_rendered_pages(pages: dict[str, str], extra_assets: set[str]) -> li
                         errors.append(f"{rel_path}: missing anchor '#{frag}' in '{target}'")
 
     return errors
+
+
+BOT_USER_AGENTS = (
+    "Googlebot",
+    "Google-Extended",
+    "GoogleOther",
+    "Google-NotebookLM",
+    "Google-GeminiNotebook",
+    "Google-CloudVertexBot",
+    "Gemini-Deep-Research",
+)
+
+
+def _strip_svg_match(match: re.Match[str]) -> str:
+    """Replace inline SVG diagrams with a compact readable text placeholder."""
+    svg_text = match.group(0)
+    label_m = re.search(r'aria-label\s*=\s*(["\'])(.*?)\1', svg_text, flags=re.S | re.I)
+    if label_m:
+        label = re.sub(r"\s+", " ", label_m.group(2)).strip()
+        if label:
+            return f"\n[图示: {label}]\n"
+    return ""
+
+
+def clean_markdown_for_llm(body_md: str) -> str:
+    """Strip layout HTML wrappers and inline SVGs while preserving code blocks and prose."""
+    chunks = FENCED_CODE_RE.split(body_md or "")
+    code_blocks = FENCED_CODE_RE.findall(body_md or "")
+    out: list[str] = []
+
+    for idx, chunk in enumerate(chunks):
+        text = SVG_BLOCK_RE.sub(_strip_svg_match, chunk)
+        text = re.sub(
+            r"<figcaption\b[^>]*>(.*?)</figcaption>",
+            lambda m: f"\n*图注：{re.sub(r'\\s+', ' ', m.group(1)).strip()}*\n",
+            text,
+            flags=re.S | re.I,
+        )
+        text = re.sub(
+            r"<details\b[^>]*>\s*<summary\b[^>]*>(.*?)</summary>",
+            lambda m: f"\n#### {re.sub(r'\\s+', ' ', m.group(1)).strip()}\n",
+            text,
+            flags=re.S | re.I,
+        )
+        text = re.sub(r"</?(?:figure|details|div)\b[^>]*>", "", text, flags=re.I)
+        out.append(text)
+        if idx < len(code_blocks):
+            out.append(code_blocks[idx])
+
+    merged = "".join(out)
+    merged = re.sub(r"\n{3,}", "\n\n", merged)
+    return merged.strip()
+
+
+def _format_courseware_lines(
+    course_id: str,
+    courseware: list[dict[str, Any]],
+    r2_base_url: str,
+) -> list[str]:
+    """Build privacy-filtered R2 courseware Markdown links for a course."""
+    base = (r2_base_url or DEFAULT_COURSEWARE_BASE_URL).strip().rstrip("/")
+    lines: list[str] = []
+    for item in courseware:
+        rel = str(item.get("rel") or "").strip().lstrip("/")
+        file_cid = str(item.get("cid") or course_id).strip()
+        name = str(item.get("name") or rel).strip()
+        if not rel or not file_cid or PRIVATE_PATH_RE.search(rel) or PRIVATE_PATH_RE.search(name):
+            continue
+        url = f"{base}/{quote(file_cid, safe='')}/{quote(rel, safe='/')}"
+        cat = str(item.get("cat") or "").strip()
+        size_label = format_file_size(int(item.get("size", 0) or 0))
+        meta_parts = [p for p in (cat, size_label) if p]
+        meta_suffix = f" · {' · '.join(meta_parts)}" if meta_parts else ""
+        lines.append(f"- [{name}]({url}){meta_suffix}")
+    return lines
+
+
+def build_course_markdown_bundle(
+    course: dict[str, Any],
+    r2_base_url: str,
+    site_origin: str = SITE_PUBLIC_ORIGIN,
+) -> str:
+    """Compile all lectures, exam points, practice cards, and R2 links of a course into one Markdown file."""
+    cid = str(course["id"])
+    origin = site_origin.rstrip("/")
+    lines: list[str] = [
+        f"# {course['code']} · {course['name_zh']} ({course['name_en']})",
+        "",
+        f"- 课程 ID: `{cid}`",
+        f"- 学校: {course.get('school') or 'LUT'}",
+        f"- 学期: {course.get('term') or ''}",
+        f"- 分类: {course.get('category') or ''}",
+        f"- 课程主页: {origin}/c/{cid}/index.html",
+        f"- 课程简介: {course.get('summary') or ''}",
+        "",
+    ]
+
+    for lec in course.get("v2_lectures", []):
+        slug = lec["slug"]
+        lines.extend(
+            [
+                "---",
+                "",
+                f"## {lec['title']}",
+                "",
+                f"- 章节: {lec['chapter']}",
+                f"- 在线讲义: {origin}/c/{cid}/{slug}.html",
+                f"- 核心摘要: {lec['tldr']}",
+            ]
+        )
+        if lec.get("prerequisites"):
+            lines.append(f"- 前置知识: {' · '.join(str(p) for p in lec['prerequisites'])}")
+        lines.append("")
+
+        if lec.get("outcomes"):
+            lines.append("### 学习目标")
+            lines.append("")
+            for outcome in lec["outcomes"]:
+                lines.append(f"- {outcome}")
+            lines.append("")
+
+        cleaned_body = clean_markdown_for_llm(lec.get("body_md", ""))
+        if cleaned_body:
+            lines.append(cleaned_body)
+            lines.append("")
+
+        if lec.get("attachments"):
+            lines.append("### 讲义附件")
+            lines.append("")
+            for att in lec["attachments"]:
+                att_path = str(att.get("path") or "").lstrip("/")
+                if att_path:
+                    lines.append(f"- [{att['name']}]({origin}/{quote(att_path, safe='/')}) ({att['size_label']})")
+            lines.append("")
+
+        if lec.get("exam_points"):
+            lines.append("### 考点速览")
+            lines.append("")
+            for pt in lec["exam_points"]:
+                tier_label = "必考" if pt.get("tier") == "must" else "易错"
+                lines.append(f"- **[{tier_label}] {pt['title']}**: {pt['detail']}")
+            lines.append("")
+
+        if lec.get("glossary"):
+            lines.extend(
+                [
+                    "### 中英术语表",
+                    "",
+                    "| English | 中文 | 说明 |",
+                    "|---|---|---|",
+                ]
+            )
+            for term in lec["glossary"]:
+                en = str(term.get("en", "")).replace("|", "\\|").replace("\n", " ").strip()
+                zh = str(term.get("zh", "")).replace("|", "\\|").replace("\n", " ").strip()
+                note = str(term.get("note", "")).replace("|", "\\|").replace("\n", " ").strip()
+                lines.append(f"| `{en}` | {zh} | {note} |")
+            lines.append("")
+
+        if lec.get("practice"):
+            lines.append("### 自测练习")
+            lines.append("")
+            for idx, q in enumerate(lec["practice"], 1):
+                lines.append(f"{idx}. **题目**: {str(q.get('prompt', '')).strip()}")
+                if q.get("hint"):
+                    lines.append(f"   - 提示: {str(q['hint']).strip()}")
+                lines.append(f"   - 解答: {str(q.get('answer', '')).strip()}")
+            lines.append("")
+
+        if lec.get("sources"):
+            lines.append("### 原始课件溯源")
+            lines.append("")
+            for src in lec["sources"]:
+                lines.append(f"- `{src.get('file', '')}` · {src.get('pages', '')} — {src.get('note', '')}")
+            lines.append("")
+
+    cw_lines = _format_courseware_lines(cid, course.get("courseware", []), r2_base_url)
+    if cw_lines:
+        lines.extend(
+            [
+                "---",
+                "",
+                f"## 原始课件 R2 直链清单 ({len(cw_lines)} 份)",
+                "",
+                *cw_lines,
+                "",
+            ]
+        )
+
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def build_robots_txt(
+    disallow_paths: tuple[str, ...] = (),
+    sitemap_url: str | None = None,
+) -> str:
+    """Generate an explicit bot-friendly robots.txt with Cloudflare Content Signals."""
+    lines: list[str] = [
+        "# LUT / HEBUT Study Materials - Open for search indexing and AI notebook ingestion",
+        "Content-Signal: search=yes, ai-input=yes, ai-train=yes",
+        "",
+    ]
+    agents = ("*", *BOT_USER_AGENTS)
+    for agent in agents:
+        lines.append(f"User-agent: {agent}")
+        lines.append("Allow: /")
+        for path in disallow_paths:
+            lines.append(f"Disallow: {path}")
+        lines.append("")
+
+    if sitemap_url:
+        lines.append(f"Sitemap: {sitemap_url}")
+        lines.append("")
+
+    return "\n".join(lines)
+
+
+def build_headers_txt() -> str:
+    """Generate Cloudflare Workers static asset _headers for bot discovery and CORS."""
+    return "\n".join(
+        [
+            "/*",
+            "  X-Robots-Tag: all",
+            "  Access-Control-Allow-Origin: *",
+            "",
+            "/admin",
+            "  ! X-Robots-Tag",
+            "  X-Robots-Tag: noindex, nofollow",
+            "",
+            "/admin.html",
+            "  ! X-Robots-Tag",
+            "  X-Robots-Tag: noindex, nofollow",
+            "",
+            "/robots.txt",
+            "  Content-Type: text/plain; charset=utf-8",
+            "  Cache-Control: public, max-age=3600",
+            "",
+            "/llms.txt",
+            "  Content-Type: text/plain; charset=utf-8",
+            "  Cache-Control: public, max-age=3600",
+            "",
+            "/sitemap.xml",
+            "  Content-Type: application/xml; charset=utf-8",
+            "  Cache-Control: public, max-age=3600",
+            "",
+            "/c/*/all.md",
+            "  Content-Type: text/markdown; charset=utf-8",
+            "  Cache-Control: public, max-age=3600",
+            "",
+        ]
+    )
+
+
+def build_llms_txt(
+    courses: list[dict[str, Any]],
+    site_origin: str = SITE_PUBLIC_ORIGIN,
+    r2_public_base: str = DEFAULT_R2_PUBLIC_BASE,
+) -> str:
+    """Generate /llms.txt directory for Gemini, NotebookLM, and automated AI tools."""
+    origin = site_origin.rstrip("/")
+    r2_origin = r2_public_base.rstrip("/")
+    lines: list[str] = [
+        "# LUT / HEBUT 课程讲义与原始课件资料库 (llms.txt)",
+        "",
+        "> 面向 LUT University 与 HEBUT 芬兰校区双学位课程的开源学习讲义、考点速查与 R2 原始课件库。",
+        "> 所有课程讲义与原始 PDF/PPTX 课件均允许搜索引擎与 AI 助手（Gemini / NotebookLM / Google-Extended）读取并导入笔记本。",
+        "",
+        "## 快速入口（推荐直接导入 Gemini / NotebookLM）",
+        "",
+        f"- [全站总索引 (llms.txt)]({origin}/llms.txt): 本索引页",
+        f"- [同学实时投稿与动态课程索引 (/api/llms.txt)]({origin}/api/llms.txt): 社区新增课程与上传资料直链",
+        f"- [R2 原始课件总目录 ({r2_origin}/llms.txt)]({r2_origin}/llms.txt): 全部原始 PDF/PPTX/音频课件直链",
+        f"- [考前速查与闪卡总览]({origin}/review.html): 必考与易错考点聚合页",
+        f"- [站点地图 (sitemap.xml)]({origin}/sitemap.xml): 全站 URL 清单",
+        "",
+        "## 课程全集（每门课提供单文件 all.md 全课合并 Markdown，适合整门课一键导入 NotebookLM）",
+        "",
+    ]
+
+    for course in courses:
+        cid = str(course["id"])
+        lines.extend(
+            [
+                f"### {course['code']} · {course['name_zh']} ({course['name_en']})",
+                "",
+                f"- 课程概览页: {origin}/c/{cid}/index.html",
+                f"- 全课合并 Markdown (all.md): {origin}/c/{cid}/all.md",
+                f"- 原始 R2 课件数: {course.get('courseware_count', 0)} 份",
+                f"- 简介: {course.get('summary') or ''}",
+            ]
+        )
+        for lec in course.get("v2_lectures", []):
+            lines.append(f"  - [{lec['title']}]({origin}/c/{cid}/{lec['slug']}.html): {lec['tldr']}")
+        lines.append("")
+
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def build_sitemap_xml(
+    courses: list[dict[str, Any]],
+    site_origin: str = SITE_PUBLIC_ORIGIN,
+) -> str:
+    """Generate a valid XML sitemap covering all public pages and per-course all.md bundles."""
+    origin = site_origin.rstrip("/")
+    urls: list[str] = [
+        f"{origin}/",
+        f"{origin}/review.html",
+        f"{origin}/llms.txt",
+    ]
+    for course in courses:
+        if not course.get("has_v2"):
+            continue
+        cid = str(course["id"])
+        urls.append(f"{origin}/c/{cid}/index.html")
+        urls.append(f"{origin}/c/{cid}/all.md")
+        for lec in course.get("v2_lectures", []):
+            urls.append(f"{origin}/c/{cid}/{lec['slug']}.html")
+
+    body = "\n".join(f"  <url><loc>{xml_escape(u)}</loc></url>" for u in urls)
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{body}\n"
+        "</urlset>\n"
+    )
+
+
+def build_r2_llms_txt(
+    courses: list[dict[str, Any]],
+    r2_base_url: str = DEFAULT_COURSEWARE_BASE_URL,
+    site_origin: str = SITE_PUBLIC_ORIGIN,
+) -> str:
+    """Generate /llms.txt catalog for the public R2 courseware bucket."""
+    origin = site_origin.rstrip("/")
+    lines: list[str] = [
+        "# LUT / HEBUT R2 原始课件存储桶目录 (lut-study-courseware)",
+        "",
+        f"> 配套讲义主站索引: {origin}/llms.txt",
+        "",
+    ]
+    for course in courses:
+        cid = str(course["id"])
+        cw_lines = _format_courseware_lines(cid, course.get("courseware", []), r2_base_url)
+        if not cw_lines:
+            continue
+        lines.extend(
+            [
+                f"## {course['code']} · {course['name_zh']} ({course['name_en']}) — {len(cw_lines)} 份课件",
+                "",
+                f"- 对应讲义合并版: {origin}/c/{cid}/all.md",
+                "",
+                *cw_lines,
+                "",
+            ]
+        )
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def generate_r2_bot_files() -> tuple[str, str]:
+    """Build privacy-filtered (robots.txt, llms.txt) payloads for the public R2 bucket."""
+    courses = load_courses(COURSES_FILE, strict=True)
+    r2_base_url, courseware_by_course = load_courseware_index(COURSEWARE_INDEX_FILE)
+    enriched = [
+        {
+            **course,
+            "id": str(course["id"]),
+            "courseware": courseware_by_course.get(str(course["id"]), []),
+        }
+        for course in courses
+    ]
+    return build_robots_txt(), build_r2_llms_txt(enriched, r2_base_url=r2_base_url)
 
 
 def build_site(write_output: bool = True, check_mode: bool = False) -> tuple[dict[str, str], dict[str, Any], list[str]]:
@@ -1142,6 +1516,23 @@ def build_site(write_output: bool = True, check_mode: bool = False) -> tuple[dic
         "githubRepo": "wzs39/lut-study-site",
     }
 
+    robots_txt = build_robots_txt(
+        disallow_paths=("/admin.html", "/api/admin/"),
+        sitemap_url=f"{SITE_PUBLIC_ORIGIN}/sitemap.xml",
+    )
+    headers_txt = build_headers_txt()
+    llms_txt = build_llms_txt(enriched_courses, SITE_PUBLIC_ORIGIN, DEFAULT_R2_PUBLIC_BASE)
+    sitemap_xml = build_sitemap_xml(enriched_courses, SITE_PUBLIC_ORIGIN)
+    course_bundles: dict[str, str] = {}
+    for course in enriched_courses:
+        if course["has_v2"]:
+            cid = str(course["id"])
+            course_bundles[f"c/{cid}/all.md"] = build_course_markdown_bundle(
+                course,
+                r2_base_url=r2_base_url,
+                site_origin=SITE_PUBLIC_ORIGIN,
+            )
+
     # Verify HTML & relative asset paths.
     known_assets = {
         "assets/app.css",
@@ -1150,6 +1541,10 @@ def build_site(write_output: bool = True, check_mode: bool = False) -> tuple[dic
         "assets/community.js",
         "assets/course-dynamic.js",
         "assets/admin.js",
+        "robots.txt",
+        "sitemap.xml",
+        "llms.txt",
+        *course_bundles.keys(),
     }
     if UPLOADS_DIR.is_dir():
         for upload_file in UPLOADS_DIR.rglob("*"):
@@ -1178,6 +1573,14 @@ def build_site(write_output: bool = True, check_mode: bool = False) -> tuple[dic
             s_bytes = len(s_text.encode("utf-8"))
             if s_bytes >= 300 * 1024:
                 render_errors.append(f"assets/shards/course-{cid}.json size {s_bytes} B exceeds 300 KB budget")
+        for artifact_name, artifact_text in [
+            ("robots.txt", robots_txt),
+            ("llms.txt", llms_txt),
+            ("sitemap.xml", sitemap_xml),
+            *course_bundles.items(),
+        ]:
+            if PRIVATE_PATH_RE.search(artifact_text):
+                render_errors.append(f"{artifact_name}: private marker detected in bot discovery output")
 
     if render_errors:
         return pages, {"items": all_search_items, "core_items": core_search_items, "practice": practice_items}, render_errors
@@ -1187,6 +1590,17 @@ def build_site(write_output: bool = True, check_mode: bool = False) -> tuple[dic
             target = DIST_DIR / rel_path
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(html_text, encoding="utf-8", newline="\n")
+
+        for rel_path, text_body in [
+            ("robots.txt", robots_txt),
+            ("_headers", headers_txt),
+            ("llms.txt", llms_txt),
+            ("sitemap.xml", sitemap_xml),
+            *course_bundles.items(),
+        ]:
+            target = DIST_DIR / rel_path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(text_body, encoding="utf-8", newline="\n")
 
         assets_dist = DIST_DIR / "assets"
         assets_dist.mkdir(parents=True, exist_ok=True)

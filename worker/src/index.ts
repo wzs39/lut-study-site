@@ -33,6 +33,21 @@ const VALID_CATEGORIES = new Set(['stem-cs', 'stem-math', 'lang', 'guide']);
 const VALID_ARCHETYPES = new Set(['stem', 'language', 'guide']);
 const VALID_REPORT_TYPES = new Set(['course', 'chapter', 'upload', 'comment']);
 const VALID_ADMIN_ITEM_TYPES = new Set(['course', 'chapter', 'upload', 'comment', 'report']);
+const PUBLIC_READ_HEADERS: Record<string, string> = {
+  'Access-Control-Allow-Origin': '*',
+  'X-Robots-Tag': 'all',
+};
+const ADMIN_HEADERS: Record<string, string> = {
+  'X-Robots-Tag': 'noindex, nofollow',
+};
+
+function asHeadResponse(resp: Response): Response {
+  return new Response(null, {
+    status: resp.status,
+    statusText: resp.statusText,
+    headers: resp.headers,
+  });
+}
 
 function cleanString(value: unknown, maxLen: number): string {
   if (typeof value !== 'string') {
@@ -184,14 +199,18 @@ async function handleHealth(env: WorkerEnv): Promise<Response> {
     getQuotaStatus(env.DB, env),
     isPasscodeEnabled(env.DB),
   ]);
-  return jsonResponse({
-    ok: true,
-    online: true,
-    turnstileSiteKey: env.TURNSTILE_SITE_KEY || '',
-    passcodeEnabled,
-    uploadsPaused: quota.uploadsPaused,
-    quota,
-  });
+  return jsonResponse(
+    {
+      ok: true,
+      online: true,
+      turnstileSiteKey: env.TURNSTILE_SITE_KEY || '',
+      passcodeEnabled,
+      uploadsPaused: quota.uploadsPaused,
+      quota,
+    },
+    200,
+    PUBLIC_READ_HEADERS,
+  );
 }
 
 async function handleGetCourses(env: WorkerEnv): Promise<Response> {
@@ -202,10 +221,14 @@ async function handleGetCourses(env: WorkerEnv): Promise<Response> {
        ORDER BY created_at DESC`,
     )
     .all();
-  return jsonResponse({
-    ok: true,
-    courses: result.results || [],
-  });
+  return jsonResponse(
+    {
+      ok: true,
+      courses: result.results || [],
+    },
+    200,
+    PUBLIC_READ_HEADERS,
+  );
 }
 
 async function handleCreateCourse(
@@ -364,13 +387,17 @@ async function handleGetCourseCommunity(env: WorkerEnv, courseId: string): Promi
     };
   });
 
-  return jsonResponse({
-    ok: true,
-    courseId,
-    course: courseRow ?? null,
-    chapters: chaptersRes.results || [],
-    uploads,
-  });
+  return jsonResponse(
+    {
+      ok: true,
+      courseId,
+      course: courseRow ?? null,
+      chapters: chaptersRes.results || [],
+      uploads,
+    },
+    200,
+    PUBLIC_READ_HEADERS,
+  );
 }
 
 async function handleCreateUpload(
@@ -522,7 +549,11 @@ async function handleCreateUpload(
   );
 }
 
-async function handleGetFile(env: WorkerEnv, rawEncodedKey: string): Promise<Response> {
+async function handleGetFile(
+  env: WorkerEnv,
+  rawEncodedKey: string,
+  headOnly = false,
+): Promise<Response> {
   if (!rawEncodedKey) {
     return errorResponse('Missing file key', 400);
   }
@@ -541,7 +572,11 @@ async function handleGetFile(env: WorkerEnv, rawEncodedKey: string): Promise<Res
     return errorResponse('Invalid file key', 400);
   }
 
-  const obj = await env.BUCKET.get(key);
+  const obj = headOnly
+    ? typeof env.BUCKET.head === 'function'
+      ? await env.BUCKET.head(key)
+      : await env.BUCKET.get(key)
+    : await env.BUCKET.get(key);
   if (!obj) {
     return errorResponse('File not found', 404);
   }
@@ -551,16 +586,28 @@ async function handleGetFile(env: WorkerEnv, rawEncodedKey: string): Promise<Res
   const contentType = getMimeType(ext);
   const contentDisposition = buildContentDisposition(leafName, ext);
 
-  return new Response(obj.body, {
-    status: 200,
-    headers: {
-      'Content-Type': contentType,
-      'Content-Disposition': contentDisposition,
-      'X-Content-Type-Options': 'nosniff',
-      'Content-Security-Policy': 'sandbox',
-      'Cache-Control': 'public, max-age=31536000, immutable',
-    },
-  });
+  const headers: Record<string, string> = {
+    'Content-Type': contentType,
+    'Content-Disposition': contentDisposition,
+    'X-Content-Type-Options': 'nosniff',
+    'Content-Security-Policy': 'sandbox',
+    'Cache-Control': 'public, max-age=31536000, immutable',
+    'Accept-Ranges': 'bytes',
+    ...PUBLIC_READ_HEADERS,
+  };
+  if (typeof obj.size === 'number' && Number.isFinite(obj.size)) {
+    headers['Content-Length'] = String(obj.size);
+  }
+
+  if (headOnly) {
+    const maybeBody = (obj as Partial<R2ObjectBody>).body;
+    if (maybeBody && typeof maybeBody.cancel === 'function') {
+      void maybeBody.cancel();
+    }
+    return new Response(null, { status: 200, headers });
+  }
+
+  return new Response((obj as R2ObjectBody).body, { status: 200, headers });
 }
 
 async function handleGetComments(request: Request, env: WorkerEnv): Promise<Response> {
@@ -580,11 +627,15 @@ async function handleGetComments(request: Request, env: WorkerEnv): Promise<Resp
     .bind(target)
     .all();
 
-  return jsonResponse({
-    ok: true,
-    target,
-    comments: res.results || [],
-  });
+  return jsonResponse(
+    {
+      ok: true,
+      target,
+      comments: res.results || [],
+    },
+    200,
+    PUBLIC_READ_HEADERS,
+  );
 }
 
 async function handleCreateComment(request: Request, env: WorkerEnv): Promise<Response> {
@@ -1154,6 +1205,144 @@ async function handleAdminSettings(request: Request, env: WorkerEnv): Promise<Re
   return jsonResponse({ ok: true, passcodeEnabled: enabled });
 }
 
+async function handleDynamicLlmsTxt(
+  request: Request,
+  env: WorkerEnv,
+  headOnly = false,
+): Promise<Response> {
+  const origin = new URL(request.url).origin;
+  const headers: Record<string, string> = {
+    'Content-Type': 'text/plain; charset=utf-8',
+    'Cache-Control': 'public, max-age=300',
+    ...PUBLIC_READ_HEADERS,
+  };
+
+  if (headOnly) {
+    return new Response(null, { status: 200, headers });
+  }
+
+  const [coursesRes, chaptersRes, uploadsRes] = await Promise.all([
+    env.DB
+      .prepare(
+        `SELECT id, code, name_zh, name_en, category, term, school, summary, author, created_at
+         FROM dynamic_courses
+         ORDER BY created_at DESC
+         LIMIT 200`,
+      )
+      .all<Record<string, unknown>>(),
+    env.DB
+      .prepare(
+        `SELECT id, course_id, chapter, title, tldr, body_md, author, created_at
+         FROM dynamic_chapters
+         ORDER BY created_at DESC
+         LIMIT 200`,
+      )
+      .all<Record<string, unknown>>(),
+    env.DB
+      .prepare(
+        `SELECT id, course_id, chapter, title, tldr, body_md, author, files_json, created_at
+         FROM uploads
+         ORDER BY created_at DESC
+         LIMIT 200`,
+      )
+      .all<Record<string, unknown>>(),
+  ]);
+
+  const courses = coursesRes.results || [];
+  const chapters = chaptersRes.results || [];
+  const uploads = uploadsRes.results || [];
+
+  const coursePageUrl = (cid: string): string =>
+    cid.startsWith('dyn-')
+      ? `${origin}/course.html?id=${encodeURIComponent(cid)}`
+      : `${origin}/c/${encodeURIComponent(cid)}/index.html`;
+
+  const lines: string[] = [
+    '# LUT / HEBUT 社区共建动态课程与投稿资料索引 (/api/llms.txt)',
+    '',
+    `> 主站全量静态讲义索引: ${origin}/llms.txt`,
+    '> 本页面实时汇总同学新建课程、社区补充章节与上传资料（含公开下载直链）。',
+    '',
+    `## 同学新建课程 (${courses.length})`,
+    '',
+  ];
+
+  if (courses.length === 0) {
+    lines.push('（暂无动态新建课程）', '');
+  } else {
+    for (const c of courses) {
+      const cid = String(c.id || '');
+      lines.push(
+        `### ${String(c.code || '')} · ${String(c.name_zh || '')}${c.name_en ? ` (${String(c.name_en)})` : ''}`,
+        '',
+        `- 课程页面: ${coursePageUrl(cid)}`,
+        `- 社区 JSON 接口: ${origin}/api/courses/${encodeURIComponent(cid)}/community`,
+        `- 学校/学期: ${String(c.school || 'LUT')} · ${String(c.term || '')}`,
+      );
+      if (c.summary) lines.push(`- 简介: ${String(c.summary)}`);
+      lines.push('');
+    }
+  }
+
+  if (chapters.length > 0) {
+    lines.push(`## 社区补充章节 (${chapters.length})`, '');
+    for (const ch of chapters) {
+      const cid = String(ch.course_id || '');
+      lines.push(
+        `### [${cid}] ${String(ch.chapter || '')} · ${String(ch.title || '')}`,
+        '',
+        `- 所属课程页: ${coursePageUrl(cid)}`,
+        `- 投稿者: ${String(ch.author || '匿名同学')} · 时间: ${String(ch.created_at || '')}`,
+      );
+      if (ch.tldr) lines.push(`- 摘要: ${String(ch.tldr)}`);
+      if (ch.body_md) {
+        lines.push('', String(ch.body_md).trim(), '');
+      } else {
+        lines.push('');
+      }
+    }
+  }
+
+  lines.push(`## 同学投稿笔记与附件 (${uploads.length})`, '');
+  if (uploads.length === 0) {
+    lines.push('（暂无社区投稿笔记或附件）', '');
+  } else {
+    for (const u of uploads) {
+      const cid = String(u.course_id || '');
+      let files: StoredFileMeta[] = [];
+      try {
+        files = JSON.parse(String(u.files_json || '[]')) as StoredFileMeta[];
+      } catch {
+        files = [];
+      }
+      lines.push(
+        `### [${cid}] ${String(u.chapter || '')} · ${String(u.title || '')}`,
+        '',
+        `- 所属课程页: ${coursePageUrl(cid)}`,
+        `- 投稿者: ${String(u.author || '匿名同学')} · 时间: ${String(u.created_at || '')}`,
+      );
+      if (u.tldr) lines.push(`- 摘要: ${String(u.tldr)}`);
+      if (files.length > 0) {
+        lines.push('- 附件下载直链:');
+        for (const f of files) {
+          const rawUrl = String(f.url || '');
+          const fileUrl = rawUrl.startsWith('http') ? rawUrl : `${origin}${rawUrl}`;
+          lines.push(
+            `  - [${String(f.name || 'file')}](${fileUrl}) (${String(f.contentType || 'application/octet-stream')}, ${Number(f.size || 0)} B)`,
+          );
+        }
+      }
+      if (u.body_md) {
+        lines.push('', String(u.body_md).trim(), '');
+      } else {
+        lines.push('');
+      }
+    }
+  }
+
+  return new Response(`${lines.join('\n').trimEnd()}\n`, { status: 200, headers });
+}
+
 export async function handleApiRequest(
   request: Request,
   env: WorkerEnv,
@@ -1163,20 +1352,32 @@ export async function handleApiRequest(
   const path = url.pathname;
   const method = request.method.toUpperCase();
 
-  if (method === 'GET' && path === '/api/health') {
-    return handleHealth(env);
+  if ((method === 'GET' || method === 'HEAD') && path === '/api/health') {
+    const resp = await handleHealth(env);
+    return method === 'HEAD' ? asHeadResponse(resp) : resp;
+  }
+
+  if (path === '/api/llms.txt') {
+    if (method === 'GET' || method === 'HEAD') {
+      return handleDynamicLlmsTxt(request, env, method === 'HEAD');
+    }
+    return errorResponse('Method not allowed', 405);
   }
 
   if (path === '/api/courses') {
-    if (method === 'GET') return handleGetCourses(env);
+    if (method === 'GET' || method === 'HEAD') {
+      const resp = await handleGetCourses(env);
+      return method === 'HEAD' ? asHeadResponse(resp) : resp;
+    }
     if (method === 'POST') return handleCreateCourse(request, env, ctx);
     return errorResponse('Method not allowed', 405);
   }
 
   const communityMatch = path.match(/^\/api\/courses\/([^/]+)\/community$/);
   if (communityMatch) {
-    if (method !== 'GET') return errorResponse('Method not allowed', 405);
-    return handleGetCourseCommunity(env, decodeURIComponent(communityMatch[1]));
+    if (method !== 'GET' && method !== 'HEAD') return errorResponse('Method not allowed', 405);
+    const resp = await handleGetCourseCommunity(env, decodeURIComponent(communityMatch[1]));
+    return method === 'HEAD' ? asHeadResponse(resp) : resp;
   }
 
   if (path === '/api/uploads') {
@@ -1185,12 +1386,16 @@ export async function handleApiRequest(
   }
 
   if (path.startsWith('/api/files/')) {
-    if (method !== 'GET') return errorResponse('Method not allowed', 405);
-    return handleGetFile(env, path.slice('/api/files/'.length));
+    if (method !== 'GET' && method !== 'HEAD') return errorResponse('Method not allowed', 405);
+    const resp = await handleGetFile(env, path.slice('/api/files/'.length), method === 'HEAD');
+    return method === 'HEAD' ? asHeadResponse(resp) : resp;
   }
 
   if (path === '/api/comments') {
-    if (method === 'GET') return handleGetComments(request, env);
+    if (method === 'GET' || method === 'HEAD') {
+      const resp = await handleGetComments(request, env);
+      return method === 'HEAD' ? asHeadResponse(resp) : resp;
+    }
     if (method === 'POST') return handleCreateComment(request, env);
     return errorResponse('Method not allowed', 405);
   }
@@ -1220,27 +1425,33 @@ export async function handleApiRequest(
   }
 
   if (path.startsWith('/api/admin/')) {
+    let resp: Response;
     const authed = await verifyAdminToken(request, env);
     if (!authed) {
-      return errorResponse('Unauthorized admin request', 401);
+      resp = errorResponse('Unauthorized admin request', 401);
+    } else if (path === '/api/admin/feed' && method === 'GET') {
+      resp = await handleAdminFeed(request, env);
+    } else if (path === '/api/admin/review' && method === 'POST') {
+      resp = await handleAdminReview(request, env);
+    } else if (path === '/api/admin/item' && method === 'DELETE') {
+      resp = await handleAdminDeleteItem(request, env);
+    } else if (path === '/api/admin/ban' && (method === 'POST' || method === 'DELETE')) {
+      resp = await handleAdminBan(request, env, method);
+    } else if (path === '/api/admin/settings' && method === 'POST') {
+      resp = await handleAdminSettings(request, env);
+    } else {
+      resp = errorResponse('Admin endpoint not found', 404);
     }
 
-    if (path === '/api/admin/feed' && method === 'GET') {
-      return handleAdminFeed(request, env);
+    const headers = new Headers(resp.headers);
+    for (const [k, v] of Object.entries(ADMIN_HEADERS)) {
+      headers.set(k, v);
     }
-    if (path === '/api/admin/review' && method === 'POST') {
-      return handleAdminReview(request, env);
-    }
-    if (path === '/api/admin/item' && method === 'DELETE') {
-      return handleAdminDeleteItem(request, env);
-    }
-    if (path === '/api/admin/ban' && (method === 'POST' || method === 'DELETE')) {
-      return handleAdminBan(request, env, method);
-    }
-    if (path === '/api/admin/settings' && method === 'POST') {
-      return handleAdminSettings(request, env);
-    }
-    return errorResponse('Admin endpoint not found', 404);
+    return new Response(resp.body, {
+      status: resp.status,
+      statusText: resp.statusText,
+      headers,
+    });
   }
 
   return errorResponse('API endpoint not found', 404);

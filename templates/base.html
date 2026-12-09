@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{ page_title }}</title>
+{% if page_type == 'admin' %}
+<meta name="robots" content="noindex, nofollow">
+{% else %}
+<meta name="robots" content="index, follow">
+{% endif %}
+{% if page_type == 'home' %}
+<link rel="alternate" type="text/plain" title="LLMs Index" href="llms.txt">
+{% elif page_type == 'course' %}
+<link rel="alternate" type="text/markdown" title="{{ course.name_zh }} 全课 Markdown" href="all.md">
+{% endif %}
 <script>(function(){try{var t=localStorage.getItem('lut-v2-theme');if(t==='dark'||t==='light'){document.documentElement.dataset.theme=t;}else if(matchMedia('(prefers-color-scheme:dark)').matches){document.documentElement.dataset.theme='dark';}}catch(e){}})();</script>
 <link rel="stylesheet" href="{{ root_rel }}assets/app.css">
 <script defer src="{{ root_rel }}assets/app.js"></script>
